@@ -1,0 +1,72 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Market Cycles</title><link rel="stylesheet" href="style.css"><script defer src="app.js"></script><body><main>
+<header><div class="eyebrow">HISTORICAL MARKET RESEARCH</div><h1>Market Cycles</h1><p>See when major equity markets peaked, fell and recovered.</p></header>
+<section class="toolbar" aria-label="Data and filters"><label class="upload">Open a cycle dataset<input id="source" type="file" accept=".json,application/json"></label><label>Index<select id="index" disabled></select></label><label>Highlight<select id="turn"><option value="both">Tops &amp; bottoms</option><option value="top">Tops</option><option value="bottom">Bottoms</option></select></label><label><input id="final" type="checkbox"> Confirmed bottoms only</label></section>
+<p id="status" role="status">Open the prepared JSON file to begin. Your data stays in this browser.</p>
+<article id="replay"><h2>Crisis replay</h2><p id="replay-title"></p><p>Move through the timeline to see only closes and releases available by that day. A peak is not classified until its decline reaches 20%.</p><div class="toolbar"><label for="replay-range">Replay date <output id="replay-date"></output><input id="replay-range" type="range" min="0" value="0" step="1"></label><label for="replay-indicator">Indicator<select id="replay-indicator"></select></label></div><h3>Market close</h3><div id="replay-prices"></div><p id="replay-market-status" aria-live="polite"></p><h3>Indicator releases</h3><div id="replay-earnings"></div><p id="replay-earnings-status" aria-live="polite"></p><p><label for="replay-file">Open a private replay dataset </label><input id="replay-file" type="file" accept=".json,application/json"> <button id="replay-reset" type="button">Reset example</button></p><p id="replay-error" role="alert"></p><details><summary>Replay data format</summary><p>JSON fields: label, closes (date and value), indicators (id, label, unit, source and observations). Each observation has period, released and value. Supply ISO dates and use the date the data became available. Local datasets are read in this browser, not uploaded.</p></details></article><section id="results" hidden><div id="stats" class="stats"></div><article><h2>Cycle timeline</h2><p class="legend">▲ Major top · ▼ Bottom · ◇ Provisional bottom. Connecting lines link each cycle’s extremes, not daily prices.</p><div class="plot" id="plot"></div><p id="detail" aria-live="polite">Select a point or row to see the cycle details.</p></article>
+<article><h2>Compare markets</h2><p>Same start date for both indices. Medians reflect qualifying 20% record-close declines, not all corrections.</p><div class="toolbar"><label>First index<select id="cmp-a"></select></label><label>Second index<select id="cmp-b"></select></label><label>Since<select id="cmp-since"><option value="shared">Start of shared coverage</option><option value="1980-01-01">1980</option><option value="2000-01-01">2000</option><option value="2007-03-01">March 2007</option><option value="2020-01-01">2020</option></select></label></div><p id="cmp-start" aria-live="polite"></p><div class="table-wrap"><table><thead id="cmp-head"></thead><tbody id="cmp-body"></tbody></table></div></article>
+<article id="lab" hidden><h2>Historical signal tests</h2><p>From 2017 onward. Lower probability error (Brier score) is better. The baseline uses the prior event rate. These tests are not live trading signals.</p><div class="table-wrap"><table><thead><tr><th>Market</th><th>Rule</th><th>Outcomes / alerts</th><th>Baseline error</th><th>With peer breadth</th></tr></thead><tbody id="lab-rows"></tbody></table></div></article>
+<article><h2>Historical cycles</h2><div class="table-wrap"><table><thead><tr><th scope="col">Major top</th><th scope="col">Bottom observed</th><th scope="col">Decline</th><th scope="col">Days down</th><th scope="col">Previous peak regained</th><th scope="col">Days to regain</th></tr></thead><tbody id="rows"></tbody></table></div></article></section>
+<footer><p>Method: A major cycle begins at a record close followed by a decline of at least 20% before recovery. A bottom is final only after the previous record is regained. Dates are historical observations, not real-time signals.</p><p id="provenance"></p></footer></main><script>
+'use strict';
+function replayState(closes, observations, day) {
+  const prices=closes.filter(row=>row.date<=day);
+  let peak=null, alert=null;
+  for(const row of prices){
+    if(peak===null||row.value>=peak.value){peak=row;alert=null;}
+    else if(!alert && row.value<=peak.value*0.8){alert={peak:peak.date,known:row.date};}
+  }
+  const visible=new Map();
+  for(const row of observations.filter(r=>r.released<=day).sort((a,b)=>a.released.localeCompare(b.released))) visible.set(row.period,row);
+  return {prices,alert,series:[...visible.values()].sort((a,b)=>a.period.localeCompare(b.period))};
+}
+const replayDemo={"label":"Illustrative data · not historical","closes":[{"date":"2020-01-01","value":100},{"date":"2020-01-02","value":105},{"date":"2020-01-03","value":99},{"date":"2020-01-04","value":84.01},{"date":"2020-01-05","value":84},{"date":"2020-01-06","value":76},{"date":"2020-01-07","value":104.99},{"date":"2020-01-08","value":105}],"indicators":[{"id":"eps","label":"S&P 500 earnings growth (year over year)","unit":"%","source":"Synthetic example","observations":[{"period":"2019-06-30","released":"2020-01-02","value":4},{"period":"2019-09-30","released":"2020-01-04","value":-2},{"period":"2019-09-30","released":"2020-01-06","value":-1}]}]};
+(()=>{
+const by=id=>document.getElementById(id);
+const iso=s=>typeof s==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s)&&Number.isFinite(Date.parse(s))&&new Date(s).toISOString().slice(0,10)===s;
+const safe=s=>typeof s==='string'&&s.length>0&&s.length<180;
+function validReplay(d){
+ return safe(d?.label)&&Array.isArray(d.closes)&&d.closes.length>1&&d.closes.every((r,i)=>iso(r?.date)&&Number.isFinite(r.value)&&r.value>0&&(!i||r.date>d.closes[i-1].date))&&
+ Array.isArray(d.indicators)&&d.indicators.length>0&&d.indicators.every(s=>safe(s?.id)&&safe(s.label)&&safe(s.unit)&&safe(s.source)&&Array.isArray(s.observations)&&s.observations.every(o=>iso(o?.period)&&iso(o.released)&&o.released>=o.period&&Number.isFinite(o.value)))&&new Set(d.indicators.map(s=>s.id)).size===d.indicators.length;
+}
+let data,days;
+const range=by('replay-range'), select=by('replay-indicator');
+function setup(d){
+ if(!validReplay(d))throw Error('Invalid replay JSON. Check the replay data format.');
+ data=d;
+ days=[...new Set([...d.closes.map(r=>r.date),...d.indicators.flatMap(s=>s.observations.map(r=>r.released))])].filter(day=>day>=d.closes[0].date && day<=d.closes.at(-1).date).sort();
+ by('replay-title').textContent=d.label;
+ select.replaceChildren(...d.indicators.map(s=>new Option(s.label,s.id)));
+ range.max=String(days.length-1);range.value='0';render();
+}
+const ns='http://www.w3.org/2000/svg';
+function graph(id,rows,day){
+ const host=by(id);host.replaceChildren();
+ const visible=rows.filter(r=>r.date<=day);
+ if(!visible.length){host.textContent='No observations available by this date.';return;}
+ const vals=visible.map(r=>r.value);
+ const min=vals.reduce((a,b)=>Math.min(a,b)), max=vals.reduce((a,b)=>Math.max(a,b));
+ const date=s=>Date.parse(s), origin=date(days[0]), cursor=date(day), span=Math.max(86400000,cursor-origin);
+ const x=s=>25+550*Math.max(0,(date(s)-origin)/span), y=v=>max===min?74:124-(v-min)/(max-min)*100;
+ const add=(parent,tag,props)=>{const el=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(props))el.setAttribute(k,v);parent.append(el);return el;};
+ const svg=add(host,'svg',{viewBox:'0 0 600 145','aria-hidden':'true'});
+ add(svg,'line',{x1:25,y1:125,x2:575,y2:125,stroke:'#64778b'});
+ add(svg,'polyline',{points:visible.map(r=>x(r.date)+','+y(r.value)).join(' '),fill:'none',stroke:'#70dfcf','stroke-width':3});
+ const latest=visible.at(-1);add(svg,'circle',{cx:x(latest.date),cy:y(latest.value),r:4,fill:'#70dfcf'});
+}
+function render(){
+ const day=days[Number(range.value)], indicator=data.indicators.find(s=>s.id===select.value);
+ range.setAttribute('aria-valuetext',day);
+ by('replay-date').textContent=day;
+ const state=replayState(data.closes,indicator.observations,day), last=state.series.at(-1);
+ by('replay-market-status').textContent='Latest close: '+state.prices.at(-1).value.toLocaleString()+(state.alert?'. Peak on '+state.alert.peak+' qualified on '+state.alert.known+'.':'. No active 20% drawdown has been confirmed.');
+ by('replay-earnings-status').textContent=last?last.value.toLocaleString()+' '+indicator.unit+' for '+last.period+' (published '+last.released+'). Source: '+indicator.source:'No release for this indicator was available yet. Source: '+indicator.source;
+ graph('replay-prices',state.prices,day);
+ graph('replay-earnings',[...state.series].sort((a,b)=>a.released.localeCompare(b.released)).map(r=>({date:r.released,value:r.value})),day);
+}
+range.addEventListener('input',render);select.addEventListener('change',render);
+by('replay-reset').addEventListener('click',()=>{by('replay-file').value='';by('replay-error').textContent='';setup(replayDemo);});
+by('replay-file').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;const error=by('replay-error');try{if(f.size>5000000)throw Error('Replay file exceeds 5 MB.');setup(JSON.parse(await f.text()));error.textContent='';}catch(ex){error.textContent=ex.message;}});
+setup(replayDemo);
+})();
+
+</script></body></html>
