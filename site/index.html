@@ -1,12 +1,29 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Market Cycles</title><link rel="stylesheet" href="style.css"><script defer src="app.js"></script><body><main>
-<header><div class="eyebrow">HISTORICAL MARKET RESEARCH</div><h1>Market Cycles</h1><p>See when major equity markets peaked, fell and recovered.</p></header>
-<section class="toolbar" aria-label="Data and filters"><label class="upload">Open a cycle dataset<input id="source" type="file" accept=".json,application/json"></label><label>Index<select id="index" disabled></select></label><label>Highlight<select id="turn"><option value="both">Tops &amp; bottoms</option><option value="top">Tops</option><option value="bottom">Bottoms</option></select></label><label><input id="final" type="checkbox"> Confirmed bottoms only</label></section>
-<p id="status" role="status">Open the prepared JSON file to begin. Your data stays in this browser.</p>
-<article id="replay"><h2>Crisis replay</h2><p id="replay-title"></p><p>Move through the timeline to see only closes and releases available by that day. A peak is not classified until its decline reaches 20%.</p><div class="toolbar"><label for="replay-range">Replay date <output id="replay-date"></output><input id="replay-range" type="range" min="0" value="0" step="1"></label><label for="replay-indicator">Indicator<select id="replay-indicator"></select></label></div><h3>Market close</h3><div id="replay-prices"></div><p id="replay-market-status" aria-live="polite"></p><h3>Indicator releases</h3><div id="replay-earnings"></div><p id="replay-earnings-status" aria-live="polite"></p><p><label for="replay-file">Open a private replay dataset </label><input id="replay-file" type="file" accept=".json,application/json"> <button id="replay-reset" type="button">Reset example</button></p><p id="replay-error" role="alert"></p><details><summary>Replay data format</summary><p>JSON fields: label, closes (date and value), indicators (id, label, unit, source and observations). Each observation has period, released and value. Supply ISO dates and use the date the data became available. Local datasets are read in this browser, not uploaded.</p></details></article><section id="results" hidden><div id="stats" class="stats"></div><article><h2>Cycle timeline</h2><p class="legend">▲ Major top · ▼ Bottom · ◇ Provisional bottom. Connecting lines link each cycle’s extremes, not daily prices.</p><div class="plot" id="plot"></div><p id="detail" aria-live="polite">Select a point or row to see the cycle details.</p></article>
+<!doctype html>
+<html lang="en-CA"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Market Cycles | Arnaud Joakim</title>
+<meta name="description" content="Replay a market drawdown one day at a time and see when a 20% drop becomes visible. Compare your own historical cycles locally.">
+<link rel="canonical" href="https://arnaudjoakim.com/market/">
+<meta name="theme-color" content="#FFFAF2">
+<link rel="icon" type="image/svg+xml" href="../brand/icons/favicon.svg">
+<link rel="icon" sizes="32x32" href="../brand/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="../brand/icons/apple-touch-icon.png">
+<link rel="icon" sizes="192x192" href="../brand/icons/app-192.png">
+<link rel="icon" sizes="512x512" href="../brand/icons/app-512.png">
+<link rel="stylesheet" href="../brand/brand.css">
+<link rel="stylesheet" href="../brand/site.css">
+<link rel="stylesheet" href="style.css">
+<script defer src="app.js"></script></head>
+<body class="aj-app"><header class="mast"><a class="aj-sign" href="../" aria-label="Arnaud Joakim home"><img width="42" height="42" src="../brand/pilot-light.svg" alt="">Arnaud Joakim</a><a href="../#tools">All tools</a></header>
+<main>
+<header><div class="eyebrow">Market Cycles</div><h1>When did the market <em>turn?</em></h1></header>
+<article id="replay"><div class="cap"><h2>Crisis replay</h2><p id="replay-title"></p></div><p>Drag the date to see what was known that day. A 20% fall from the peak marks a bear market in this example.</p><div class="toolbar"><label for="replay-range">Replay date <output id="replay-date"></output><input id="replay-range" type="range" min="0" value="0" step="1"></label><label for="replay-indicator">Indicator<select id="replay-indicator"></select></label></div><div class="charts"><div><h3>Market close</h3><div id="replay-prices"></div><p id="replay-market-status" aria-live="polite"></p></div><div><h3>Indicator releases</h3><div id="replay-earnings"></div><p id="replay-earnings-status" aria-live="polite"></p></div></div><p><label for="replay-file">Open a private replay dataset </label><input id="replay-file" type="file" accept=".json,application/json"> <button id="replay-reset" type="button">Reset example</button></p><p id="replay-error" role="alert"></p><details><summary>Replay data format</summary><p>Include label, closes (date and value), indicators (id, label, unit, source and observations). Each observation has period, released and value. Supply ISO dates and use the date the data became available. Local datasets are processed entirely in your browser.</p></details></article><section class="local"><h2>Explore your own cycles</h2><section class="toolbar" aria-label="Data and filters"><label class="upload">Open a cycle dataset<input id="source" type="file" accept=".json,application/json"></label><label>Index<select id="index" disabled></select></label><label>Highlight<select id="turn"><option value="both">Tops &amp; bottoms</option><option value="top">Tops</option><option value="bottom">Bottoms</option></select></label><label><input id="final" type="checkbox"> Confirmed bottoms only</label></section>
+<p id="status" role="status">Use a Market Cycles JSON export. Your data stays in this browser.</p>
+</section><section id="results" hidden><div id="stats" class="stats"></div><article><h2>Cycle timeline</h2><p class="legend">▲ Major top · ▼ Bottom · ◇ Provisional bottom. Connecting lines link each cycle’s extremes, not daily prices.</p><div class="plot" id="plot"></div><p id="detail" aria-live="polite">Select a point or row to see the cycle details.</p></article>
 <article><h2>Compare markets</h2><p>Same start date for both indices. Medians reflect qualifying 20% record-close declines, not all corrections.</p><div class="toolbar"><label>First index<select id="cmp-a"></select></label><label>Second index<select id="cmp-b"></select></label><label>Since<select id="cmp-since"><option value="shared">Start of shared coverage</option><option value="1980-01-01">1980</option><option value="2000-01-01">2000</option><option value="2007-03-01">March 2007</option><option value="2020-01-01">2020</option></select></label></div><p id="cmp-start" aria-live="polite"></p><div class="table-wrap"><table><thead id="cmp-head"></thead><tbody id="cmp-body"></tbody></table></div></article>
 <article id="lab" hidden><h2>Historical signal tests</h2><p>From 2017 onward. Lower probability error (Brier score) is better. The baseline uses the prior event rate. These tests are not live trading signals.</p><div class="table-wrap"><table><thead><tr><th>Market</th><th>Rule</th><th>Outcomes / alerts</th><th>Baseline error</th><th>With peer breadth</th></tr></thead><tbody id="lab-rows"></tbody></table></div></article>
 <article><h2>Historical cycles</h2><div class="table-wrap"><table><thead><tr><th scope="col">Major top</th><th scope="col">Bottom observed</th><th scope="col">Decline</th><th scope="col">Days down</th><th scope="col">Previous peak regained</th><th scope="col">Days to regain</th></tr></thead><tbody id="rows"></tbody></table></div></article></section>
-<footer><p>Method: A major cycle begins at a record close followed by a decline of at least 20% before recovery. A bottom is final only after the previous record is regained. Dates are historical observations, not real-time signals.</p><p id="provenance"></p></footer></main><script>
+<footer><p>A major cycle begins at a record close followed by a decline of at least 20% before recovery. A bottom is final only after the previous record is regained. Dates are historical observations, not real-time signals.</p><p id="provenance"></p></footer></main><script>
 'use strict';
 function replayState(closes, observations, day) {
   const prices=closes.filter(row=>row.date<=day);
@@ -36,7 +53,7 @@ function setup(d){
  days=[...new Set([...d.closes.map(r=>r.date),...d.indicators.flatMap(s=>s.observations.map(r=>r.released))])].filter(day=>day>=d.closes[0].date && day<=d.closes.at(-1).date).sort();
  by('replay-title').textContent=d.label;
  select.replaceChildren(...d.indicators.map(s=>new Option(s.label,s.id)));
- range.max=String(days.length-1);range.value='0';render();
+ range.max=String(days.length-1);range.value=d===replayDemo?'5':'0';render();
 }
 const ns='http://www.w3.org/2000/svg';
 function graph(id,rows,day){
@@ -50,8 +67,8 @@ function graph(id,rows,day){
  const add=(parent,tag,props)=>{const el=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(props))el.setAttribute(k,v);parent.append(el);return el;};
  const svg=add(host,'svg',{viewBox:'0 0 600 145','aria-hidden':'true'});
  add(svg,'line',{x1:25,y1:125,x2:575,y2:125,stroke:'#64778b'});
- add(svg,'polyline',{points:visible.map(r=>x(r.date)+','+y(r.value)).join(' '),fill:'none',stroke:'#70dfcf','stroke-width':3});
- const latest=visible.at(-1);add(svg,'circle',{cx:x(latest.date),cy:y(latest.value),r:4,fill:'#70dfcf'});
+ add(svg,'polyline',{points:visible.map(r=>x(r.date)+','+y(r.value)).join(' '),fill:'none',stroke:'#1645B5','stroke-width':3});
+ const latest=visible.at(-1);add(svg,'circle',{cx:x(latest.date),cy:y(latest.value),r:7,fill:'#FFC068',stroke:'#0B1833','stroke-width':2});
 }
 function render(){
  const day=days[Number(range.value)], indicator=data.indicators.find(s=>s.id===select.value);
