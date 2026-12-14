@@ -1,6 +1,6 @@
 # Market Cycles
 
-[Try the interactive replay](https://arnaudjoakim.com/market/). The example uses synthetic data. JSON imports are processed locally. The site contains no private history, external scripts, analytics or database. Do not commit datasets or workbooks. Only the three static files in site/ can be published.
+[Try the interactive replay](https://arnaudjoakim.com/market/). The example uses synthetic data. JSON imports are processed locally. The repository contains no private history or database. The production site uses Google Tag Manager for GA4 page measurement. Imported data stays in your browser. Use the analytics control at the bottom of the page to opt out. Do not commit datasets or workbooks. Only the three static files in site/ can be published.
 
 ## Publishing
 
