@@ -29,6 +29,38 @@
   const layer = window.dataLayer = window.dataLayer || [];
   function tag() { layer.push(arguments); }
 
+  // Fixed labels only. Reuse the GA4 destination initialized by the GTM container.
+  const tool = 'market';
+  const bindings = [
+    {
+      "#replay-reset": "demo_reset",
+      "#rows button,polygon.top,polygon.bottom,polygon.pending": "turn_open"
+    },
+    {
+      "#replay-range": "replay_change",
+      "#replay-indicator": "indicator_change",
+      "#index": "index_change",
+      "#turn,#final": "turn_filter",
+      "#cmp-a,#cmp-b,#cmp-since": "comparison_change"
+    }
+  ];
+  function usage(action, name = 'app_action', app = tool) {
+    if (!allowed || !loaded || window[disabled] || navigator.globalPrivacyControl === true) return;
+    try { if (localStorage.getItem(key) === 'no') return; } catch {}
+    tag('event', name, {send_to:'G-ED4JSV6HV7', tool_name:app, tool_action:action});
+  }
+  ['click','change'].forEach((type, group) => {
+    document.addEventListener(type, e => {
+      if (!e.isTrusted || !(e.target instanceof Element)) return;
+      const el = e.target;
+      if (el.closest('a.aj-sign')) return usage('return_home');
+      for (const [selector, action] of Object.entries(bindings[group])) {
+        if (el.closest(selector)) return usage(action);
+      }
+    },true);
+  });
+
+
   function render() {
     if (!button) return;
     const fr = document.documentElement.lang.startsWith('fr');
@@ -51,7 +83,7 @@
         let referrer = '';
         try {
           const from = new URL(document.referrer);
-          if (from.protocol === 'https:' || from.protocol === 'http:') referrer = from.origin + from.pathname;
+          if (from.protocol === 'https:' || from.protocol === 'http:') referrer = from.origin;
         } catch {}
         tag('set', {
           page_referrer: referrer,
