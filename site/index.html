@@ -32,7 +32,7 @@
   // Fixed labels only. Reuse the GA4 destination initialized by the GTM container.
   const tool = 'market';
   const bindings = [
-    {
+    {"#aj-locale":"language_change",
       "#replay-reset": "demo_reset",
       "#rows button,polygon.top,polygon.bottom,polygon.pending": "turn_open"
     },
@@ -168,6 +168,126 @@
 @media(max-width:800px){#aj-end .aj-row{align-items:flex-start;flex-direction:column;gap:14px}#aj-end .aj-group{gap:5px 20px}#aj-end .aj-bottom{flex-direction:column-reverse;gap:8px;margin-top:20px}#aj-end .aj-base{padding-block:26px}#aj-end .aj-name{font-size:22px}}
 @media print{#aj-end{display:none}}
 </style>
+<style>#aj-locale{display:inline-flex!important;flex:0 0 auto;align-items:center;justify-content:center;min-width:46px;width:auto;height:42px;min-height:42px;max-height:none;box-sizing:border-box;padding:0 11px;border-radius:25px;border:1px solid #204cba;color:#143d9d;background:#fffcf7;font:700 15px/1.2 system-ui,sans-serif;letter-spacing:.02em;cursor:pointer;white-space:nowrap;box-shadow:none;margin:0;z-index:5}#aj-locale:hover{background:#d6eaff}#aj-locale:focus-visible{outline:3px solid #ec952a;outline-offset:2px}@media(max-width:600px){.aj-in,.mast:has(#aj-locale),.top:has(#aj-locale){flex-wrap:wrap!important;height:auto!important;gap:8px!important}.aj-in .aj-credit{white-space:normal;line-height:1.2}.aj-in .aj-strap{display:none!important}.aj-in .open-app{font-size:13px;padding:9px}.aj-in .aj-sign,.mast .aj-sign,.wrap.top .aj-sign{font-size:15px}html:lang(fr) h1,html:lang(fr) h2,html:lang(fr) h3{overflow-wrap:anywhere}}</style>
+<script>(()=>{
+'use strict';
+const {source,strings,more,kind,id}={"id": 1, "kind": "app", "source": "en", "strings": {"Cycle timeline, closing index levels on a logarithmic scale": "Chronologie du cycle, en fermant les niveaux d'indice sur une échelle logarithmique"}, "more": {"Arnaud Joakim home": "Accueil d’Arnaud Joakim", "All tools": "Tous les outils", "Market Cycles": "Cycles de marché", "When did the market": "Quand le marché a-t-il", "Crisis replay": "Revivre une crise", "Drag the date to see what was known that day. A 20% fall from the peak marks a bear market in this example.": "Déplacez le curseur pour voir les données disponibles chaque jour. Dans cet exemple, une baisse de 20 % depuis le sommet marque un marché baissier.", "Replay date": "Date de la simulation", "Indicator": "Indicateur", "Market close": "Clôture du marché", "Indicator releases": "Publication des indicateurs", "Open a private replay dataset": "Ouvrir mes données de simulation", "Reset example": "Réinitialiser l'exemple", "Replay data format": "Format des données de simulation", "Explore your own cycles": "Explorez vos propres cycles", "Data and filters": "Données et filtres", "Open a cycle dataset": "Charger les données de cycles", "Index": "Indice", "Highlight": "Mettre en évidence", "Tops & bottoms": "Sommets et creux", "Tops": "Sommets", "Bottoms": "Creux", "Confirmed bottoms only": "Creux confirmés seulement", "Use a Market Cycles JSON export. Your data stays in this browser.": "Utilisez un fichier JSON exporté de Market Cycles. Vos données restent dans votre navigateur.", "Cycle timeline": "Chronologie des cycles", "▲ Major top · ▼ Bottom · ◇ Provisional bottom. Connecting lines link each cycle’s extremes, not daily prices.": "▲ Sommet majeur · ▼ Creux · ◇ Creux provisoire. Les lignes relient les extrêmes de chaque cycle. Les cours quotidiens ne sont pas affichés.", "Select a point or row to see the cycle details.": "Sélectionnez un point ou une ligne pour voir les détails du cycle.", "Compare markets": "Comparer les marchés", "Same start date for both indices. Medians reflect qualifying 20% record-close declines, not all corrections.": "Les deux indices partent de la même date. Seules les baisses d’au moins 20 % depuis un record de clôture entrent dans le calcul des médianes.", "First index": "Premier indice", "Second index": "Deuxième indice", "Since": "Depuis", "Start of shared coverage": "Début de la couverture partagée", "March 2007": "Mars 2007", "Historical signal tests": "Tests des signaux passés", "Market": "Marché", "Rule": "Règle", "Outcomes / alerts": "Résultats / alertes", "Baseline error": "Erreur de référence", "With peer breadth": "Avec les autres indices", "Historical cycles": "Cycles historiques", "Major top": "Sommet majeur", "Bottom observed": "Creux observé", "Decline": "Baisse", "Days down": "Jours de baisse", "Previous peak regained": "Retour au sommet précédent", "Days to regain": "Délai de reprise (jours)", "A major cycle begins at a record close followed by a decline of at least 20% before recovery. A bottom is final only after the previous record is regained. Dates are historical observations, not real-time signals.": "Un cycle majeur commence par une clôture record suivie d’une baisse d’au moins 20 %. Le creux est confirmé quand l’indice retrouve son sommet précédent. Il s’agit d’observations historiques, sans signal en temps réel.", "Replay a market drawdown one day at a time and see when a 20% drop becomes visible. Compare your own historical cycles locally.": "Revivez une baisse du marché jour après jour et repérez le moment où elle atteint 20 %. Comparez vos cycles historiques dans le navigateur.", "Illustrative data · not historical": "Données indicatives · non historiques", "Synthetic example": "Exemple synthétique", "Invalid replay JSON. Check the replay data format.": "Fichier JSON invalide. Vérifiez le format des données de simulation.", "No observations available by this date.": "Aucune observation disponible à cette date.", "Latest close:": "Dernière clôture :", "qualified on": "seuil atteint le", "). Source:": "). Source :", "No release for this indicator was available yet. Source:": "Aucune donnée publiée à cette date. Source :", "Replay file exceeds 5 MB.": "Le fichier de simulation dépasse 5 Mo.", "Previous record regained": "Record précédent atteint de nouveau", "on an unspecified date": "à une date non précisée", "Bottom is provisional: the previous record had not been regained at the cutoff.": "Creux provisoire. À la date limite, le record précédent n’avait pas été retrouvé.", "The decline crossed 20% on": "La baisse a franchi le seuil de 20 % le", "This is not a valid Market Cycles dataset.": "Ce n'est pas un ensemble de données valide sur les cycles du marché.", "Data loaded locally. Nothing was uploaded.": "Données chargées localement. Aucun fichier envoyé.", "Cycles shown": "Cycles montrés", "Deepest decline": "Déclin le plus profond", "Data through": "Données jusqu’au", "No cycles match these filters.": "Aucun cycle ne correspond à ces filtres.", "major top": "sommet majeur", "provisional bottom": "creux provisoire", "Common window:": "Période commune :", "to": "à", "Metric": "métrique", "Major cycles": "Principaux cycles", "Median decline": "Baisse médiane", "Median days to bottom": "Délai médian avant le creux", "Cycles with a recorded recovery": "Cycles avec récupération enregistrée", "Median days to recover from peak": "Délai médian de reprise", "All markets": "Tous les marchés", "The dataset is too large.": "L'ensemble de données est trop grand.", "turn?": "changé de cap ?", "bottom": "creux", "Peak on": "Sommet le", "No active 20% drawdown has been confirmed.": "Aucune baisse en cours de 20 % n’est confirmée.", "for": "pour", "published": "publié le", "top": "sommet", "onward": "et après", "Recovery medians exclude cycles not yet recovered by the shared end date.": "Les médianes de reprise excluent les cycles encore en baisse à la fin de la période commune.", "S&P 500 earnings growth (year over year)": "Croissance annuelle des bénéfices du S&P 500"}};
+const key="aj.language.v1",root=document.documentElement,host="https://arnaudjoakim.com",embedded=kind==="site"&&parent!==window;
+const explicit=new URLSearchParams(location.search).get("lang")||new URLSearchParams(location.hash.slice(1)).get("lang")||location.hash.slice(1);
+let lang='en';
+try{if(localStorage.getItem(key)==='fr')lang='fr'}catch{}
+if(['fr','en'].includes(explicit))lang=explicit;
+const seen=new WeakMap(),atts=new WeakMap(),skip='script,style,template,textarea,pre,code,noscript,iframe,[contenteditable=true],#aj-locale,#aj-end,[translate=no],.notranslate,.comment-content,#comments,#wpadminbar,.aj-no-i18n';
+const norm=s=>s.trim().replace(/\s+/g,' '),has=(d,k)=>Object.prototype.hasOwnProperty.call(d,k);
+const phrases=Object.keys(more).sort((a,b)=>b.length-a.length);
+const esc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+const pattern=phrases.length?new RegExp('(?<![\\p{L}])(?:'+phrases.map(esc).join('|')+')(?![\\p{L}])','gu'):null;
+function lookup(s){
+ if(lang===source)return s;
+ if(has(strings,s))return strings[s];
+ if(has(more,s))return more[s];
+ if(pattern)s=s.replace(pattern,m=>more[m]);
+ if(lang==='fr'){
+   if(id===7)s=s.replace(/\b(janv\.|févr\.|mars|avr\.|mai|juin|juill\.|août|sept\.|oct\.|nov\.|déc\.) (\d{1,2})\b/g,'$2 $1');
+   if(id===3||id===7)s=s.replace(/\$([\d,]+(?:\.\d{1,2})?)/g,(_,a)=>a.replaceAll(',',' ').replace('.',',')+' $');
+   if(id===3)s=s.replace(/(\d)\.(\d+)(?=×)/g,'$1,$2');
+   s=s.replace(/(\d) (servings|portions|items|stores|meals|offers|recipes|deals)\b/g,(_,v,k)=>v+' '+({servings:'portions',items:'articles',stores:'magasins',meals:'repas',offers:'offres',recipes:'recettes',deals:'rabais'}[k]||k));
+ }else{
+   if(id===8)s=s.replace(/(\d) moutons? sur 3/g,'$1 of 3 sheep').replace(/^« (.+) »$/,'“$1”');
+   if(id===9)s=s.replace(/MISSION (\d) SUR (\d)/g,'MISSION $1 OF $2');
+ }
+ return s;
+}
+function translate(s){
+ if(!s||!s.trim())return s;
+ const k=norm(s);
+ if(k.length>20000)return s;
+ let v=lookup(k);
+ if(v===k&&lang!==source&&k.length>60)v=k.split(/(?<=[.!?]) +/).map(lookup).join(' ');
+ if(v===k)return s;
+ return s.slice(0,s.length-s.trimStart().length)+v+s.slice(s.trimEnd().length);
+}
+function text(n){
+ const el=n.parentElement;if(!el||!n.data.trim()||el.closest(skip))return;
+ if(el.tagName==='OPTION'&&!el.hasAttribute('value'))el.setAttribute('value',el.value);
+ const item=seen.get(n),before=n.data,original=item?.out===before?item.src:before;
+ const out=translate(original);seen.set(n,{src:original,out});if(out!==before)n.data=out;
+}
+const attrNames=['aria-label','title','placeholder','alt','aria-description'];
+function attr(el){
+ if(el.closest(skip))return;
+ let memory=atts.get(el)||{};
+ for(const name of attrNames){
+  let before=el.getAttribute(name);if(!before)continue;
+  const original=memory[name]?.out===before?memory[name].src:before;
+  let out=translate(original);memory[name]={src:original,out};
+  if(before!==out)el.setAttribute(name,out);
+ }
+ atts.set(el,memory);
+}
+function walk(el){
+ if(el.nodeType===3){text(el);return}
+ if(el.nodeType!==1||el.matches(skip))return;
+ if(el.hasAttributes())attr(el);
+ const tw=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);
+ let n;while((n=tw.nextNode()))text(n);
+ for(const p of el.querySelectorAll('[title],[aria-label],[placeholder],[alt],[aria-description]'))attr(p);
+}
+const observer=new MutationObserver(rows=>{
+ for(const row of rows){
+  if(row.type==='childList'){for(const x of row.addedNodes)if(x.isConnected)walk(x)}
+  else if(row.type==='attributes')attr(row.target);
+  else text(row.target);
+ }
+});
+window.ajL10n=translate;window.ajLocale=()=>lang;
+root.lang=lang+'-CA';
+const mediaOrigin=document.querySelector('iframe[src*=".chatgpt.site/"]');
+function notify(){
+ const frame=document.querySelector('iframe[src*=".chatgpt.site/"]');
+ if(frame){let u=new URL(frame.src);if(['https://market-turn-watch-aj.deepember.chatgpt.site','https://market-observatory-aj.deepember.chatgpt.site'].includes(u.origin))frame.contentWindow?.postMessage({type:'aj-language',lang},u.origin)}
+}
+let btn;
+function set(l,save=false){
+ if(l!=='en'&&l!=='fr')return;
+ lang=l;root.lang=lang+'-CA';
+ if(save){
+  try{localStorage.setItem(key,l)}catch{}
+  if(explicit==='fr'||explicit==='en')try{let u=new URL(location.href);if(u.searchParams.has('lang'))u.searchParams.set('lang',l);if(/^#(en|fr)$/.test(u.hash))u.hash=l;else if(/lang=/.test(u.hash))u.hash=u.hash.replace(/lang=(en|fr)/,'lang='+l);history.replaceState(history.state,'',u)}catch{}
+ }
+ if(!btn)return;
+ btn.textContent=lang==='en'?'FR':'EN';btn.lang=lang==='en'?'fr':'en';
+ btn.setAttribute('aria-label',lang==='en'?'Afficher en français':'View in English');
+ observer.disconnect();
+ walk(document.body);walk(document.querySelector('title')||document.head);
+ for(const meta of document.querySelectorAll('meta[name=description],meta[property="og:description"],meta[property="og:title"]')){
+  if(!meta.dataset.ajSrc)meta.dataset.ajSrc=meta.content;
+  meta.content=translate(meta.dataset.ajSrc)
+ }
+ const guide=document.getElementById('meal-guide');
+ if(guide)guide.href=lang==='fr'?'/fr/blog/planifier-repas-circulaires/':'/blog/grocery-flyer-meal-planning/';
+ document.querySelectorAll('a[href*=".deepember.chatgpt.site/"]').forEach(a=>{const u=new URL(a.href);u.searchParams.set('lang',lang);a.href=u.href});
+ observer.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:attrNames});
+ notify();window.dispatchEvent(new CustomEvent('aj-locale-change',{detail:l}));
+}
+function init(){
+ btn=document.createElement('button');btn.id='aj-locale';btn.type='button';
+ const top=document.querySelector('.aj-in')||document.querySelector('header.mast,header.wrap.top');
+ if(kind==='site'){if(!embedded)document.body.prepend(btn)}
+ else if(top){const sign=top.querySelector('.aj-sign');if(sign)sign.after(btn);else top.append(btn)}
+ else document.body.prepend(btn);
+ if(embedded)parent.postMessage({type:'aj-language-ready'},host);
+ btn.onclick=()=>set(lang==='fr'?'en':'fr',true);set(lang);
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+window.addEventListener('message',e=>{
+ if(embedded&&e.source===parent&&e.origin===host&&e.data?.type==='aj-language')set(e.data.lang,true);
+ const frame=document.querySelector('iframe[src*=".chatgpt.site/"]');
+ if(frame&&e.source===frame.contentWindow&&e.origin===new URL(frame.src).origin&&e.data?.type==='aj-language-ready')notify()
+});
+window.addEventListener('pageshow',e=>{if(e.persisted&&!['en','fr'].includes(explicit))try{set(localStorage.getItem(key)==='fr'?'fr':'en')}catch{}});
+})();
+</script>
 </head>
 <body class="aj-app"><header class="mast"><a class="aj-sign" href="../" aria-label="Arnaud Joakim home"><img width="42" height="42" src="../brand/pilot-light.svg" alt="">Arnaud Joakim</a><a href="../#tools">All tools</a></header>
 <main>
