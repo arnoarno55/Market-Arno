@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en-CA"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Market Cycles | Arnaud Joakim</title>
+<title>Market Cycles · Stock market drawdown simulator | Arnaud Joakim</title>
 <meta name="description" content="Replay a market drawdown one day at a time and see when a 20% drop becomes visible. Compare your own historical cycles locally.">
 <link rel="canonical" href="https://arnaudjoakim.com/market/">
 <meta name="theme-color" content="#FFFAF2">
@@ -183,6 +183,7 @@ const phrases=Object.keys(more).sort((a,b)=>b.length-a.length);
 const esc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
 const pattern=phrases.length?new RegExp('(?<![\\p{L}])(?:'+phrases.map(esc).join('|')+')(?![\\p{L}])','gu'):null;
 function lookup(s){
+ if(s==="Market Cycles · Stock market drawdown simulator | Arnaud Joakim")return lang==="fr"?"Cycles de marché · Simulateur de baisses boursières | Arnaud Joakim":"Market Cycles · Stock market drawdown simulator | Arnaud Joakim";
  if(lang===source)return s;
  if(has(strings,s))return strings[s];
  if(has(more,s))return more[s];
@@ -288,6 +289,8 @@ window.addEventListener('message',e=>{
 window.addEventListener('pageshow',e=>{if(e.persisted&&!['en','fr'].includes(explicit))try{set(localStorage.getItem(key)==='fr'?'fr':'en')}catch{}});
 })();
 </script>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"Market Cycles · Stock market drawdown simulator","url":"https://arnaudjoakim.com/market/","inLanguage":["en-CA","fr-CA"],"operatingSystem":"Web"}]</script>
+<style>.related-tool{clear:both;padding:1rem;text-align:center;background:var(--aj-cream,#fffaf2);font:600 1rem/1.5 var(--aj-text,sans-serif)}.related-tool a{color:var(--aj-royal,#1645b5);text-decoration:underline}.related-tool a:focus-visible{outline:3px solid currentColor;outline-offset:3px}html:lang(fr) .related-tool [lang=en],html:not(:lang(fr)) .related-tool [lang=fr]{display:none}</style>
 </head>
 <body class="aj-app"><header class="mast"><a class="aj-sign" href="../" aria-label="Arnaud Joakim home"><img width="42" height="42" src="../brand/pilot-light.svg" alt="">Arnaud Joakim</a><a href="../#tools">All tools</a></header>
 <main>
@@ -361,7 +364,8 @@ by('replay-file').addEventListener('change',async e=>{const f=e.target.files[0];
 setup(replayDemo);
 })();
 
-</script><div id="aj-end" role="contentinfo">
+</script><aside translate="no" class="related-tool"><a lang="en" href="/market-turn-watch/">Market turning points</a><a lang="fr" href="/market-turn-watch/">Sommets et creux du marché</a></aside>
+<div id="aj-end" role="contentinfo">
   <div class="aj-base">
     <div class="aj-row">
       <div><a class="aj-name" href="/" data-foot="home"><img src="/brand/pilot-light.svg" alt="" width="39" height="39">Arnaud Joakim</a>
