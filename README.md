@@ -1,9 +1,52 @@
 # Market Cycles
 
-[Try the interactive replay](https://arnaudjoakim.com/market/). The example uses synthetic data. JSON imports are processed locally. The repository contains no private history or database. The production site uses Google Tag Manager for GA4 page measurement. Imported data stays in your browser. Use the analytics control at the bottom of the page to opt out. Do not commit datasets or workbooks. Only the three static files in site/ can be published.
+Replay a 20% decline or inspect a revised economic release as of a chosen date. The intended reader can compare the first reading with the estimate known by the selected day, then rewind without seeing future revisions.
 
-## Publishing
+- [English](https://arnaudjoakim.com/market/?lang=en) · [Français](https://arnaudjoakim.com/market/?lang=fr)
+- The public and indexable page is [Market Cycles](https://arnaudjoakim.com/market/). English is the first-visit default. Explicit language links take precedence over a saved choice. A language change retains the date, indicator, period, loaded data and filters. Existing `#fr` and `#en` links work.
+- The production file mapping supports one HTML document. An independent French folder, reciprocal language annotations and a second sitemap URL require a coordinated host and sitemap release. The language selector uses the existing canonical page.
+- The interface uses Pilot Light assets from `/brand/`. Use the original header artwork in both colour schemes, and keep the bilingual footer and privacy control.
 
-Changes to `site/style.css`, `site/app.js`, `site/index.html` on `main` trigger **Publish to InMotion** in GitHub Actions. Deployment code changes also trigger a check. Review changes on a branch first. A merge is a release. The workflow previews phone and desktop layouts with the shared /brand/ assets, then publishes only the listed files and checks their live bytes over HTTPS. No hosting password is stored in GitHub.
+## Replays
 
-To retry, run the workflow manually on the latest main. To roll back, revert the affected files on main. A direct cPanel change pauses deployment if it conflicts with GitHub. Reconcile both copies first. New filenames require a matching change to the server allowlist, client and workflow. For local checks, run `python3 -I deploy.py check` with Python 3.10+, Node and Chrome available. The deployed page uses the site's shared /brand/ directory.
+**Reset example** restores synthetic closing prices and earnings. A fall from 105 to 84.01 stays above the 20% threshold. At 84 the decline qualifies. A return to 105 clears it.
+
+**US jobs & Fed · 2024** starts on September 18. July US nonfarm payroll growth is the seasonally adjusted monthly change in jobs. The example market price remains at 100 throughout, so these data cannot measure a market reaction. Advance or rewind across the official releases.
+
+| July 2024 payroll publication | Jobs | Change from prior estimate |
+| --- | ---: | ---: |
+| [BLS · August 2](https://www.bls.gov/news.release/archives/empsit_08022024.htm) | +114,000 | First estimate |
+| [BLS · September 6](https://www.bls.gov/news.release/archives/empsit_09062024.htm) | +89,000 | −25,000 |
+| [BLS · October 4](https://www.bls.gov/news.release/archives/empsit_10042024.htm) | +144,000 | +55,000 |
+
+The Federal Reserve indicator uses the **announced** upper limit of the target range. [July 31](https://www.federalreserve.gov/newsevents/pressreleases/monetary20240731a.htm) and [September 18](https://www.federalreserve.gov/newsevents/pressreleases/monetary20240918a.htm) are separate decisions. Each has its own period. Release links display Eastern time. The replay has end-of-day precision only. It cannot establish which values were available before an intraday decision or prove a trading signal.
+
+## Local files
+
+Replay JSON accepts a `label`, ascending `closes` with unique dates and positive values, and `indicators` with unique IDs, labels, units, sources and observations. Use ISO dates. All vintages for a period share its `period` and carry their own `released` and `value`. The chart includes every release through the selected day. The detail panel defaults to the period of the latest publication. Choose another known period to inspect earlier estimates. Same-day rows for a period keep file order. Percentage differences use percentage points. Daily replay stops at the final close.
+
+The separate cycle import accepts version 1 output from `export_dataset.py`. Local files and their text stay in memory. Labels supplied by the reader retain their original language. Imported URLs never become clickable. Invalid files preserve the previous view and produce a localized error. Use the private import controls only for trusted local data. Keep datasets and workbooks out of Git.
+
+## Measurement
+
+On production, the existing GTM loader requests one container on an eligible navigation. Consent settings, opt-out and Global Privacy Control apply. Preview hosts do not load it. Actions use a fixed code in both languages. No selected value, period, file name, source URL, release contents, query string or fragment is sent by the app. A requested navigation can be counted before the destination loads.
+
+| Trigger | Event and fixed action, once per deliberate activation |
+| --- | --- |
+| Confirm recent same-tab selection | `app_select` · `card_click` |
+| Language, tools or logo | `app_action` · `language_change`, `all_tools`, `return_home` |
+| Examples | `app_action` · `demo_reset`, `jobs_replay` |
+| Date, step, indicator or period | `app_action` · `replay_change`, `replay_step`, `indicator_change`, `period_change` |
+| Format or official link | `app_action` · `format_toggle`, `release_source` |
+| Filter, comparison, cycle details | `app_action` · `index_change`, `turn_filter`, `comparison_change`, `turn_open` |
+| Related app | `app_action` · `open_turn_watch`, `open_observatory` |
+| Footer links | `portfolio_action` · `footer_home`, `footer_tools`, `footer_profile`, `footer_linkedin`, `footer_contact`, `footer_top` |
+| Privacy, imports, import errors, automatic rendering | Excluded to protect local inputs and privacy choices, and avoid duplicate actions |
+
+## Checks and recovery
+
+Run `node --test tests/replay.test.cjs` and `python3 -I deploy.py check` with Node, Python 3.10+, Google Chrome and access to the public brand assets. Verify both languages on a narrow phone and desktop with keyboard, dark mode, 200% zoom and analytics intercepted. Check both examples, source visibility, file failures, language switching and reloading. Verify that the September 5 view shows 114,000 and cannot expose the September or October releases. Check ordinary and fresh HTTPS responses, the homepage card, language links, GTM privacy controls and processed reports separately.
+
+The GitHub Actions workflow **Publish to InMotion** runs on relevant pushes to main. Only `site/index.html`, `site/app.js` and `site/style.css` are deployed. Keep the existing allowlist and deployment checks. Investigate any live content conflict before a retry.
+
+The last verified version before the revision feature is `2ed0ab2e6173c69c44082a638207da6061fb04f0`. Rehearse recovery on a fresh branch from current main. Compare changes since the release and preserve intervening edits. If the three site files are still the exact revision to reverse, restore them with `git restore --source=2ed0ab2e6173c69c44082a638207da6061fb04f0 -- site/index.html site/app.js site/style.css`. Otherwise revert only the affected code and retest. Restore matching tests and documentation as needed. Run the prior layout check, verify the January 5 threshold and reset in English and French, and compare each restored file against its expected bytes. Commit the rollback and use the normal release workflow. Recheck both live languages and all three files after release.

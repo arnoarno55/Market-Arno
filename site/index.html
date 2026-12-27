@@ -1,9 +1,29 @@
 <!doctype html>
 <html lang="en-CA"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Market Cycles · Stock market drawdown simulator | Arnaud Joakim</title>
-<meta name="description" content="Replay a market drawdown one day at a time and see when a 20% drop becomes visible. Compare your own historical cycles locally.">
+<title>Market Cycles · Drawdowns and economic revisions | Arnaud Joakim</title>
+<meta name="description" content="Replay a 20% stock market decline or follow US payroll revisions. Compare the first estimate with the figure available on each date, then explore your own data.">
 <link rel="canonical" href="https://arnaudjoakim.com/market/">
+<meta property="og:title" content="Market Cycles · Drawdowns and economic revisions | Arnaud Joakim">
+<meta property="og:description" content="Replay a 20% stock market decline or follow US payroll revisions. Compare the first estimate with the figure available on each date, then explore your own data.">
+<meta property="og:url" content="https://arnaudjoakim.com/market/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://arnaudjoakim.com/brand/images/social-1200x630.png">
+<meta property="og:image:alt" content="Arnaud Joakim and the Pilot Light J">
+<script>
+(() => {
+  const root = document.documentElement;
+  const direct = new URLSearchParams(location.search).get('lang') ||
+    new URLSearchParams(location.hash.slice(1)).get('lang') || location.hash.slice(1);
+  let lang = 'en';
+  try { if (localStorage.getItem('aj.language.v1') === 'fr') lang = 'fr'; } catch {}
+  root.lang = (['en', 'fr'].includes(direct) ? direct : lang) + '-CA';
+  const theme = matchMedia('(prefers-color-scheme:dark)');
+  const apply = () => { root.dataset.ajTheme = theme.matches ? 'dark' : 'light'; };
+  apply();
+  theme.addEventListener('change', apply);
+})();
+</script>
 <meta name="theme-color" content="#FFFAF2">
 <link rel="icon" type="image/svg+xml" href="../brand/icons/favicon.svg">
 <link rel="icon" sizes="32x32" href="../brand/icons/favicon-32.png">
@@ -12,8 +32,8 @@
 <link rel="icon" sizes="512x512" href="../brand/icons/app-512.png">
 <link rel="stylesheet" href="../brand/brand.css">
 <link rel="stylesheet" href="../brand/site.css">
-<link rel="stylesheet" href="style.css">
-<script defer src="app.js"></script>
+<link rel="stylesheet" href="style.css?v=20261227">
+<script defer src="app.js?v=20261227"></script>
 <!-- Pilot Light analytics via Tag Manager -->
 <script>
 (() => {
@@ -34,11 +54,19 @@
   const bindings = [
     {"#aj-locale":"language_change",
       "#replay-reset": "demo_reset",
-      "#rows button,polygon.top,polygon.bottom,polygon.pending": "turn_open"
+      "#replay-jobs": "jobs_replay",
+      "#previous-day,#next-day": "replay_step",
+      "#history a": "release_source",
+      "#format summary": "format_toggle",
+      "#related-watch": "open_turn_watch",
+      "#related-observatory": "open_observatory",
+      "#tools": "all_tools",
+      "#rows button,.point": "turn_open"
     },
     {
       "#replay-range": "replay_change",
       "#replay-indicator": "indicator_change",
+      "#period": "period_change",
       "#index": "index_change",
       "#turn,#final": "turn_filter",
       "#cmp-a,#cmp-b,#cmp-since": "comparison_change"
@@ -65,6 +93,10 @@
     },true);
   });
 
+
+  document.addEventListener('keydown', e => {
+    if (e.isTrusted && !e.repeat && ['Enter', ' '].includes(e.key) && e.target.closest?.('.point')) usage('turn_open');
+  }, true);
 
   function render() {
     if (!button) return;
@@ -168,203 +200,144 @@
 @media(max-width:800px){#aj-end .aj-row{align-items:flex-start;flex-direction:column;gap:14px}#aj-end .aj-group{gap:5px 20px}#aj-end .aj-bottom{flex-direction:column-reverse;gap:8px;margin-top:20px}#aj-end .aj-base{padding-block:26px}#aj-end .aj-name{font-size:22px}}
 @media print{#aj-end{display:none}}
 </style>
-<style>#aj-locale{display:inline-flex!important;flex:0 0 auto;align-items:center;justify-content:center;min-width:46px;width:auto;height:42px;min-height:42px;max-height:none;box-sizing:border-box;padding:0 11px;border-radius:25px;border:1px solid #204cba;color:#143d9d;background:#fffcf7;font:700 15px/1.2 system-ui,sans-serif;letter-spacing:.02em;cursor:pointer;white-space:nowrap;box-shadow:none;margin:0;z-index:5}#aj-locale:hover{background:#d6eaff}#aj-locale:focus-visible{outline:3px solid #ec952a;outline-offset:2px}@media(max-width:600px){.aj-in,.mast:has(#aj-locale),.top:has(#aj-locale){flex-wrap:wrap!important;height:auto!important;gap:8px!important}.aj-in .aj-credit{white-space:normal;line-height:1.2}.aj-in .aj-strap{display:none!important}.aj-in .open-app{font-size:13px;padding:9px}.aj-in .aj-sign,.mast .aj-sign,.wrap.top .aj-sign{font-size:15px}html:lang(fr) h1,html:lang(fr) h2,html:lang(fr) h3{overflow-wrap:anywhere}}</style>
-<script>(()=>{
-'use strict';
-const {source,strings,more,kind,id}={"id": 1, "kind": "app", "source": "en", "strings": {"Cycle timeline, closing index levels on a logarithmic scale": "Chronologie du cycle, en fermant les niveaux d'indice sur une échelle logarithmique"}, "more": {"Arnaud Joakim home": "Accueil d’Arnaud Joakim", "All tools": "Tous les outils", "Market Cycles": "Cycles de marché", "When did the market": "Quand le marché a-t-il", "Crisis replay": "Revivre une crise", "Drag the date to see what was known that day. A 20% fall from the peak marks a bear market in this example.": "Déplacez le curseur pour voir les données disponibles chaque jour. Dans cet exemple, une baisse de 20 % depuis le sommet marque un marché baissier.", "Replay date": "Date de la simulation", "Indicator": "Indicateur", "Market close": "Clôture du marché", "Indicator releases": "Publication des indicateurs", "Open a private replay dataset": "Ouvrir mes données de simulation", "Reset example": "Réinitialiser l'exemple", "Replay data format": "Format des données de simulation", "Explore your own cycles": "Explorez vos propres cycles", "Data and filters": "Données et filtres", "Open a cycle dataset": "Charger les données de cycles", "Index": "Indice", "Highlight": "Mettre en évidence", "Tops & bottoms": "Sommets et creux", "Tops": "Sommets", "Bottoms": "Creux", "Confirmed bottoms only": "Creux confirmés seulement", "Use a Market Cycles JSON export. Your data stays in this browser.": "Utilisez un fichier JSON exporté de Market Cycles. Vos données restent dans votre navigateur.", "Cycle timeline": "Chronologie des cycles", "▲ Major top · ▼ Bottom · ◇ Provisional bottom. Connecting lines link each cycle’s extremes, not daily prices.": "▲ Sommet majeur · ▼ Creux · ◇ Creux provisoire. Les lignes relient les extrêmes de chaque cycle. Les cours quotidiens ne sont pas affichés.", "Select a point or row to see the cycle details.": "Sélectionnez un point ou une ligne pour voir les détails du cycle.", "Compare markets": "Comparer les marchés", "Same start date for both indices. Medians reflect qualifying 20% record-close declines, not all corrections.": "Les deux indices partent de la même date. Seules les baisses d’au moins 20 % depuis un record de clôture entrent dans le calcul des médianes.", "First index": "Premier indice", "Second index": "Deuxième indice", "Since": "Depuis", "Start of shared coverage": "Début de la couverture partagée", "March 2007": "Mars 2007", "Historical signal tests": "Tests des signaux passés", "Market": "Marché", "Rule": "Règle", "Outcomes / alerts": "Résultats / alertes", "Baseline error": "Erreur de référence", "With peer breadth": "Avec les autres indices", "Historical cycles": "Cycles historiques", "Major top": "Sommet majeur", "Bottom observed": "Creux observé", "Decline": "Baisse", "Days down": "Jours de baisse", "Previous peak regained": "Retour au sommet précédent", "Days to regain": "Délai de reprise (jours)", "A major cycle begins at a record close followed by a decline of at least 20% before recovery. A bottom is final only after the previous record is regained. Dates are historical observations, not real-time signals.": "Un cycle majeur commence par une clôture record suivie d’une baisse d’au moins 20 %. Le creux est confirmé quand l’indice retrouve son sommet précédent. Il s’agit d’observations historiques, sans signal en temps réel.", "Replay a market drawdown one day at a time and see when a 20% drop becomes visible. Compare your own historical cycles locally.": "Revivez une baisse du marché jour après jour et repérez le moment où elle atteint 20 %. Comparez vos cycles historiques dans le navigateur.", "Illustrative data · not historical": "Données indicatives · non historiques", "Synthetic example": "Exemple synthétique", "Invalid replay JSON. Check the replay data format.": "Fichier JSON invalide. Vérifiez le format des données de simulation.", "No observations available by this date.": "Aucune observation disponible à cette date.", "Latest close:": "Dernière clôture :", "qualified on": "seuil atteint le", "). Source:": "). Source :", "No release for this indicator was available yet. Source:": "Aucune donnée publiée à cette date. Source :", "Replay file exceeds 5 MB.": "Le fichier de simulation dépasse 5 Mo.", "Previous record regained": "Record précédent atteint de nouveau", "on an unspecified date": "à une date non précisée", "Bottom is provisional: the previous record had not been regained at the cutoff.": "Creux provisoire. À la date limite, le record précédent n’avait pas été retrouvé.", "The decline crossed 20% on": "La baisse a franchi le seuil de 20 % le", "This is not a valid Market Cycles dataset.": "Ce n'est pas un ensemble de données valide sur les cycles du marché.", "Data loaded locally. Nothing was uploaded.": "Données chargées localement. Aucun fichier envoyé.", "Cycles shown": "Cycles montrés", "Deepest decline": "Déclin le plus profond", "Data through": "Données jusqu’au", "No cycles match these filters.": "Aucun cycle ne correspond à ces filtres.", "major top": "sommet majeur", "provisional bottom": "creux provisoire", "Common window:": "Période commune :", "to": "à", "Metric": "métrique", "Major cycles": "Principaux cycles", "Median decline": "Baisse médiane", "Median days to bottom": "Délai médian avant le creux", "Cycles with a recorded recovery": "Cycles avec récupération enregistrée", "Median days to recover from peak": "Délai médian de reprise", "All markets": "Tous les marchés", "The dataset is too large.": "L'ensemble de données est trop grand.", "turn?": "changé de cap ?", "bottom": "creux", "Peak on": "Sommet le", "No active 20% drawdown has been confirmed.": "Aucune baisse en cours de 20 % n’est confirmée.", "for": "pour", "published": "publié le", "top": "sommet", "onward": "et après", "Recovery medians exclude cycles not yet recovered by the shared end date.": "Les médianes de reprise excluent les cycles encore en baisse à la fin de la période commune.", "S&P 500 earnings growth (year over year)": "Croissance annuelle des bénéfices du S&P 500"}};
-const key="aj.language.v1",root=document.documentElement,host="https://arnaudjoakim.com",embedded=kind==="site"&&parent!==window;
-const explicit=new URLSearchParams(location.search).get("lang")||new URLSearchParams(location.hash.slice(1)).get("lang")||location.hash.slice(1);
-let lang='en';
-try{if(localStorage.getItem(key)==='fr')lang='fr'}catch{}
-if(['fr','en'].includes(explicit))lang=explicit;
-const seen=new WeakMap(),atts=new WeakMap(),skip='script,style,template,textarea,pre,code,noscript,iframe,[contenteditable=true],#aj-locale,#aj-end,[translate=no],.notranslate,.comment-content,#comments,#wpadminbar,.aj-no-i18n';
-const norm=s=>s.trim().replace(/\s+/g,' '),has=(d,k)=>Object.prototype.hasOwnProperty.call(d,k);
-const phrases=Object.keys(more).sort((a,b)=>b.length-a.length);
-const esc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
-const pattern=phrases.length?new RegExp('(?<![\\p{L}])(?:'+phrases.map(esc).join('|')+')(?![\\p{L}])','gu'):null;
-function lookup(s){
- if(s==="Market Cycles · Stock market drawdown simulator | Arnaud Joakim")return lang==="fr"?"Cycles de marché · Simulateur de baisses boursières | Arnaud Joakim":"Market Cycles · Stock market drawdown simulator | Arnaud Joakim";
- if(lang===source)return s;
- if(has(strings,s))return strings[s];
- if(has(more,s))return more[s];
- if(pattern)s=s.replace(pattern,m=>more[m]);
- if(lang==='fr'){
-   if(id===7)s=s.replace(/\b(janv\.|févr\.|mars|avr\.|mai|juin|juill\.|août|sept\.|oct\.|nov\.|déc\.) (\d{1,2})\b/g,'$2 $1');
-   if(id===3||id===7)s=s.replace(/\$([\d,]+(?:\.\d{1,2})?)/g,(_,a)=>a.replaceAll(',',' ').replace('.',',')+' $');
-   if(id===3)s=s.replace(/(\d)\.(\d+)(?=×)/g,'$1,$2');
-   s=s.replace(/(\d) (servings|portions|items|stores|meals|offers|recipes|deals)\b/g,(_,v,k)=>v+' '+({servings:'portions',items:'articles',stores:'magasins',meals:'repas',offers:'offres',recipes:'recettes',deals:'rabais'}[k]||k));
- }else{
-   if(id===8)s=s.replace(/(\d) moutons? sur 3/g,'$1 of 3 sheep').replace(/^« (.+) »$/,'“$1”');
-   if(id===9)s=s.replace(/MISSION (\d) SUR (\d)/g,'MISSION $1 OF $2');
- }
- return s;
-}
-function translate(s){
- if(!s||!s.trim())return s;
- const k=norm(s);
- if(k.length>20000)return s;
- let v=lookup(k);
- if(v===k&&lang!==source&&k.length>60)v=k.split(/(?<=[.!?]) +/).map(lookup).join(' ');
- if(v===k)return s;
- return s.slice(0,s.length-s.trimStart().length)+v+s.slice(s.trimEnd().length);
-}
-function text(n){
- const el=n.parentElement;if(!el||!n.data.trim()||el.closest(skip))return;
- if(el.tagName==='OPTION'&&!el.hasAttribute('value'))el.setAttribute('value',el.value);
- const item=seen.get(n),before=n.data,original=item?.out===before?item.src:before;
- const out=translate(original);seen.set(n,{src:original,out});if(out!==before)n.data=out;
-}
-const attrNames=['aria-label','title','placeholder','alt','aria-description'];
-function attr(el){
- if(el.closest(skip))return;
- let memory=atts.get(el)||{};
- for(const name of attrNames){
-  let before=el.getAttribute(name);if(!before)continue;
-  const original=memory[name]?.out===before?memory[name].src:before;
-  let out=translate(original);memory[name]={src:original,out};
-  if(before!==out)el.setAttribute(name,out);
- }
- atts.set(el,memory);
-}
-function walk(el){
- if(el.nodeType===3){text(el);return}
- if(el.nodeType!==1||el.matches(skip))return;
- if(el.hasAttributes())attr(el);
- const tw=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);
- let n;while((n=tw.nextNode()))text(n);
- for(const p of el.querySelectorAll('[title],[aria-label],[placeholder],[alt],[aria-description]'))attr(p);
-}
-const observer=new MutationObserver(rows=>{
- for(const row of rows){
-  if(row.type==='childList'){for(const x of row.addedNodes)if(x.isConnected)walk(x)}
-  else if(row.type==='attributes')attr(row.target);
-  else text(row.target);
- }
-});
-window.ajL10n=translate;window.ajLocale=()=>lang;
-root.lang=lang+'-CA';
-const mediaOrigin=document.querySelector('iframe[src*=".chatgpt.site/"]');
-function notify(){
- const frame=document.querySelector('iframe[src*=".chatgpt.site/"]');
- if(frame){let u=new URL(frame.src);if(['https://market-turn-watch-aj.deepember.chatgpt.site','https://market-observatory-aj.deepember.chatgpt.site'].includes(u.origin))frame.contentWindow?.postMessage({type:'aj-language',lang},u.origin)}
-}
-let btn;
-function set(l,save=false){
- if(l!=='en'&&l!=='fr')return;
- lang=l;root.lang=lang+'-CA';
- if(save){
-  try{localStorage.setItem(key,l)}catch{}
-  if(explicit==='fr'||explicit==='en')try{let u=new URL(location.href);if(u.searchParams.has('lang'))u.searchParams.set('lang',l);if(/^#(en|fr)$/.test(u.hash))u.hash=l;else if(/lang=/.test(u.hash))u.hash=u.hash.replace(/lang=(en|fr)/,'lang='+l);history.replaceState(history.state,'',u)}catch{}
- }
- if(!btn)return;
- btn.textContent=lang==='en'?'FR':'EN';btn.lang=lang==='en'?'fr':'en';
- btn.setAttribute('aria-label',lang==='en'?'Afficher en français':'View in English');
- observer.disconnect();
- walk(document.body);walk(document.querySelector('title')||document.head);
- for(const meta of document.querySelectorAll('meta[name=description],meta[property="og:description"],meta[property="og:title"]')){
-  if(!meta.dataset.ajSrc)meta.dataset.ajSrc=meta.content;
-  meta.content=translate(meta.dataset.ajSrc)
- }
- const guide=document.getElementById('meal-guide');
- if(guide)guide.href=lang==='fr'?'/fr/blog/planifier-repas-circulaires/':'/blog/grocery-flyer-meal-planning/';
- document.querySelectorAll('a[href*=".deepember.chatgpt.site/"]').forEach(a=>{const u=new URL(a.href);u.searchParams.set('lang',lang);a.href=u.href});
- observer.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:attrNames});
- notify();window.dispatchEvent(new CustomEvent('aj-locale-change',{detail:l}));
-}
-function init(){
- btn=document.createElement('button');btn.id='aj-locale';btn.type='button';
- const top=document.querySelector('.aj-in')||document.querySelector('header.mast,header.wrap.top');
- if(kind==='site'){if(!embedded)document.body.prepend(btn)}
- else if(top){const sign=top.querySelector('.aj-sign');if(sign)sign.after(btn);else top.append(btn)}
- else document.body.prepend(btn);
- if(embedded)parent.postMessage({type:'aj-language-ready'},host);
- btn.onclick=()=>set(lang==='fr'?'en':'fr',true);set(lang);
-}
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
-window.addEventListener('message',e=>{
- if(embedded&&e.source===parent&&e.origin===host&&e.data?.type==='aj-language')set(e.data.lang,true);
- const frame=document.querySelector('iframe[src*=".chatgpt.site/"]');
- if(frame&&e.source===frame.contentWindow&&e.origin===new URL(frame.src).origin&&e.data?.type==='aj-language-ready')notify()
-});
-window.addEventListener('pageshow',e=>{if(e.persisted&&!['en','fr'].includes(explicit))try{set(localStorage.getItem(key)==='fr'?'fr':'en')}catch{}});
-})();
-</script>
-<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"Market Cycles · Stock market drawdown simulator","url":"https://arnaudjoakim.com/market/","inLanguage":["en-CA","fr-CA"],"operatingSystem":"Web"}]</script>
-<style>.related-tool{clear:both;padding:1rem;text-align:center;background:var(--aj-cream,#fffaf2);font:600 1rem/1.5 var(--aj-text,sans-serif)}.related-tool a{color:var(--aj-royal,#1645b5);text-decoration:underline}.related-tool a:focus-visible{outline:3px solid currentColor;outline-offset:3px}html:lang(fr) .related-tool [lang=en],html:not(:lang(fr)) .related-tool [lang=fr]{display:none}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Market Cycles", "url": "https://arnaudjoakim.com/market/", "description": "Replay a 20% stock market decline or follow US payroll revisions. Compare the first estimate with the figure available on each date, then explore your own data.", "inLanguage": ["en-CA", "fr-CA"], "applicationCategory": "FinanceApplication", "operatingSystem": "Web"}</script>
 </head>
-<body class="aj-app"><header class="mast"><a class="aj-sign" href="../" aria-label="Arnaud Joakim home"><img width="42" height="42" src="../brand/pilot-light.svg" alt="">Arnaud Joakim</a><a href="../#tools">All tools</a></header>
+<body class="aj-app" id="top">
+<header class="mast">
+  <a class="aj-sign" href="../" aria-label="Arnaud Joakim home">
+    <picture><source media="(prefers-color-scheme:dark)" srcset="../brand/pilot-light-dark.svg"><img width="42" height="42" src="../brand/pilot-light.svg" alt=""></picture>
+    Arnaud Joakim
+  </a>
+  <nav><a id="tools" href="../#tools"><span lang="en">All tools</span><span lang="fr">Outils</span></a>
+    <button id="aj-locale" type="button">
+      <span lang="en" aria-label="Afficher en français">FR</span><span lang="fr" aria-label="View in English">EN</span>
+    </button>
+  </nav>
+</header>
 <main>
-<header><div class="eyebrow">Market Cycles</div><h1>When did the market <em>turn?</em></h1></header>
-<article id="replay"><div class="cap"><h2>Crisis replay</h2><p id="replay-title"></p></div><p>Drag the date to see what was known that day. A 20% fall from the peak marks a bear market in this example.</p><div class="toolbar"><label for="replay-range">Replay date <output id="replay-date"></output><input id="replay-range" type="range" min="0" value="0" step="1"></label><label for="replay-indicator">Indicator<select id="replay-indicator"></select></label></div><div class="charts"><div><h3>Market close</h3><div id="replay-prices"></div><p id="replay-market-status" aria-live="polite"></p></div><div><h3>Indicator releases</h3><div id="replay-earnings"></div><p id="replay-earnings-status" aria-live="polite"></p></div></div><p><label for="replay-file">Open a private replay dataset </label><input id="replay-file" type="file" accept=".json,application/json"> <button id="replay-reset" type="button">Reset example</button></p><p id="replay-error" role="alert"></p><details><summary>Replay data format</summary><p>Include label, closes (date and value), indicators (id, label, unit, source and observations). Each observation has period, released and value. Supply ISO dates and use the date the data became available. Local datasets are processed entirely in your browser.</p></details></article><section class="local"><h2>Explore your own cycles</h2><section class="toolbar" aria-label="Data and filters"><label class="upload">Open a cycle dataset<input id="source" type="file" accept=".json,application/json"></label><label>Index<select id="index" disabled></select></label><label>Highlight<select id="turn"><option value="both">Tops &amp; bottoms</option><option value="top">Tops</option><option value="bottom">Bottoms</option></select></label><label><input id="final" type="checkbox"> Confirmed bottoms only</label></section>
-<p id="status" role="status">Use a Market Cycles JSON export. Your data stays in this browser.</p>
-</section><section id="results" hidden><div id="stats" class="stats"></div><article><h2>Cycle timeline</h2><p class="legend">▲ Major top · ▼ Bottom · ◇ Provisional bottom. Connecting lines link each cycle’s extremes, not daily prices.</p><div class="plot" id="plot"></div><p id="detail" aria-live="polite">Select a point or row to see the cycle details.</p></article>
-<article><h2>Compare markets</h2><p>Same start date for both indices. Medians reflect qualifying 20% record-close declines, not all corrections.</p><div class="toolbar"><label>First index<select id="cmp-a"></select></label><label>Second index<select id="cmp-b"></select></label><label>Since<select id="cmp-since"><option value="shared">Start of shared coverage</option><option value="1980-01-01">1980</option><option value="2000-01-01">2000</option><option value="2007-03-01">March 2007</option><option value="2020-01-01">2020</option></select></label></div><p id="cmp-start" aria-live="polite"></p><div class="table-wrap"><table><thead id="cmp-head"></thead><tbody id="cmp-body"></tbody></table></div></article>
-<article id="lab" hidden><h2>Historical signal tests</h2><p>From 2017 onward. Lower probability error (Brier score) is better. The baseline uses the prior event rate. These tests are not live trading signals.</p><div class="table-wrap"><table><thead><tr><th>Market</th><th>Rule</th><th>Outcomes / alerts</th><th>Baseline error</th><th>With peer breadth</th></tr></thead><tbody id="lab-rows"></tbody></table></div></article>
-<article><h2>Historical cycles</h2><div class="table-wrap"><table><thead><tr><th scope="col">Major top</th><th scope="col">Bottom observed</th><th scope="col">Decline</th><th scope="col">Days down</th><th scope="col">Previous peak regained</th><th scope="col">Days to regain</th></tr></thead><tbody id="rows"></tbody></table></div></article></section>
-<footer><p>A major cycle begins at a record close followed by a decline of at least 20% before recovery. A bottom is final only after the previous record is regained. Dates are historical observations, not real-time signals.</p><p id="provenance"></p></footer></main><script>
-'use strict';
-function replayState(closes, observations, day) {
-  const prices=closes.filter(row=>row.date<=day);
-  let peak=null, alert=null;
-  for(const row of prices){
-    if(peak===null||row.value>=peak.value){peak=row;alert=null;}
-    else if(!alert && row.value<=peak.value*0.8){alert={peak:peak.date,known:row.date};}
-  }
-  const visible=new Map();
-  for(const row of observations.filter(r=>r.released<=day).sort((a,b)=>a.released.localeCompare(b.released))) visible.set(row.period,row);
-  return {prices,alert,series:[...visible.values()].sort((a,b)=>a.period.localeCompare(b.period))};
-}
-const replayDemo={"label":"Illustrative data · not historical","closes":[{"date":"2020-01-01","value":100},{"date":"2020-01-02","value":105},{"date":"2020-01-03","value":99},{"date":"2020-01-04","value":84.01},{"date":"2020-01-05","value":84},{"date":"2020-01-06","value":76},{"date":"2020-01-07","value":104.99},{"date":"2020-01-08","value":105}],"indicators":[{"id":"eps","label":"S&P 500 earnings growth (year over year)","unit":"%","source":"Synthetic example","observations":[{"period":"2019-06-30","released":"2020-01-02","value":4},{"period":"2019-09-30","released":"2020-01-04","value":-2},{"period":"2019-09-30","released":"2020-01-06","value":-1}]}]};
-(()=>{
-const by=id=>document.getElementById(id);
-const iso=s=>typeof s==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s)&&Number.isFinite(Date.parse(s))&&new Date(s).toISOString().slice(0,10)===s;
-const safe=s=>typeof s==='string'&&s.length>0&&s.length<180;
-function validReplay(d){
- return safe(d?.label)&&Array.isArray(d.closes)&&d.closes.length>1&&d.closes.every((r,i)=>iso(r?.date)&&Number.isFinite(r.value)&&r.value>0&&(!i||r.date>d.closes[i-1].date))&&
- Array.isArray(d.indicators)&&d.indicators.length>0&&d.indicators.every(s=>safe(s?.id)&&safe(s.label)&&safe(s.unit)&&safe(s.source)&&Array.isArray(s.observations)&&s.observations.every(o=>iso(o?.period)&&iso(o.released)&&o.released>=o.period&&Number.isFinite(o.value)))&&new Set(d.indicators.map(s=>s.id)).size===d.indicators.length;
-}
-let data,days;
-const range=by('replay-range'), select=by('replay-indicator');
-function setup(d){
- if(!validReplay(d))throw Error('Invalid replay JSON. Check the replay data format.');
- data=d;
- days=[...new Set([...d.closes.map(r=>r.date),...d.indicators.flatMap(s=>s.observations.map(r=>r.released))])].filter(day=>day>=d.closes[0].date && day<=d.closes.at(-1).date).sort();
- by('replay-title').textContent=d.label;
- select.replaceChildren(...d.indicators.map(s=>new Option(s.label,s.id)));
- range.max=String(days.length-1);range.value=d===replayDemo?'5':'0';render();
-}
-const ns='http://www.w3.org/2000/svg';
-function graph(id,rows,day){
- const host=by(id);host.replaceChildren();
- const visible=rows.filter(r=>r.date<=day);
- if(!visible.length){host.textContent='No observations available by this date.';return;}
- const vals=visible.map(r=>r.value);
- const min=vals.reduce((a,b)=>Math.min(a,b)), max=vals.reduce((a,b)=>Math.max(a,b));
- const date=s=>Date.parse(s), origin=date(days[0]), cursor=date(day), span=Math.max(86400000,cursor-origin);
- const x=s=>25+550*Math.max(0,(date(s)-origin)/span), y=v=>max===min?74:124-(v-min)/(max-min)*100;
- const add=(parent,tag,props)=>{const el=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(props))el.setAttribute(k,v);parent.append(el);return el;};
- const svg=add(host,'svg',{viewBox:'0 0 600 145','aria-hidden':'true'});
- add(svg,'line',{x1:25,y1:125,x2:575,y2:125,stroke:'#64778b'});
- add(svg,'polyline',{points:visible.map(r=>x(r.date)+','+y(r.value)).join(' '),fill:'none',stroke:'#1645B5','stroke-width':3});
- const latest=visible.at(-1);add(svg,'circle',{cx:x(latest.date),cy:y(latest.value),r:7,fill:'#FFC068',stroke:'#0B1833','stroke-width':2});
-}
-function render(){
- const day=days[Number(range.value)], indicator=data.indicators.find(s=>s.id===select.value);
- range.setAttribute('aria-valuetext',day);
- by('replay-date').textContent=day;
- const state=replayState(data.closes,indicator.observations,day), last=state.series.at(-1);
- by('replay-market-status').textContent='Latest close: '+state.prices.at(-1).value.toLocaleString()+(state.alert?'. Peak on '+state.alert.peak+' qualified on '+state.alert.known+'.':'. No active 20% drawdown has been confirmed.');
- by('replay-earnings-status').textContent=last?last.value.toLocaleString()+' '+indicator.unit+' for '+last.period+' (published '+last.released+'). Source: '+indicator.source:'No release for this indicator was available yet. Source: '+indicator.source;
- graph('replay-prices',state.prices,day);
- graph('replay-earnings',[...state.series].sort((a,b)=>a.released.localeCompare(b.released)).map(r=>({date:r.released,value:r.value})),day);
-}
-range.addEventListener('input',render);select.addEventListener('change',render);
-by('replay-reset').addEventListener('click',()=>{by('replay-file').value='';by('replay-error').textContent='';setup(replayDemo);});
-by('replay-file').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;const error=by('replay-error');try{if(f.size>5000000)throw Error('Replay file exceeds 5 MB.');setup(JSON.parse(await f.text()));error.textContent='';}catch(ex){error.textContent=ex.message;}});
-setup(replayDemo);
-})();
-
-</script><aside translate="no" class="related-tool"><a lang="en" href="/market-turn-watch/">Market turning points</a><a lang="fr" href="/market-turn-watch/">Sommets et creux du marché</a></aside>
+<header>
+  <div class="eyebrow"><span lang="en">Market Cycles</span><span lang="fr">Cycles de marché</span></div>
+  <h1><span lang="en">What did we know <em>that day?</em></span><span lang="fr">Que savait‑on <em>ce jour‑là ?</em></span></h1>
+  <p><span lang="en">Replay a 20% market decline or follow the revisions to US payroll figures. Move the date to see only the information available by the end of that day.</span><span lang="fr">Simulez une baisse de 20 % du marché ou suivez les révisions de l’emploi aux États-Unis. Changez la date pour voir les données disponibles à la fin de chaque journée.</span></p>
+</header>
+<article id="replay">
+  <div class="cap">
+    <h2><span lang="en">Market replay</span><span lang="fr">Simulation de marché</span></h2>
+    <div class="examples">
+      <button id="replay-reset" type="button"><span lang="en">Reset example</span><span lang="fr">Réinitialiser</span></button>
+      <button id="replay-jobs" type="button"><span lang="en">US jobs &amp; Fed · 2024</span><span lang="fr">Emploi et Fed · 2024</span></button>
+    </div>
+  </div>
+  <p id="replay-title" role="status"><span lang="en">Fictional prices and earnings. When did the decline reach 20%?</span><span lang="fr">Cours et bénéfices fictifs. Quand la baisse a-t-elle atteint 20 % ?</span></p>
+  <div class="controls">
+    <div class="day">
+      <label for="replay-range"><span lang="en">Replay date</span><span lang="fr">Date simulée</span></label>
+      <output id="replay-date" for="replay-range"></output>
+      <div class="stepper">
+        <button id="previous-day" type="button" aria-label="Previous date">←</button>
+        <input id="replay-range" type="range" min="0" value="0" step="1">
+        <button id="next-day" type="button" aria-label="Next date">→</button>
+      </div>
+    </div>
+    <label for="replay-indicator" class="indicator">
+      <span lang="en">Indicator</span><span lang="fr">Indicateur</span>
+      <span class="select-box">
+        <span id="indicator-label" aria-hidden="true"><span lang="en">S&amp;P 500 earnings growth (year over year)</span><span lang="fr">Croissance annuelle des bénéfices du S&amp;P 500</span></span>
+        <select id="replay-indicator"></select>
+      </span>
+    </label>
+  </div>
+  <div class="charts">
+    <section>
+      <h3><span lang="en">Market close</span><span lang="fr">Clôture du marché</span></h3>
+      <div id="replay-prices" class="graph"></div>
+      <p id="replay-market-status" aria-live="polite"></p>
+    </section>
+    <section>
+      <h3><span lang="en">Indicator releases</span><span lang="fr">Publications de l’indicateur</span></h3>
+      <div id="replay-earnings" class="graph"></div>
+      <p id="replay-earnings-status" aria-live="polite"></p>
+    </section>
+  </div>
+  <section class="vintages" id="vintages" hidden>
+    <div class="cap">
+      <h3><span lang="en">How the estimate changed</span><span lang="fr">Évolution de l’estimation</span></h3>
+      <label class="period"><span lang="en">Period ending</span><span lang="fr">Fin de période</span><select id="period"></select></label>
+    </div>
+    <dl aria-live="polite">
+      <div><dt><span lang="en">First release</span><span lang="fr">Première publication</span></dt><dd id="first-value"></dd></div>
+      <div><dt><span lang="en">Known by this date</span><span lang="fr">Valeur à cette date</span></dt><dd id="known-value"></dd></div>
+      <div><dt><span lang="en">Total revision</span><span lang="fr">Révision totale</span></dt><dd id="revision"></dd></div>
+    </dl>
+    <p id="history-note"></p>
+    <ol id="history"></ol>
+  </section>
+  <div class="import">
+    <label class="upload"><span lang="en">Open a private replay dataset</span><span lang="fr">Ouvrir ma simulation privée</span><input id="replay-file" type="file" accept=".json,application/json" aria-describedby="replay-error"></label>
+    <details id="format">
+      <summary><span lang="en">Replay data format</span><span lang="fr">Format de la simulation</span></summary>
+      <p><span lang="en">Use a JSON file up to 5 MB. Add a name (<code>label</code>), at least two daily closes (<code>closes</code> with <code>date</code> and <code>value</code> in chronological order) and a list of <code>indicators</code>. Each needs <code>id</code>, <code>label</code>, <code>unit</code>, <code>source</code> and <code>observations</code>.</span><span lang="fr">Utilisez un fichier JSON de 5 Mo maximum. Indiquez un nom (<code>label</code>), au moins deux clôtures quotidiennes (<code>closes</code> avec <code>date</code> et <code>value</code> par ordre chronologique) et une liste <code>indicators</code>. Pour chaque indicateur, précisez <code>id</code>, <code>label</code>, <code>unit</code>, <code>source</code> et <code>observations</code>.</span></p>
+      <p><span lang="en">For each reading, include the period end (<code>period</code>), publication date (<code>released</code>) and <code>value</code>. Use YYYY-MM-DD. For revisions, repeat the same period with a later publication date. The replay ends on the last close. Files stay in this browser.</span><span lang="fr">Pour chaque valeur, précisez la fin de période (<code>period</code>), la date de publication (<code>released</code>) et la valeur (<code>value</code>). Utilisez le format AAAA-MM-JJ. Pour une révision, gardez la même période et indiquez la date de la nouvelle publication. La simulation se termine à la dernière clôture. Les fichiers restent dans votre navigateur.</span></p>
+    </details>
+  </div>
+  <p id="replay-error" role="alert"></p>
+</article>
+<section class="local">
+  <h2><span lang="en">Explore your own cycles</span><span lang="fr">Explorez vos propres cycles</span></h2>
+  <div class="toolbar">
+    <label class="upload"><span lang="en">Open a cycle dataset</span><span lang="fr">Ouvrir mes cycles</span><input id="source" type="file" accept=".json,application/json" aria-describedby="status"></label>
+    <label><span lang="en">Index</span><span lang="fr">Indice</span><select id="index" disabled><option value="" data-fr="Importer un fichier">Open a dataset</option></select></label>
+    <label><span lang="en">Highlight</span><span lang="fr">Afficher</span><select id="turn">
+      <option value="both" data-fr="Sommets et creux">Tops &amp; bottoms</option>
+      <option value="top" data-fr="Sommets">Tops</option>
+      <option value="bottom" data-fr="Creux">Bottoms</option>
+    </select></label>
+    <label class="check"><input id="final" type="checkbox"><span lang="en">Confirmed bottoms only</span><span lang="fr">Creux confirmés uniquement</span></label>
+  </div>
+  <p id="status" role="status"><span lang="en">Open a Market Cycles JSON export. Your data stays in this browser.</span><span lang="fr">Ouvrez un export JSON de Cycles de marché. Vos données restent dans ce navigateur.</span></p>
+</section>
+<section id="results" hidden>
+  <div id="stats" class="stats"></div>
+  <article>
+    <h2><span lang="en">Cycle timeline</span><span lang="fr">Chronologie des cycles</span></h2>
+    <p class="legend"><span lang="en">▲ Major top · ▼ Bottom · ◇ Provisional bottom. Lines connect cycle extremes. Daily prices are omitted.</span><span lang="fr">▲ Sommet majeur · ▼ Creux · ◇ Creux provisoire. Les lignes relient les extrêmes de chaque cycle. Les cours quotidiens sont omis.</span></p>
+    <div class="plot" id="plot"></div>
+    <p id="detail" aria-live="polite"></p>
+  </article>
+  <article>
+    <h2><span lang="en">Compare markets</span><span lang="fr">Comparer les marchés</span></h2>
+    <p><span lang="en">Both indices use the same start date. Medians cover declines of at least 20% from record closes.</span><span lang="fr">Les deux indices partent de la même date. Les médianes portent sur des baisses d’au moins 20 % depuis un record de clôture.</span></p>
+    <div class="toolbar">
+      <label><span lang="en">First index</span><span lang="fr">Premier indice</span><select id="cmp-a"></select></label>
+      <label><span lang="en">Second index</span><span lang="fr">Deuxième indice</span><select id="cmp-b"></select></label>
+      <label><span lang="en">Since</span><span lang="fr">Depuis</span><select id="cmp-since">
+        <option value="shared" data-fr="Début de la période commune">Start of shared coverage</option>
+        <option value="1980-01-01">1980</option><option value="2000-01-01">2000</option>
+        <option value="2007-03-01" data-fr="Mars 2007">March 2007</option><option value="2020-01-01">2020</option>
+      </select></label>
+    </div>
+    <p id="cmp-start" aria-live="polite"></p>
+    <div class="table-wrap" tabindex="0"><table><thead id="cmp-head"></thead><tbody id="cmp-body"></tbody></table></div>
+  </article>
+  <article id="lab" hidden>
+    <h2><span lang="en">Historical signal tests</span><span lang="fr">Tests des signaux passés</span></h2>
+    <p><span lang="en">From 2017 onward. A lower Brier score indicates a smaller probability error. The reference uses the prior event rate. These tests provide historical context only.</span><span lang="fr">À partir de 2017. Un score de Brier plus faible indique une erreur de probabilité plus faible. La référence utilise la fréquence antérieure de l’évènement. Ces tests ont une valeur historique uniquement.</span></p>
+    <div class="table-wrap" tabindex="0"><table><thead><tr><th scope="col"><span lang="en">Market</span><span lang="fr">Marché</span></th><th scope="col"><span lang="en">Rule</span><span lang="fr">Règle</span></th><th scope="col"><span lang="en">Outcomes / alerts</span><span lang="fr">Résultats / alertes</span></th><th scope="col"><span lang="en">Baseline error</span><span lang="fr">Erreur de référence</span></th><th scope="col"><span lang="en">With peer breadth</span><span lang="fr">Avec les autres indices</span></th></tr></thead><tbody id="lab-rows"></tbody></table></div>
+  </article>
+  <article>
+    <h2><span lang="en">Historical cycles</span><span lang="fr">Cycles historiques</span></h2>
+    <div class="table-wrap" tabindex="0"><table><thead><tr><th scope="col"><span lang="en">Major top</span><span lang="fr">Sommet majeur</span></th><th scope="col"><span lang="en">Bottom observed</span><span lang="fr">Creux observé</span></th><th scope="col"><span lang="en">Decline</span><span lang="fr">Baisse</span></th><th scope="col"><span lang="en">Days down</span><span lang="fr">Jours de baisse</span></th><th scope="col"><span lang="en">Previous peak regained</span><span lang="fr">Sommet retrouvé</span></th><th scope="col"><span lang="en">Days to regain</span><span lang="fr">Délai de reprise (jours)</span></th></tr></thead><tbody id="rows"></tbody></table></div>
+  </article>
+</section>
+<footer>
+  <p><span lang="en">A major cycle begins at a record close followed by a decline of at least 20% before recovery. A bottom becomes final once the market regains that record. Dates are historical observations.</span><span lang="fr">Un cycle majeur commence par une clôture record suivie d’une baisse d’au moins 20 %. Le creux est confirmé quand l’indice retrouve son sommet précédent. Les dates sont des observations historiques.</span></p>
+  <p id="provenance"></p>
+</footer>
+</main>
+<aside class="related-tool">
+  <a id="related-watch" href="/market-turn-watch/"><span lang="en">Market Turn Watch</span><span lang="fr">Surveillance des retournements</span></a>
+  <a id="related-observatory" href="/market-observatory/"><span lang="en">Market Observatory</span><span lang="fr">Observatoire des marchés</span></a>
+</aside>
 <div id="aj-end" role="contentinfo">
   <div class="aj-base">
     <div class="aj-row">

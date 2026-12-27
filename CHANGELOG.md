@@ -1,5 +1,11 @@
 # Changes / Modifications
 
+## 2026-12-27
+
+- Show first and revised readings by release date. The 2024 US payroll and Fed replay links to original publications. Phone labels wrap, the interface supports dark mode, and switching languages preserves private inputs.
+- Affichage de la première estimation et des révisions à chaque date de publication. La simulation de 2024 sur l’emploi américain et la Fed renvoie aux communiqués d’origine. Les libellés restent lisibles sur mobile, l’interface suit le thème sombre et le changement de langue conserve les saisies privées.
+- See the README for checks and recovery from `2ed0ab2e61`. Le README décrit les vérifications et la restauration à partir de `2ed0ab2e61`.
+
 ## 2026-12-22
 
 - Added structured application metadata to the main page.
