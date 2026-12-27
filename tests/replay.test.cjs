@@ -1,8 +1,26 @@
 'use strict';
 const assert = require('node:assert/strict');
 const test = require('node:test');
+const vm = require('node:vm');
+const fs = require('node:fs');
 const { replayState, validReplay, replayDemo, payrollDemo, valid, summarize } = require('../site/app.js');
 const asOf = (data, date, index = 0) => replayState(data.closes,data.indicators[index].observations,date);
+
+test('An older HTML page keeps its inline replay while loading the new cycle importer', () => {
+  const controls = new Map(['source','replay-indicator','replay-range','index','turn','final','cmp-a','cmp-b','cmp-since']
+    .map(id => [id,{style:{}}]));
+  const context = vm.createContext({
+    document:{documentElement:{lang:'en-CA'},getElementById:id=>controls.get(id)},
+    window:{addEventListener(){}}
+  });
+  vm.runInContext('const replayDemo = "original"; function replayState(){return replayDemo}',context);
+  vm.runInContext(fs.readFileSync(require.resolve('../site/app.js'),'utf8'),context);
+  assert.equal(vm.runInContext('replayState()',context),'original');
+  assert.equal(typeof controls.get('source').onchange,'function');
+  assert.equal(controls.get('replay-indicator').style.position,'static');
+  assert.equal(controls.get('replay-indicator').style.opacity,'1');
+  assert.equal(controls.get('replay-range').oninput,undefined);
+});
 
 test('Rewind removes future values from every collection and never mutates the input', () => {
   const before = JSON.stringify(payrollDemo);

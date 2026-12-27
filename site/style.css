@@ -70,7 +70,14 @@ main header p {max-width:80ch;font-size:1.125rem}
   width:100%;min-height:48px;position:relative
 }
 .select-box::after {content:"";width:8px;height:8px;flex:none;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
-.aj-app #replay-indicator {position:absolute;inset:0;opacity:0;height:100%;cursor:pointer;padding:0;min-width:0}
+.aj-app .select-box #replay-indicator {position:absolute;inset:0;opacity:0;height:100%;cursor:pointer;padding:0;min-width:0}
+/* Keep the previous unversioned replay controls usable while HTML caches expire. */
+#replay > .toolbar label {flex:1 1 300px;min-width:0}
+#replay > .toolbar #replay-date {float:right}
+#replay > .toolbar select {display:block;width:100%;min-width:0;max-width:100%}
+#replay > p input[type=file] {width:100%;max-width:22rem;margin:8px 0}
+.charts > div {background:var(--panel);border-radius:18px;padding:16px;min-width:0}
+.charts > div svg {display:block;width:100%;height:auto}
 .charts {margin:18px 0}
 .charts > section, .vintages {background:var(--panel);border-radius:18px;padding:clamp(14px,1.9vw,22px)}
 .charts p, #history-note {font-size:1rem;margin:8px 0 0}

@@ -1,3 +1,6 @@
+// Previous HTML releases declare their own inline replay. Keep this file scoped so
+// an older page can still load the common cycle importer during a cache transition.
+(() => {
 'use strict';
 
 const iso = value => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value) &&
@@ -71,6 +74,7 @@ if (typeof module !== 'undefined') module.exports = {replayState, validReplay, p
 if (typeof document !== 'undefined') {
   const $ = id => document.getElementById(id);
   const root = document.documentElement;
+  const legacy = !$('replay-jobs');
   const fr = () => root.lang.startsWith('fr');
   const t = (en, french) => fr() ? french : en;
   const html = (tag,text) => {
@@ -122,7 +126,7 @@ if (typeof document !== 'undefined') {
     }
     for (const link of document.querySelectorAll('.related-tool a')) link.search = t('?lang=en','?lang=fr');
   }
-  $('aj-locale').onclick = () => {
+  function switchLanguage() {
     const next = t('fr','en');
     root.lang = next + '-CA';
     try { localStorage.setItem('aj.language.v1',next); } catch {}
@@ -136,8 +140,18 @@ if (typeof document !== 'undefined') {
     locale();
     render();
     refreshCycles();
-  };
-  locale();
+  }
+  if (legacy) {
+    // The previous page already owns localization and replay. Its native select
+    // also needs to stay visible if the intervening stylesheet is still cached.
+    Object.assign($('replay-indicator').style, {
+      position:'static', opacity:'1', width:'100%', height:'auto', maxWidth:'100%', padding:'10px'
+    });
+    window.addEventListener('aj-locale-change',refreshCycles);
+  } else {
+    $('aj-locale').onclick = switchLanguage;
+    locale();
+  }
   let data, days, loadError = '', pending = 0, selectedPeriod = '';
   const range = $('replay-range'), select = $('replay-indicator'), period = $('period');
   const indicatorName = s => data === replayDemo ?
@@ -305,15 +319,7 @@ if (typeof document !== 'undefined') {
     renderHistory(state,indicator);
     errors();
   }
-  range.oninput = render;
-  $('previous-day').onclick = () => { range.stepDown(); render(); };
-  $('next-day').onclick = () => { range.stepUp(); render(); };
-  select.onchange = () => { selectedPeriod = ''; render(); };
-  period.onchange = () => { selectedPeriod = period.value; render(); };
-  for (const [id,d] of [['replay-reset',replayDemo],['replay-jobs',payrollDemo]]) {
-    $(id).onclick = () => { pending++; $('replay-file').value = ''; setup(d); };
-  }
-  $('replay-file').onchange = async e => {
+  async function readReplay(e) {
     const input = e.target, file = input.files[0];
     if (!file) return;
     const request = ++pending;
@@ -327,8 +333,19 @@ if (typeof document !== 'undefined') {
       loadError = file.size > 5000000 ? 'size' : 'invalid';
       errors();
     }
-  };
-  setup(replayDemo);
+  }
+  if (!legacy) {
+    range.oninput = render;
+    $('previous-day').onclick = () => { range.stepDown(); render(); };
+    $('next-day').onclick = () => { range.stepUp(); render(); };
+    select.onchange = () => { selectedPeriod = ''; render(); };
+    period.onchange = () => { selectedPeriod = period.value; render(); };
+    for (const [id,d] of [['replay-reset',replayDemo],['replay-jobs',payrollDemo]]) {
+      $(id).onclick = () => { pending++; $('replay-file').value = ''; setup(d); };
+    }
+    $('replay-file').onchange = readReplay;
+    setup(replayDemo);
+  }
 
   // Cycle imports are independent of replay files. Labels from imports remain verbatim.
   const date = day => Date.parse(day+'T00:00:00Z');
@@ -506,3 +523,4 @@ function summarize(cycles,since,through='9999-12-31') {
     underwater:median(closed.map(c=>c.underwater)),recovered:closed.length};
 }
 if (typeof module!=='undefined') Object.assign(module.exports,{valid,median,summarize});
+})();
