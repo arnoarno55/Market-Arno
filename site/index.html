@@ -33,7 +33,7 @@
 <link rel="stylesheet" href="../brand/brand.css">
 <link rel="stylesheet" href="../brand/site.css">
 <link rel="stylesheet" href="style.css?v=20261227-2">
-<script defer src="app.js?v=20261227-2"></script>
+<script defer src="app.js?v=20261227-3"></script>
 <!-- Pilot Light analytics via Tag Manager -->
 <script>
 (() => {
@@ -201,7 +201,16 @@
 @media print{#aj-end{display:none}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Market Cycles", "url": "https://arnaudjoakim.com/market/", "description": "Replay a 20% stock market decline or follow US payroll revisions. Compare the first estimate with the figure available on each date, then explore your own data.", "inLanguage": ["en-CA", "fr-CA"], "applicationCategory": "FinanceApplication", "operatingSystem": "Web"}</script>
-</head>
+<link rel="alternate" hreflang="en-CA" href="https://arnaudjoakim.com/market/">
+<link rel="alternate" hreflang="fr-CA" href="https://arnaudjoakim.com/fr/market/">
+<link rel="alternate" hreflang="x-default" href="https://arnaudjoakim.com/market/">
+<script>
+// Preserve asset and navigation targets when the language switch replaces the URL.
+if(location.protocol==='https:') {
+ const original=document.createElement('base');original.href=location.origin+'/market/';
+ document.head.prepend(original);
+}
+</script></head>
 <body class="aj-app" id="top">
 <header class="mast">
   <a class="aj-sign" href="../" aria-label="Arnaud Joakim home">

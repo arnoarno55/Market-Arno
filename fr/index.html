@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="fr-CA"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-en="Market Cycles · Drawdowns and economic revisions | Arnaud Joakim">Cycles de marché · Baisses boursières et révisions économiques | Arnaud Joakim</title>
+<meta name="description" data-en="Replay a 20% stock market decline or follow US payroll revisions. Compare the first estimate with the figure available on each date, then explore your own data." content="Simulez une baisse boursière de 20 % ou suivez les révisions de l’emploi aux États-Unis. Comparez la première estimation au chiffre disponible à chaque date.">
+<link rel="canonical" href="https://arnaudjoakim.com/fr/market/">
+<meta property="og:title" content="Cycles de marché · Baisses boursières et révisions économiques | Arnaud Joakim">
+<meta property="og:description" content="Simulez une baisse boursière de 20 % ou suivez les révisions de l’emploi aux États-Unis. Comparez la première estimation au chiffre disponible à chaque date.">
+<meta property="og:url" content="https://arnaudjoakim.com/fr/market/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://arnaudjoakim.com/brand/images/social-1200x630.png">
+<meta property="og:image:alt" content="Arnaud Joakim and the Pilot Light J">
+<script>
+(() => {
+  const root = document.documentElement;
+  const direct = new URLSearchParams(location.search).get('lang') ||
+    new URLSearchParams(location.hash.slice(1)).get('lang') || location.hash.slice(1);
+  let lang = 'fr';
+  try { if (localStorage.getItem('aj.language.v1') === 'fr') lang = 'fr'; } catch {}
+  root.lang = (['en', 'fr'].includes(direct) ? direct : lang) + '-CA';
+  const theme = matchMedia('(prefers-color-scheme:dark)');
+  const apply = () => { root.dataset.ajTheme = theme.matches ? 'dark' : 'light'; };
+  apply();
+  theme.addEventListener('change', apply);
+})();
+</script>
+<meta name="theme-color" content="#FFFAF2">
+<link rel="icon" type="image/svg+xml" href="/brand/icons/favicon.svg">
+<link rel="icon" sizes="32x32" href="/brand/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="/brand/icons/apple-touch-icon.png">
+<link rel="icon" sizes="192x192" href="/brand/icons/app-192.png">
+<link rel="icon" sizes="512x512" href="/brand/icons/app-512.png">
+<link rel="stylesheet" href="/brand/brand.css">
+<link rel="stylesheet" href="/brand/site.css">
+<link rel="stylesheet" href="/market/style.css?v=20261227-2">
+<script defer src="/market/app.js?v=20261227-3"></script>
+<!-- Pilot Light analytics via Tag Manager -->
+<script>
+(() => {
+  'use strict';
+  const key = 'aj.analytics.v1';
+  const disabled = 'ga-disable-G-ED4JSV6HV7';
+  const secure = location.protocol === 'https:' && ['arnaudjoakim.com', 'www.arnaudjoakim.com'].includes(location.hostname);
+  if (!secure) return;
+  let allowed = navigator.globalPrivacyControl !== true;
+  try { if (localStorage.getItem(key) === 'no') allowed = false; } catch {}
+  let loaded = false;
+  let button;
+  const layer = window.dataLayer = window.dataLayer || [];
+  function tag() { layer.push(arguments); }
+
+  // Fixed labels only. Reuse the GA4 destination initialized by the GTM container.
+  const tool = 'market';
+  const bindings = [
+    {"#aj-locale":"language_change",
+      "#replay-reset": "demo_reset",
+      "#replay-jobs": "jobs_replay",
+      "#previous-day,#next-day": "replay_step",
+      "#history a": "release_source",
+      "#format summary": "format_toggle",
+      "#related-watch": "open_turn_watch",
+      "#related-observatory": "open_observatory",
+      "#tools": "all_tools",
+      "#rows button,.point": "turn_open"
+    },
+    {
+      "#replay-range": "replay_change",
+      "#replay-indicator": "indicator_change",
+      "#period": "period_change",
+      "#index": "index_change",
+      "#turn,#final": "turn_filter",
+      "#cmp-a,#cmp-b,#cmp-since": "comparison_change"
+    }
+  ];
+  function usage(action, name = 'app_action', app = tool) {
+    if (!allowed || !loaded || window[disabled] || navigator.globalPrivacyControl === true) return;
+    try { if (localStorage.getItem(key) === 'no') return; } catch {}
+    tag('event', name, {send_to:'G-ED4JSV6HV7', tool_name:app, tool_action:action});
+  }
+  ['click','change'].forEach((type, group) => {
+    document.addEventListener(type, e => {
+      if (!e.isTrusted || !(e.target instanceof Element)) return;
+      const el = e.target;
+      if (el.closest('#aj-end')) {
+        const id = el.closest('a[data-foot]')?.dataset.foot;
+        if (['home','tools','profile','linkedin','contact','top'].includes(id)) usage('footer_' + id,'portfolio_action');
+        return;
+      }
+      if (el.closest('a.aj-sign')) return usage('return_home');
+      for (const [selector, action] of Object.entries(bindings[group])) {
+        if (el.closest(selector)) return usage(action);
+      }
+    },true);
+  });
+
+
+  document.addEventListener('keydown', e => {
+    if (e.isTrusted && !e.repeat && ['Enter', ' '].includes(e.key) && e.target.closest?.('.point')) usage('turn_open');
+  }, true);
+
+  function render() {
+    if (!button) return;
+    const fr = document.documentElement.lang.startsWith('fr');
+    button.textContent = fr ? (allowed ? 'Désactiver les statistiques' : 'Activer les statistiques')
+                            : (allowed ? 'Turn off analytics' : 'Turn on analytics');
+  }
+  function apply() {
+    window[disabled] = !allowed;
+    if (allowed) {
+      tag('consent', loaded ? 'update' : 'default', {
+        analytics_storage: 'granted', ad_storage: 'denied',
+        ad_user_data: 'denied', ad_personalization: 'denied'
+      });
+      if (!loaded) {
+        loaded = true;
+        let referrer = '';
+        try {
+          const from = new URL(document.referrer);
+          if (from.protocol === 'https:' || from.protocol === 'http:') referrer = from.origin;
+        } catch {}
+        tag('set', {
+          page_referrer: referrer,
+          page_location: location.origin + location.pathname,
+          allow_google_signals: false, allow_ad_personalization_signals: false
+        });
+        tag('js', new Date());
+        const script = document.createElement('script');
+        script.async = true;
+        script.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-WFVJDPRF';
+        document.head.appendChild(script);
+      }
+    } else {
+      if (loaded) tag('consent', 'update', {analytics_storage: 'denied'});
+      for (const name of ['_ga', '_ga_ED4JSV6HV7']) {
+        for (const suffix of ['', '; Domain=arnaudjoakim.com']) {
+          document.cookie = name + '=; Path=/; Max-Age=0' + suffix;
+        }
+      }
+    }
+    render();
+  }
+  apply();
+  // Consume only a recent same-tab homepage card selection, once.
+  try {
+    const selection = sessionStorage.getItem('aj.card.v1');
+    if (selection) {
+      sessionStorage.removeItem('aj.card.v1');
+      const [destination,time] = JSON.parse(selection);
+      if (destination === tool && allowed && loaded && !window[disabled] &&
+          Date.now() >= time && Date.now() - time < 30000 &&
+          performance.getEntriesByType('navigation')[0]?.type === 'navigate') {
+        const selected = () => {
+          if (allowed && !window[disabled] && navigator.globalPrivacyControl !== true)
+            tag('event','app_select',{send_to:'G-ED4JSV6HV7',tool_name:tool,
+              tool_action:'card_click',page_location:location.origin+'/'});
+        };
+        if (document.readyState === 'complete') selected();
+        else addEventListener('load',selected,{once:true});
+      }
+    }
+  } catch {}
+  addEventListener('storage', e => {
+    if (e.key !== key) return;
+    allowed = e.newValue !== 'no' && navigator.globalPrivacyControl !== true;
+    apply();
+  });
+  document.addEventListener('DOMContentLoaded', () => {
+    const bar = document.getElementById('aj-analytics');
+    if (!bar || navigator.globalPrivacyControl === true) return;
+    button = document.createElement('button');
+    button.type = 'button';
+    button.onclick = () => {
+      allowed = !allowed;
+      try { localStorage.setItem(key, allowed ? 'yes' : 'no'); } catch {}
+      apply();
+    };
+    render();
+    bar.appendChild(button);
+    new MutationObserver(render).observe(document.documentElement, {attributes:true, attributeFilter:['lang']});
+  }, {once:true});
+})();
+</script>
+<style>
+#aj-end{display:block;clear:both;position:relative;isolation:isolate;width:100%;max-width:none;box-sizing:border-box;margin:0;padding:0 0 env(safe-area-inset-bottom);background:#0b1833;color:#fffaf2;text-align:left;font:500 16px/1.5 "AJ DM Sans",sans-serif;letter-spacing:0;border:none;flex:none;grid-column:1/-1}
+#aj-end *{box-sizing:border-box}
+#aj-end .aj-base{width:min(1160px,90%);margin:auto;padding:42px 0 16px}
+#aj-end .aj-row,#aj-end .aj-group{display:flex;align-items:center;justify-content:space-between;gap:8px 28px;flex-wrap:wrap}
+#aj-end .aj-group{justify-content:flex-start}
+#aj-end a,#aj-end button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;margin:0;border:0;padding:0;background:none;box-shadow:none;letter-spacing:0;text-transform:none;text-decoration:none;font:650 16px/1.35 "AJ DM Sans",sans-serif;color:#fffaf2;cursor:pointer;width:auto;height:auto;border-radius:0}
+#aj-end .aj-name{font:735 24px/1 "AJ Outfit",sans-serif;letter-spacing:-1px;gap:10px}
+#aj-end img{height:39px;width:39px;background:#fffaf2;border-radius:11px;padding:3px}
+#aj-end .aj-message{background:#ffc068;color:#0b1833;padding:12px 21px;border-radius:50px;font-weight:750}
+#aj-end .aj-tag{color:#c5e6ff;font-size:15px;margin:6px 0 0}
+#aj-end .aj-bottom{border-top:1px solid #40516e;margin-top:30px;padding-top:13px}
+#aj-end .aj-bottom,#aj-end .aj-bottom :is(a,button){color:#c5e6ff;font-size:14px}
+#aj-end :is(a,button):hover{text-decoration:underline;text-underline-offset:5px}
+#aj-end :is(a,button):focus-visible{outline:3px solid #ffc068;outline-offset:5px}
+#aj-end .aj-message:hover{background:#c5e6ff;text-decoration:none}
+#aj-end [hidden],html:lang(fr) #aj-end [lang=en],html:not(:lang(fr)) #aj-end [lang=fr]{display:none!important}
+@media(max-width:800px){#aj-end .aj-row{align-items:flex-start;flex-direction:column;gap:14px}#aj-end .aj-group{gap:5px 20px}#aj-end .aj-bottom{flex-direction:column-reverse;gap:8px;margin-top:20px}#aj-end .aj-base{padding-block:26px}#aj-end .aj-name{font-size:22px}}
+@media print{#aj-end{display:none}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Cycles de marché · Baisses boursières et révisions économiques", "url": "https://arnaudjoakim.com/fr/market/", "description": "Simulez une baisse boursière de 20 % ou suivez les révisions de l’emploi aux États-Unis. Comparez la première estimation au chiffre disponible à chaque date.", "inLanguage": "fr-CA", "applicationCategory": "FinanceApplication", "operatingSystem": "Web"}</script>
+<link rel="alternate" hreflang="en-CA" href="https://arnaudjoakim.com/market/">
+<link rel="alternate" hreflang="fr-CA" href="https://arnaudjoakim.com/fr/market/">
+<link rel="alternate" hreflang="x-default" href="https://arnaudjoakim.com/market/">
+<script>
+// Preserve asset and navigation targets when the language switch replaces the URL.
+if(location.protocol==='https:') {
+ const original=document.createElement('base');original.href=location.origin+'/market/';
+ document.head.prepend(original);
+}
+</script></head>
+<body class="aj-app" id="top">
+<header class="mast">
+  <a class="aj-sign" href="/" aria-label="Arnaud Joakim home">
+    <picture><source media="(prefers-color-scheme:dark)" srcset="/brand/pilot-light-dark.svg"><img width="42" height="42" src="/brand/pilot-light.svg" alt=""></picture>
+    Arnaud Joakim
+  </a>
+  <nav><a id="tools" href="/#tools"><span lang="en">All tools</span><span lang="fr">Outils</span></a>
+    <button id="aj-locale" type="button">
+      <span lang="en" aria-label="Afficher en français">FR</span><span lang="fr" aria-label="View in English">EN</span>
+    </button>
+  </nav>
+</header>
+<main>
+<header>
+  <div class="eyebrow"><span lang="en">Market Cycles</span><span lang="fr">Cycles de marché</span></div>
+  <h1><span lang="en">What did we know <em>that day?</em></span><span lang="fr">Que savait‑on <em>ce jour‑là ?</em></span></h1>
+  <p><span lang="en">Replay a 20% market decline or follow the revisions to US payroll figures. Move the date to see only the information available by the end of that day.</span><span lang="fr">Simulez une baisse de 20 % du marché ou suivez les révisions de l’emploi aux États-Unis. Changez la date pour voir les données disponibles à la fin de chaque journée.</span></p>
+</header>
+<article id="replay">
+  <div class="cap">
+    <h2><span lang="en">Market replay</span><span lang="fr">Simulation de marché</span></h2>
+    <div class="examples">
+      <button id="replay-reset" type="button"><span lang="en">Reset example</span><span lang="fr">Réinitialiser</span></button>
+      <button id="replay-jobs" type="button"><span lang="en">US jobs &amp; Fed · 2024</span><span lang="fr">Emploi et Fed · 2024</span></button>
+    </div>
+  </div>
+  <p id="replay-title" role="status"><span lang="en">Fictional prices and earnings. When did the decline reach 20%?</span><span lang="fr">Cours et bénéfices fictifs. Quand la baisse a-t-elle atteint 20 % ?</span></p>
+  <div class="controls">
+    <div class="day">
+      <label for="replay-range"><span lang="en">Replay date</span><span lang="fr">Date simulée</span></label>
+      <output id="replay-date" for="replay-range"></output>
+      <div class="stepper">
+        <button id="previous-day" type="button" aria-label="Previous date">←</button>
+        <input id="replay-range" type="range" min="0" value="0" step="1">
+        <button id="next-day" type="button" aria-label="Next date">→</button>
+      </div>
+    </div>
+    <label for="replay-indicator" class="indicator">
+      <span lang="en">Indicator</span><span lang="fr">Indicateur</span>
+      <span class="select-box">
+        <span id="indicator-label" aria-hidden="true"><span lang="en">S&amp;P 500 earnings growth (year over year)</span><span lang="fr">Croissance annuelle des bénéfices du S&amp;P 500</span></span>
+        <select id="replay-indicator"></select>
+      </span>
+    </label>
+  </div>
+  <div class="charts">
+    <section>
+      <h3><span lang="en">Market close</span><span lang="fr">Clôture du marché</span></h3>
+      <div id="replay-prices" class="graph"></div>
+      <p id="replay-market-status" aria-live="polite"></p>
+    </section>
+    <section>
+      <h3><span lang="en">Indicator releases</span><span lang="fr">Publications de l’indicateur</span></h3>
+      <div id="replay-earnings" class="graph"></div>
+      <p id="replay-earnings-status" aria-live="polite"></p>
+    </section>
+  </div>
+  <section class="vintages" id="vintages" hidden>
+    <div class="cap">
+      <h3><span lang="en">How the estimate changed</span><span lang="fr">Évolution de l’estimation</span></h3>
+      <label class="period"><span lang="en">Period ending</span><span lang="fr">Fin de période</span><select id="period"></select></label>
+    </div>
+    <dl aria-live="polite">
+      <div><dt><span lang="en">First release</span><span lang="fr">Première publication</span></dt><dd id="first-value"></dd></div>
+      <div><dt><span lang="en">Known by this date</span><span lang="fr">Valeur à cette date</span></dt><dd id="known-value"></dd></div>
+      <div><dt><span lang="en">Total revision</span><span lang="fr">Révision totale</span></dt><dd id="revision"></dd></div>
+    </dl>
+    <p id="history-note"></p>
+    <ol id="history"></ol>
+  </section>
+  <div class="import">
+    <label class="upload"><span lang="en">Open a private replay dataset</span><span lang="fr">Ouvrir ma simulation privée</span><input id="replay-file" type="file" accept=".json,application/json" aria-describedby="replay-error"></label>
+    <details id="format">
+      <summary><span lang="en">Replay data format</span><span lang="fr">Format de la simulation</span></summary>
+      <p><span lang="en">Use a JSON file up to 5 MB. Add a name (<code>label</code>), at least two daily closes (<code>closes</code> with <code>date</code> and <code>value</code> in chronological order) and a list of <code>indicators</code>. Each needs <code>id</code>, <code>label</code>, <code>unit</code>, <code>source</code> and <code>observations</code>.</span><span lang="fr">Utilisez un fichier JSON de 5 Mo maximum. Indiquez un nom (<code>label</code>), au moins deux clôtures quotidiennes (<code>closes</code> avec <code>date</code> et <code>value</code> par ordre chronologique) et une liste <code>indicators</code>. Pour chaque indicateur, précisez <code>id</code>, <code>label</code>, <code>unit</code>, <code>source</code> et <code>observations</code>.</span></p>
+      <p><span lang="en">For each reading, include the period end (<code>period</code>), publication date (<code>released</code>) and <code>value</code>. Use YYYY-MM-DD. For revisions, repeat the same period with a later publication date. The replay ends on the last close. Files stay in this browser.</span><span lang="fr">Pour chaque valeur, précisez la fin de période (<code>period</code>), la date de publication (<code>released</code>) et la valeur (<code>value</code>). Utilisez le format AAAA-MM-JJ. Pour une révision, gardez la même période et indiquez la date de la nouvelle publication. La simulation se termine à la dernière clôture. Les fichiers restent dans votre navigateur.</span></p>
+    </details>
+  </div>
+  <p id="replay-error" role="alert"></p>
+</article>
+<section class="local">
+  <h2><span lang="en">Explore your own cycles</span><span lang="fr">Explorez vos propres cycles</span></h2>
+  <div class="toolbar">
+    <label class="upload"><span lang="en">Open a cycle dataset</span><span lang="fr">Ouvrir mes cycles</span><input id="source" type="file" accept=".json,application/json" aria-describedby="status"></label>
+    <label><span lang="en">Index</span><span lang="fr">Indice</span><select id="index" disabled><option value="" data-fr="Importer un fichier">Open a dataset</option></select></label>
+    <label><span lang="en">Highlight</span><span lang="fr">Afficher</span><select id="turn">
+      <option value="both" data-fr="Sommets et creux">Tops &amp; bottoms</option>
+      <option value="top" data-fr="Sommets">Tops</option>
+      <option value="bottom" data-fr="Creux">Bottoms</option>
+    </select></label>
+    <label class="check"><input id="final" type="checkbox"><span lang="en">Confirmed bottoms only</span><span lang="fr">Creux confirmés uniquement</span></label>
+  </div>
+  <p id="status" role="status"><span lang="en">Open a Market Cycles JSON export. Your data stays in this browser.</span><span lang="fr">Ouvrez un export JSON de Cycles de marché. Vos données restent dans ce navigateur.</span></p>
+</section>
+<section id="results" hidden>
+  <div id="stats" class="stats"></div>
+  <article>
+    <h2><span lang="en">Cycle timeline</span><span lang="fr">Chronologie des cycles</span></h2>
+    <p class="legend"><span lang="en">▲ Major top · ▼ Bottom · ◇ Provisional bottom. Lines connect cycle extremes. Daily prices are omitted.</span><span lang="fr">▲ Sommet majeur · ▼ Creux · ◇ Creux provisoire. Les lignes relient les extrêmes de chaque cycle. Les cours quotidiens sont omis.</span></p>
+    <div class="plot" id="plot"></div>
+    <p id="detail" aria-live="polite"></p>
+  </article>
+  <article>
+    <h2><span lang="en">Compare markets</span><span lang="fr">Comparer les marchés</span></h2>
+    <p><span lang="en">Both indices use the same start date. Medians cover declines of at least 20% from record closes.</span><span lang="fr">Les deux indices partent de la même date. Les médianes portent sur des baisses d’au moins 20 % depuis un record de clôture.</span></p>
+    <div class="toolbar">
+      <label><span lang="en">First index</span><span lang="fr">Premier indice</span><select id="cmp-a"></select></label>
+      <label><span lang="en">Second index</span><span lang="fr">Deuxième indice</span><select id="cmp-b"></select></label>
+      <label><span lang="en">Since</span><span lang="fr">Depuis</span><select id="cmp-since">
+        <option value="shared" data-fr="Début de la période commune">Start of shared coverage</option>
+        <option value="1980-01-01">1980</option><option value="2000-01-01">2000</option>
+        <option value="2007-03-01" data-fr="Mars 2007">March 2007</option><option value="2020-01-01">2020</option>
+      </select></label>
+    </div>
+    <p id="cmp-start" aria-live="polite"></p>
+    <div class="table-wrap" tabindex="0"><table><thead id="cmp-head"></thead><tbody id="cmp-body"></tbody></table></div>
+  </article>
+  <article id="lab" hidden>
+    <h2><span lang="en">Historical signal tests</span><span lang="fr">Tests des signaux passés</span></h2>
+    <p><span lang="en">From 2017 onward. A lower Brier score indicates a smaller probability error. The reference uses the prior event rate. These tests provide historical context only.</span><span lang="fr">À partir de 2017. Un score de Brier plus faible indique une erreur de probabilité plus faible. La référence utilise la fréquence antérieure de l’évènement. Ces tests ont une valeur historique uniquement.</span></p>
+    <div class="table-wrap" tabindex="0"><table><thead><tr><th scope="col"><span lang="en">Market</span><span lang="fr">Marché</span></th><th scope="col"><span lang="en">Rule</span><span lang="fr">Règle</span></th><th scope="col"><span lang="en">Outcomes / alerts</span><span lang="fr">Résultats / alertes</span></th><th scope="col"><span lang="en">Baseline error</span><span lang="fr">Erreur de référence</span></th><th scope="col"><span lang="en">With peer breadth</span><span lang="fr">Avec les autres indices</span></th></tr></thead><tbody id="lab-rows"></tbody></table></div>
+  </article>
+  <article>
+    <h2><span lang="en">Historical cycles</span><span lang="fr">Cycles historiques</span></h2>
+    <div class="table-wrap" tabindex="0"><table><thead><tr><th scope="col"><span lang="en">Major top</span><span lang="fr">Sommet majeur</span></th><th scope="col"><span lang="en">Bottom observed</span><span lang="fr">Creux observé</span></th><th scope="col"><span lang="en">Decline</span><span lang="fr">Baisse</span></th><th scope="col"><span lang="en">Days down</span><span lang="fr">Jours de baisse</span></th><th scope="col"><span lang="en">Previous peak regained</span><span lang="fr">Sommet retrouvé</span></th><th scope="col"><span lang="en">Days to regain</span><span lang="fr">Délai de reprise (jours)</span></th></tr></thead><tbody id="rows"></tbody></table></div>
+  </article>
+</section>
+<footer>
+  <p><span lang="en">A major cycle begins at a record close followed by a decline of at least 20% before recovery. A bottom becomes final once the market regains that record. Dates are historical observations.</span><span lang="fr">Un cycle majeur commence par une clôture record suivie d’une baisse d’au moins 20 %. Le creux est confirmé quand l’indice retrouve son sommet précédent. Les dates sont des observations historiques.</span></p>
+  <p id="provenance"></p>
+</footer>
+</main>
+<aside class="related-tool">
+  <a id="related-watch" href="/market-turn-watch/"><span lang="en">Market Turn Watch</span><span lang="fr">Surveillance des retournements</span></a>
+  <a id="related-observatory" href="/market-observatory/"><span lang="en">Market Observatory</span><span lang="fr">Observatoire des marchés</span></a>
+</aside>
+<div id="aj-end" role="contentinfo">
+  <div class="aj-base">
+    <div class="aj-row">
+      <div><a class="aj-name" href="/" data-foot="home"><img src="/brand/pilot-light.svg" alt="" width="39" height="39">Arnaud Joakim</a>
+      <div class="aj-tag"><span lang="en">Applied AI &amp; automation · Montréal</span><span lang="fr">IA appliquée et automatisation · Montréal</span></div></div>
+      <div class="aj-group">
+        <a href="/#tools" data-foot="tools"><span lang="en">Tools</span><span lang="fr">Outils</span></a>
+        <a href="/#profile" data-foot="profile"><span lang="en">Profile</span><span lang="fr">Profil</span></a>
+        <a target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/in/arnaudjoakim/" data-foot="linkedin">LinkedIn <span aria-hidden="true">↗</span></a>
+        <a class="aj-message" href="/contact/" data-foot="contact"><span lang="en">Contact me</span><span lang="fr">Me joindre</span> <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+    <div class="aj-row aj-bottom"><span>© 2026 Arnaud Joakim</span>
+      <div class="aj-group">
+        <a href="/privacy/" class="aj-privacy"><span lang="en">Privacy policy</span><span lang="fr">Confidentialité</span></a>
+        <span id="aj-analytics"></span>
+        <a href="#top" data-foot="top"><span lang="en">Back to top</span><span lang="fr">Haut de page</span> <span aria-hidden="true">↑</span></a>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+(() => {
+  const root = document.documentElement, end = document.getElementById('aj-end');
+  function sync() {
+    const lang = root.lang.startsWith('fr') ? '#fr' : '';
+    end.querySelector('.aj-message').href = '/contact/' + lang;
+    end.querySelector('.aj-privacy').href = '/privacy/' + lang;
+  }
+  sync();
+  new MutationObserver(sync).observe(root,{attributes:true,attributeFilter:['lang']});
+  end.querySelector('[data-foot="top"]').addEventListener('click',e=>{
+    e.preventDefault();
+    const first = document.querySelector('a.aj-sign') || document.body;
+    first.focus({preventScroll:true});
+    window.scrollTo(0,0);
+  });
+})();
+</script>
+</body></html>

@@ -95,7 +95,7 @@ if (typeof document !== 'undefined') {
     {day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
 
   function locale() {
-    const canonical = 'https://arnaudjoakim.com/market/';
+    const canonical = t('https://arnaudjoakim.com/market/','https://arnaudjoakim.com/fr/market/');
     const meta = document.querySelector('meta[name="description"]');
     meta.dataset.en ??= meta.content;
     const title = document.querySelector('title');
@@ -124,7 +124,7 @@ if (typeof document !== 'undefined') {
       node.setAttribute('role','region');
       node.setAttribute('aria-label',node.parentElement.querySelector('h2 '+t('[lang=en]','[lang=fr]')).textContent);
     }
-    for (const link of document.querySelectorAll('.related-tool a')) link.search = t('?lang=en','?lang=fr');
+    for (const link of document.querySelectorAll('.related-tool a')) {link.pathname=link.pathname.replace(/^\/(fr\/)?market/,t('/market','/fr/market'));link.search=t('?lang=en','?lang=fr');}
   }
   function switchLanguage() {
     const next = t('fr','en');
@@ -132,7 +132,7 @@ if (typeof document !== 'undefined') {
     try { localStorage.setItem('aj.language.v1',next); } catch {}
     try {
       const u = new URL(location.href);
-      u.searchParams.set('lang',next);
+      u.pathname=next==='fr'?'/fr/market/':'/market/';u.searchParams.set('lang',next);
       if (/^#(en|fr)$/.test(u.hash)) u.hash = '';
       else if (/\blang=(en|fr)\b/.test(u.hash)) u.hash = u.hash.replace(/\blang=(en|fr)\b/,'lang='+next);
       history.replaceState(history.state,'',u);

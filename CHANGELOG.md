@@ -19,3 +19,8 @@
 Revert this revision to restore the page from 3089df81eb. Follow the README release checks. Verify both languages and the canonical URL after deployment.
 
 Annulez cette révision pour rétablir la page de 3089df81eb. Suivez les vérifications du README. Vérifiez les deux langues et l’URL canonique après le déploiement.
+
+
+## 2026-12-27 · French routes and reflow
+
+English /market/ and French /fr/market/ use reciprocal alternates and self-canonicals. The app workflow ships the English entry and shared assets. Upload fr/index.html to /fr/market/ separately with the reviewed sitemap change. Check direct loads, keyboard switching with preserved progress and 200% zoom. Roll back by reverting this change, restoring the earlier sitemap entries and removing only the new French entry after checking for later edits. Verify the prior English app, ?lang=fr and replay controls.
