@@ -67,3 +67,18 @@ English /market/ and French /fr/market/ use reciprocal alternates and self-canon
 English pages use the original root paths. French equivalents use /fr/ with self-canonical URLs and reciprocal language links. Keep both versions in sync. The registered release file list is unchanged. Routing and separately hosted translations are maintained at domain level.
 
 For recovery, compare against d5c8f51208a44b874d3bd77af0732e11b5190273 before reverting the migration commit. Coordinate the domain routing and sitemap rollback with the page restoration. Keep the new destinations available for cached redirects. Verify both direct loads, language switches, local links, metadata and the main interaction over HTTPS.
+
+## Public feature pages · 2026-12-28
+
+Linked the task pages from both app entry pages.
+
+- [/market/stock-market-history/](https://arnaudjoakim.com/market/stock-market-history/)
+- [/fr/market/historique-cycles-boursiers/](https://arnaudjoakim.com/fr/market/historique-cycles-boursiers/)
+- [/market/compare-stock-indices/](https://arnaudjoakim.com/market/compare-stock-indices/)
+- [/fr/market/comparaison-indices-boursiers/](https://arnaudjoakim.com/fr/market/comparaison-indices-boursiers/)
+- [/market/market-signal-backtesting/](https://arnaudjoakim.com/market/market-signal-backtesting/)
+- [/fr/market/test-signaux-boursiers/](https://arnaudjoakim.com/fr/market/test-signaux-boursiers/)
+
+The feature-pages folder mirrors the site root. Release only these static files through the separate site procedure before publishing the entry links. The existing app workflow keeps its fixed payload. Verify the French entry separately. Test the direct feature, language switch, reload, Back and Forward, analytics opt-out and both sitemap links. Historical results use the dated public snapshots from Market Turn Watch and Market Observatory. Refresh the date and aggregates together. Never commit visitor exports.
+
+Recovery from fb7c2a2. Revert the feature commit on a clean branch and run the same release checks. Restore the previous navigation and sitemap before retiring any new pages. Restore only affected files from the verified backup. Check the original English and French entry points, then repeat the primary action and compare live files to the previous revision.

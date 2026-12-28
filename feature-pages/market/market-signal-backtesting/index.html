@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Backtest stock market signals | Market Cycles</title>
+<meta name="description" content="Test how often a 5% market warning preceded a further decline. Compare outcomes over 21 and 63 sessions or review Brier scores from a local export.">
+<link rel="canonical" href="https://arnaudjoakim.com/market/market-signal-backtesting/">
+<link rel="alternate" hreflang="en-CA" href="https://arnaudjoakim.com/market/market-signal-backtesting/">
+<link rel="alternate" hreflang="fr-CA" href="https://arnaudjoakim.com/fr/market/test-signaux-boursiers/">
+<link rel="alternate" hreflang="x-default" href="https://arnaudjoakim.com/market/market-signal-backtesting/">
+<meta property="og:type" content="website"><meta property="og:title" content="Backtest stock market signals | Market Cycles">
+<meta property="og:description" content="Test how often a 5% market warning preceded a further decline. Compare outcomes over 21 and 63 sessions or review Brier scores from a local export."><meta property="og:url" content="https://arnaudjoakim.com/market/market-signal-backtesting/">
+<meta property="og:image" content="https://arnaudjoakim.com/brand/images/social-1200x630.png"><meta property="og:locale" content="en_CA">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/brand/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/brand/brand.css"><link rel="stylesheet" href="/brand/site.css">
+<script type="application/ld+json" id="schema">{"@context":"https://schema.org","@type":"WebApplication","name":"Backtest stock market signals","description":"Test how often a 5% market warning preceded a further decline. Compare outcomes over 21 and 63 sessions or review Brier scores from a local export.","url":"https://arnaudjoakim.com/market/market-signal-backtesting/","inLanguage":"en-CA","isAccessibleForFree":true,"operatingSystem":"Web","applicationCategory":"FinanceApplication","isPartOf":{"@type":"WebSite","name":"Arnaud Joakim","url":"https://arnaudjoakim.com/"}}</script>
+<style>html {color-scheme:light;--feat-ink:#0b1833;--feat-sheet:#fffaf2;--feat-paper:#fff;--feat-blue:#1645b5;--feat-rule:#bcc8da;--feat-tint:#e4f2ff;--feat-edge:#65758d}
+@media(prefers-color-scheme:dark){html{color-scheme:dark;--feat-ink:#fffaf2;--feat-sheet:#0b1833;--feat-paper:#14264b;--feat-blue:#a3d4ff;--feat-rule:#455d85;--feat-tint:#193563;--feat-edge:#9bb3d6}}
+body.aj-app{margin:0;background:var(--feat-sheet);color:var(--feat-ink);font:450 1.05rem/1.55 var(--aj-text,sans-serif)}
+body *{box-sizing:border-box}html:lang(fr) [data-en],html:lang(en) [data-fr],[hidden]{display:none!important}
+#mast,.work,.closing{width:min(94%,980px);margin:auto;padding-inline:clamp(5px,2vw,26px);overflow-wrap:anywhere}
+#mast,.closing,.links,.wordmark{display:flex;align-items:center;flex-wrap:wrap;gap:8px 22px}
+#mast{padding-block:16px;border-bottom:1px solid var(--feat-rule);justify-content:space-between}
+#mast .wordmark{font:700 1.22rem var(--aj-display);gap:10px;letter-spacing:-.04em;color:var(--feat-ink);text-decoration:none}
+.wordmark img{padding:3px;border-radius:10px;background:#fffaf2}
+#mast a,.closing a,.work a,.closing button{color:var(--feat-blue);font-weight:700;display:inline-flex;align-items:center;min-height:44px;text-underline-offset:.2em}
+#mast #language{padding:0 16px;border:1px solid var(--feat-edge);border-radius:99px;text-decoration:none}
+.work{padding-block:clamp(20px,4vw,52px)}
+.work .kicker{gap:10px;font:700 1rem var(--aj-text);text-decoration:none}
+.work h1,.work h2,.work h3{font-family:var(--aj-display);line-height:1.09;color:var(--feat-ink);text-wrap:balance}
+.work h1{margin:6px 0 16px;font-size:clamp(2.1rem,5.5vw,4rem);font-weight:680;letter-spacing:-.045em;max-width:23ch}
+.work h2{font-size:clamp(1.35rem,3vw,1.8rem);letter-spacing:-.025em;margin:0 0 16px}
+.work .dek{max-width:66ch;margin:0 0 26px;font-size:clamp(1.06rem,2vw,1.24rem)}
+.work .box{background:var(--feat-paper);color:var(--feat-ink);border:1px solid var(--feat-rule);border-radius:22px;padding:clamp(14px,3.4vw,32px);margin-bottom:25px}
+.work .grid,.work .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr));gap:20px}
+.work :is(.grid,.cards)>*{min-width:0}.work .grid label,.work .field{font-weight:680;display:block}
+.work :is(.grid,.field) :is(input,select,textarea),.work #code{display:block;width:100%;min-height:50px;margin:6px 0 0;border:1px solid var(--feat-edge);border-radius:10px;background:var(--feat-paper);color:var(--feat-ink);padding:11px;font:inherit;font-weight:450}
+.work #code{font:15px/1.6 monospace;resize:vertical;white-space:pre;overflow:auto;margin-block:1em}
+.work .go,.work a.go{display:inline-flex;justify-content:center;align-items:center;min-height:48px;padding:12px 20px;border:0;border-radius:32px;background:#1645b5;color:white;font:700 1rem/1.3 var(--aj-text);cursor:pointer;text-decoration:none}
+.work .go:hover,.work a.go:hover{background:#0b327f}
+.work .answer{background:var(--feat-tint);padding:20px;border-radius:15px;margin-top:20px}
+.answer strong{display:block;font:700 clamp(2rem,4vw,3rem)/1.3 var(--aj-display);letter-spacing:-.03em}
+.answer p:last-child,.work .box p:last-child{margin-bottom:0}
+.work .sub{font-size:.95rem;max-width:72ch;margin-top:20px}
+.work .scroll{overflow:auto;max-width:100%;margin-block:16px}
+.work table{border-collapse:collapse;width:100%;font-size:1rem}
+.work th,.work td{padding:12px 10px;text-align:left;border-bottom:1px solid var(--feat-rule);font-variant-numeric:tabular-nums}
+.work th{background:var(--feat-tint)}.work td{white-space:nowrap}
+.work .links,.closing{border-top:1px solid var(--feat-rule);padding-block:22px}
+.closing{font-size:.95rem}.closing button{cursor:pointer;font:inherit;background:none;border:0;text-decoration:underline}
+.work .sample{padding:19px;border:1px solid var(--feat-rule);border-radius:16px;display:flex;flex-direction:column;align-items:flex-start}
+.work .sample p{flex:1}.work .sample h3{margin:0}.work #output{white-space:pre-wrap}
+.work iframe{border:0;background:#0b1833;width:100%;height:min(75dvh,680px);min-height:480px;border-radius:20px}
+body :focus-visible{outline:3px solid var(--feat-blue);outline-offset:4px}body .go:focus-visible{outline:3px solid var(--feat-ink)}
+@media(max-width:520px){.work .box{border-radius:16px}.work .grid{gap:14px}.work .answer{padding:14px}.work .scroll{font-size:.9rem}.work .links{display:grid;gap:4px}}
+ .work th{white-space:nowrap;overflow-wrap:normal}#grocery #reload{color:var(--feat-blue)}#grocery #panel{color-scheme:light}#grocery .city span{color:var(--feat-ink)}</style>
+<script>
+(() => {
+  'use strict';
+  const key = 'aj.analytics.v1';
+  const disabled = 'ga-disable-G-ED4JSV6HV7';
+  const secure = location.protocol === 'https:' && ['arnaudjoakim.com', 'www.arnaudjoakim.com'].includes(location.hostname);
+  if (!secure) return;
+  let allowed = navigator.globalPrivacyControl !== true;
+  try { if (localStorage.getItem(key) === 'no') allowed = false; } catch {}
+  let loaded = false;
+  let button;
+  const layer = window.dataLayer = window.dataLayer || [];
+  function tag() { layer.push(arguments); }
+
+  // Fixed labels only. Reuse the GA4 destination initialized by the GTM container.
+  const tool = 'market';
+  const bindings = [{'#language':'language_change','#parent':'return_to_app','#play':'map_open','#chart':'open_chart','#gps':'location_request','#reload':'refresh_request','[data-act="more"]':'results_more'},{'#city':'city_change','#byFood':'ingredient_change'}];
+  const safe = new Set(['comparison_updated','input_error','target_calculated','copy_success','copy_error','example_selected','library_search','import_success','import_error','deals_saved','search_complete','no_matches','load_error','review_matches']);
+  window.ajAction = value => { if(safe.has(value)) usage(value) };
+  function usage(action, name = 'app_action', app = tool) {
+    if (!allowed || !loaded || window[disabled] || navigator.globalPrivacyControl === true) return;
+    try { if (localStorage.getItem(key) === 'no') return; } catch {}
+    tag('event', name, {send_to:'G-ED4JSV6HV7', tool_name:app, tool_action:action});
+  }
+  ['click','change'].forEach((type, group) => {
+    document.addEventListener(type, e => {
+      if (!e.isTrusted || !(e.target instanceof Element)) return;
+      const el = e.target;
+      if (el.closest('#aj-end')) {
+        const id = el.closest('a[data-foot]')?.dataset.foot;
+        if (['home','tools','profile','linkedin','contact','top'].includes(id)) usage('footer_' + id,'portfolio_action');
+        return;
+      }
+      if (el.closest('a.aj-sign')) return usage('return_home');
+      for (const [selector, action] of Object.entries(bindings[group])) {
+        if (el.closest(selector)) return usage(action);
+      }
+    },true);
+  });
+
+  document.addEventListener('toggle', e => {
+    if (e.target instanceof HTMLDetailsElement && e.target.open) {
+      usage('guide_open');
+    }
+  },true);
+
+  function render() {
+    if (!button) return;
+    const fr = document.documentElement.lang.startsWith('fr');
+    button.textContent = fr ? (allowed ? 'Désactiver les statistiques' : 'Activer les statistiques')
+                            : (allowed ? 'Turn off analytics' : 'Turn on analytics');
+  }
+  function apply() {
+    window[disabled] = !allowed;
+    if (allowed) {
+      tag('consent', loaded ? 'update' : 'default', {
+        analytics_storage: 'granted', ad_storage: 'denied',
+        ad_user_data: 'denied', ad_personalization: 'denied'
+      });
+      if (!loaded) {
+        loaded = true;
+        let referrer = '';
+        try {
+          const from = new URL(document.referrer);
+          if (from.protocol === 'https:' || from.protocol === 'http:') referrer = from.origin;
+        } catch {}
+        tag('set', {
+          page_referrer: referrer,
+          page_location: location.origin + location.pathname,
+          allow_google_signals: false, allow_ad_personalization_signals: false
+        });
+        tag('js', new Date());
+        const script = document.createElement('script');
+        script.async = true;
+        script.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-WFVJDPRF';
+        document.head.appendChild(script);
+      }
+    } else {
+      if (loaded) tag('consent', 'update', {analytics_storage: 'denied'});
+      for (const name of ['_ga', '_ga_ED4JSV6HV7']) {
+        for (const suffix of ['', '; Domain=arnaudjoakim.com']) {
+          document.cookie = name + '=; Path=/; Max-Age=0' + suffix;
+        }
+      }
+    }
+    render();
+  }
+  apply();
+  // Consume only a recent same-tab homepage card selection, once.
+  try {
+    const selection = sessionStorage.getItem('aj.card.v1');
+    if (selection) {
+      sessionStorage.removeItem('aj.card.v1');
+      const [destination,time] = JSON.parse(selection);
+      if (destination === tool && allowed && loaded && !window[disabled] &&
+          Date.now() >= time && Date.now() - time < 30000 &&
+          performance.getEntriesByType('navigation')[0]?.type === 'navigate') {
+        const selected = () => {
+          if (allowed && !window[disabled] && navigator.globalPrivacyControl !== true)
+            tag('event','app_select',{send_to:'G-ED4JSV6HV7',tool_name:tool,
+              tool_action:'card_click',page_location:location.origin+'/'});
+        };
+        if (document.readyState === 'complete') selected();
+        else addEventListener('load',selected,{once:true});
+      }
+    }
+  } catch {}
+  addEventListener('storage', e => {
+    if (e.key !== key) return;
+    allowed = e.newValue !== 'no' && navigator.globalPrivacyControl !== true;
+    apply();
+  });
+  document.addEventListener('DOMContentLoaded', () => {
+    const bar = document.getElementById('aj-analytics');
+    if (!bar || navigator.globalPrivacyControl === true) return;
+    button = document.createElement('button');
+    button.type = 'button';
+    button.onclick = () => {
+      allowed = !allowed;
+      try { localStorage.setItem(key, allowed ? 'yes' : 'no'); } catch {}
+      apply();
+    };
+    render();
+    bar.appendChild(button);
+    new MutationObserver(render).observe(document.documentElement, {attributes:true, attributeFilter:['lang']});
+  }, {once:true});
+})();
+</script>
+</head><body id="top" class="aj-app" data-tool="signal">
+<header id="mast" translate="no"><a class="wordmark" data-path="/|/fr/" href="/"><img src="/brand/pilot-light.svg" width="42" height="42" alt="">Arnaud Joakim</a>
+<a id="language" lang="fr" hreflang="fr-CA" href="/fr/market/test-signaux-boursiers/">FR</a></header>
+<main class="work"><div translate="no"><a class="kicker" id="parent" href="/market/" data-path="/market/|/fr/market/"><span data-label="Market Cycles|Market Cycles">Market Cycles</span></a>
+<h1><span data-label="Backtest stock market signals|Tester les signaux boursiers passés">Backtest stock market signals</span></h1><p class="dek"><span data-label="Test how often a 5% market warning preceded a further decline. Compare outcomes over 21 and 63 sessions or review Brier scores from a local export.|Mesurez la fréquence des replis après une alerte à 5 % sur 21 et 63 séances ou examinez les scores de Brier d’un fichier local.">Test how often a 5% market warning preceded a further decline. Compare outcomes over 21 and 63 sessions or review Brier scores from a local export.</span></p></div>
+<noscript><span data-label="Enable JavaScript to use the tool.|Activez JavaScript pour utiliser cet outil.">Enable JavaScript to use the tool.</span></noscript>
+<div class="box"><div class="grid"><label><span data-label="Stock index|Indice boursier">Stock index</span><select id="market"><option value="SPX" data-label="S&amp;P 500">S&amp;P 500</option><option value="IXIC" data-label="Nasdaq Composite">Nasdaq Composite</option><option value="RUT" data-label="Russell 2000">Russell 2000</option><option value="SPW" data-label="S&amp;P 500 Equal Weight">S&amp;P 500 Equal Weight</option><option value="DJI" data-label="Dow Industrials">Dow Industrials</option><option value="MID" data-label="S&amp;P MidCap 400">S&amp;P MidCap 400</option><option value="NDX" data-label="Nasdaq-100">Nasdaq-100</option><option value="DJT" data-label="Dow Transports">Dow Transports</option><option value="ACWI" data-label="MSCI ACWI">MSCI ACWI</option><option value="TSX" data-label="S&amp;P/TSX Composite">S&amp;P/TSX Composite</option><option value="IBOV" data-label="Ibovespa">Ibovespa</option><option value="SXXP" data-label="STOXX Europe 600">STOXX Europe 600</option><option value="UKX" data-label="FTSE 100">FTSE 100</option><option value="DAXK" data-label="DAX Price">DAX Price</option><option value="PX1" data-label="CAC 40">CAC 40</option><option value="SMI" data-label="Swiss Market Index">Swiss Market Index</option><option value="N225" data-label="Nikkei 225">Nikkei 225</option><option value="CSI300" data-label="CSI 300">CSI 300</option><option value="HSI" data-label="Hang Seng">Hang Seng</option><option value="NIFTY" data-label="Nifty 50">Nifty 50</option><option value="KOSPI" data-label="KOSPI">KOSPI</option><option value="TAIEX" data-label="TAIEX">TAIEX</option><option value="ASX200" data-label="S&amp;P/ASX 200">S&amp;P/ASX 200</option><option value="TASI" data-label="Tadawul All Share">Tadawul All Share</option><option value="J203" data-label="FTSE/JSE All Share">FTSE/JSE All Share</option></select></label></div><div id="output" class="answer" role="status"></div></div><details class="box"><summary><span data-label="Use your own data|Utiliser vos données">Use your own data</span></summary><p><span data-label="Choose a Market Cycles JSON export of up to 10 MB. It stays in this tab.|Ouvrez un export JSON de Market Cycles de 10 Mo maximum. Il reste dans cet onglet.">Choose a Market Cycles JSON export of up to 10 MB. It stays in this tab.</span></p><p><span data-label="Include a tests array to compare Brier scores. Lower scores mean smaller probability errors.|Incluez le tableau tests pour comparer les scores de Brier. Un score plus faible indique une erreur de probabilité plus faible.">Include a tests array to compare Brier scores. Lower scores mean smaller probability errors.</span></p><label class="field"><span data-label="Local file|Fichier local">Local file</span><input type="file" accept=".json,application/json" id="upload"></label><p role="alert" id="error"></p><button hidden class="go" type="button" id="reset"><span data-label="Restore example|Rétablir l’exemple">Restore example</span></button></details><h2><span data-label="How to read the results|Interpréter les résultats">How to read the results</span></h2><p><span data-label="Count only the first 5% warning in each episode. From the next session’s close, check whether a later close fell at least 10% within the chosen window. An unfinished window stays out of the rate.|Seule la première alerte à 5 % de chaque épisode compte. À partir de la clôture suivante, on vérifie si une clôture a baissé d’au moins 10 % dans le délai retenu. Les périodes incomplètes sont exclues du taux.">Count only the first 5% warning in each episode. From the next session’s close, check whether a later close fell at least 10% within the chosen window. An unfinished window stays out of the rate.</span></p><p><span data-label="The example starts in 2017. Compare the two horizons against the same test on other days.|L’exemple commence en 2017. Comparez les deux horizons au même test effectué les autres jours.">The example starts in 2017. Compare the two horizons against the same test on other days.</span></p><div id="sample" class="sub"><span data-label="Market Turn Watch · Historical sample|Market Turn Watch · Échantillon historique">Market Turn Watch · Historical sample</span> · <span data-label="20 November 2026 or earlier, depending on coverage. Research only. Past outcomes cannot predict future returns.|20 novembre 2026 au plus tard, selon les données disponibles. Analyse historique uniquement. Les résultats passés ne permettent pas de prévoir les rendements futurs.">20 November 2026 or earlier, depending on coverage. Research only. Past outcomes cannot predict future returns.</span></div>
+<nav translate="no" class="links"><a  href="/market/" data-path="/market/|/fr/market/"><span data-label="All tools in Market Cycles|Tous les outils de Market Cycles">All tools in Market Cycles</span></a><a  href="/market/stock-market-history/" data-path="/market/stock-market-history/|/fr/market/historique-cycles-boursiers/"><span data-label="Historical stock market cycles|Historique des cycles boursiers">Historical stock market cycles</span></a><a  href="/market/compare-stock-indices/" data-path="/market/compare-stock-indices/|/fr/market/comparaison-indices-boursiers/"><span data-label="Compare stock market indices|Comparer deux indices boursiers">Compare stock market indices</span></a><a  href="/market-turn-watch/" data-path="/market-turn-watch/|/fr/market-turn-watch/"><span data-label="Market Turn Watch|Market Turn Watch">Market Turn Watch</span></a></nav></main>
+<footer translate="no" class="closing" id="aj-end"><a  href="/#tools" data-path="/#tools|/fr/#tools"><span data-label="All tools|Tous les outils">All tools</span></a><a  href="/contact/" data-path="/contact/|/fr/contact/"><span data-label="Contact|Contact">Contact</span></a><a  href="/privacy/" data-path="/privacy/|/fr/confidentialite/"><span data-label="Privacy policy|Confidentialité">Privacy policy</span></a><span id="aj-analytics"></span></footer>
+<script>const info={"a":1,"kind":"signal","routes":["/market/market-signal-backtesting/","/fr/market/test-signaux-boursiers/"],"head":["Backtest stock market signals","Tester les signaux boursiers passés"],"desc":["Test how often a 5% market warning preceded a further decline. Compare outcomes over 21 and 63 sessions or review Brier scores from a local export.","Mesurez la fréquence des replis après une alerte à 5 % sur 21 et 63 séances ou examinez les scores de Brier d’un fichier local."],"titles":["Backtest stock market signals | Market Cycles","Tester les signaux boursiers passés | Market Cycles"],"fr":false,"schema":[{"@context":"https://schema.org","@type":"WebApplication","name":"Backtest stock market signals","description":"Test how often a 5% market warning preceded a further decline. Compare outcomes over 21 and 63 sessions or review Brier scores from a local export.","url":"https://arnaudjoakim.com/market/market-signal-backtesting/","inLanguage":"en-CA","isAccessibleForFree":true,"operatingSystem":"Web","applicationCategory":"FinanceApplication","isPartOf":{"@type":"WebSite","name":"Arnaud Joakim","url":"https://arnaudjoakim.com/"}},{"@context":"https://schema.org","@type":"WebApplication","name":"Tester les signaux boursiers passés","description":"Mesurez la fréquence des replis après une alerte à 5 % sur 21 et 63 séances ou examinez les scores de Brier d’un fichier local.","url":"https://arnaudjoakim.com/fr/market/test-signaux-boursiers/","inLanguage":"fr-CA","isAccessibleForFree":true,"operatingSystem":"Web","applicationCategory":"FinanceApplication","isPartOf":{"@type":"WebSite","name":"Arnaud Joakim","url":"https://arnaudjoakim.com/"}}],"indices":[{"symbol":"SPX","name":"S&P 500"},{"symbol":"IXIC","name":"Nasdaq Composite"},{"symbol":"RUT","name":"Russell 2000"},{"symbol":"SPW","name":"S&P 500 Equal Weight"},{"symbol":"DJI","name":"Dow Industrials"},{"symbol":"MID","name":"S&P MidCap 400"},{"symbol":"NDX","name":"Nasdaq-100"},{"symbol":"DJT","name":"Dow Transports"},{"symbol":"ACWI","name":"MSCI ACWI"},{"symbol":"TSX","name":"S&P/TSX Composite"},{"symbol":"IBOV","name":"Ibovespa"},{"symbol":"SXXP","name":"STOXX Europe 600"},{"symbol":"UKX","name":"FTSE 100"},{"symbol":"DAXK","name":"DAX Price"},{"symbol":"PX1","name":"CAC 40"},{"symbol":"SMI","name":"Swiss Market Index"},{"symbol":"N225","name":"Nikkei 225"},{"symbol":"CSI300","name":"CSI 300"},{"symbol":"HSI","name":"Hang Seng"},{"symbol":"NIFTY","name":"Nifty 50"},{"symbol":"KOSPI","name":"KOSPI"},{"symbol":"TAIEX","name":"TAIEX"},{"symbol":"ASX200","name":"S&P/ASX 200"},{"symbol":"TASI","name":"Tadawul All Share"},{"symbol":"J203","name":"FTSE/JSE All Share"}],"watch":{"SPX":{"name":"S&P 500","first":"1927-12-30","last":"2026-11-20","-21":{"n":72,"open":1,"hits":3,"other":{"n":24747,"hits":1275},"up":58,"median":2.521582622088747,"events":[["2026-11-05",null],["2026-03-18",false],["2025-11-20",false],["2025-03-04",false],["2024-08-02",false],["2024-04-19",false]]},"-63":{"n":72,"open":1,"hits":8,"other":{"n":24705,"hits":3734},"up":53,"median":5.099002028521815,"events":[["2026-11-05",null],["2026-03-18",false],["2025-11-20",false],["2025-03-04",true],["2024-08-02",false],["2024-04-19",false]]},"1990-21":{"n":36,"open":1,"hits":2,"other":{"n":9233,"hits":364},"up":28,"median":3.237110168896473,"events":[["2026-11-05",null],["2026-03-18",false],["2025-11-20",false],["2025-03-04",false],["2024-08-02",false],["2024-04-19",false]]},"1990-63":{"n":36,"open":1,"hits":6,"other":{"n":9191,"hits":1257},"up":27,"median":5.611322158414289,"events":[["2026-11-05",null],["2026-03-18",false],["2025-11-20",false],["2025-03-04",true],["2024-08-02",false],["2024-04-19",false]]},"2017-21":{"n":13,"open":1,"hits":1,"other":{"n":2451,"hits":90},"up":9,"median":3.269865395225846,"events":[["2026-11-05",null],["2026-03-18",false],["2025-11-20",false],["2025-03-04",false],["2024-08-02",false],["2024-04-19",false]]},"2017-63":{"n":13,"open":1,"hits":3,"other":{"n":2409,"hits":310},"up":9,"median":5.196736629920684,"events":[["2026-11-05",null],["2026-03-18",false],["2025-11-20",false],["2025-03-04",true],["2024-08-02",false],["2024-04-19",false]]}},"IXIC":{"name":"Nasdaq Composite","first":"1971-02-05","last":"2026-11-20","-21":{"n":58,"open":0,"hits":6,"other":{"n":13987,"hits":1012},"up":38,"median":1.389790891999998,"events":[["2026-10-16",false],["2026-06-05",false],["2025-11-17",false],["2025-01-10",false],["2024-07-24",false],["2024-04-18",false]]},"-63":{"n":57,"open":1,"hits":13,"other":{"n":13946,"hits":2809},"up":42,"median":4.068860496211557,"events":[["2026-10-16",null],["2026-06-05",false],["2025-11-17",false],["2025-01-10",true],["2024-07-24",false],["2024-04-18",false]]},"1990-21":{"n":43,"open":0,"hits":4,"other":{"n":9226,"hits":804},"up":31,"median":1.832281608758457,"events":[["2026-10-16",false],["2026-06-05",false],["2025-11-17",false],["2025-01-10",false],["2024-07-24",false],["2024-04-18",false]]},"1990-63":{"n":42,"open":1,"hits":8,"other":{"n":9185,"hits":1967},"up":35,"median":4.614597371128115,"events":[["2026-10-16",null],["2026-06-05",false],["2025-11-17",false],["2025-01-10",true],["2024-07-24",false],["2024-04-18",false]]},"2017-21":{"n":18,"open":0,"hits":1,"other":{"n":2446,"hits":185},"up":15,"median":2.939352824231334,"events":[["2026-10-16",false],["2026-06-05",false],["2025-11-17",false],["2025-01-10",false],["2024-07-24",false],["2024-04-18",false]]},"2017-63":{"n":17,"open":1,"hits":4,"other":{"n":2405,"hits":470},"up":14,"median":4.17829907836722,"events":[["2026-10-16",null],["2026-06-05",false],["2025-11-17",false],["2025-01-10",true],["2024-07-24",false],["2024-04-18",false]]}},"RUT":{"name":"Russell 2000","first":"1987-09-10","last":"2026-11-20","-21":{"n":36,"open":0,"hits":4,"other":{"n":9817,"hits":685},"up":18,"median":0.021235212994569208,"events":[["2026-09-10",false],["2026-02-05",false],["2025-11-13",false],["2021-11-26",false],["2021-03-23",false],["2021-03-04",false]]},"-63":{"n":35,"open":1,"hits":8,"other":{"n":9776,"hits":1859},"up":21,"median":2.2421112320117675,"events":[["2026-09-10",null],["2026-02-05",false],["2025-11-13",false],["2021-11-26",true],["2021-03-23",false],["2021-03-04",false]]},"1990-21":{"n":34,"open":0,"hits":3,"other":{"n":9235,"hits":654},"up":18,"median":0.47682429847774044,"events":[["2026-09-10",false],["2026-02-05",false],["2025-11-13",false],["2021-11-26",false],["2021-03-23",false],["2021-03-04",false]]},"1990-63":{"n":33,"open":1,"hits":7,"other":{"n":9194,"hits":1821},"up":21,"median":2.5842480598475825,"events":[["2026-09-10",null],["2026-02-05",false],["2025-11-13",false],["2021-11-26",true],["2021-03-23",false],["2021-03-04",false]]},"2017-21":{"n":9,"open":0,"hits":1,"other":{"n":2455,"hits":175},"up":6,"median":3.053539578781228,"events":[["2026-09-10",false],["2026-02-05",false],["2025-11-13",false],["2021-11-26",false],["2021-03-23",false],["2021-03-04",false]]},"2017-63":{"n":8,"open":1,"hits":2,"other":{"n":2414,"hits":502},"up":6,"median":6.201993795237781,"events":[["2026-09-10",null],["2026-02-05",false],["2025-11-13",false],["2021-11-26",true],["2021-03-23",false],["2021-03-04",false]]}},"SPW":{"name":"S&P 500 Equal Weight","first":"2003-04-29","last":"2026-11-20","-21":{"n":27,"open":1,"hits":1,"other":{"n":5881,"hits":261},"up":21,"median":4.175123645470524,"events":[["2026-11-19",null],["2026-09-24",false],["2026-03-12",false],["2025-11-20",false],["2024-12-18",false],["2024-08-05",false]]},"-63":{"n":26,"open":2,"hits":3,"other":{"n":5840,"hits":829},"up":20,"median":5.213917206261598,"events":[["2026-11-19",null],["2026-09-24",null],["2026-03-12",false],["2025-11-20",false],["2024-12-18",false],["2024-08-05",false]]},"1990-21":{"n":27,"open":1,"hits":1,"other":{"n":5881,"hits":261},"up":21,"median":4.175123645470524,"events":[["2026-11-19",null],["2026-09-24",false],["2026-03-12",false],["2025-11-20",false],["2024-12-18",false],["2024-08-05",false]]},"1990-63":{"n":26,"open":2,"hits":3,"other":{"n":5840,"hits":829},"up":20,"median":5.213917206261598,"events":[["2026-11-19",null],["2026-09-24",null],["2026-03-12",false],["2025-11-20",false],["2024-12-18",false],["2024-08-05",false]]},"2017-21":{"n":13,"open":1,"hits":1,"other":{"n":2451,"hits":89},"up":11,"median":3.4907857529284936,"events":[["2026-11-19",null],["2026-09-24",false],["2026-03-12",false],["2025-11-20",false],["2024-12-18",false],["2024-08-05",false]]},"2017-63":{"n":12,"open":2,"hits":2,"other":{"n":2410,"hits":303},"up":8,"median":1.4584213878302,"events":[["2026-11-19",null],["2026-09-24",null],["2026-03-12",false],["2025-11-20",false],["2024-12-18",false],["2024-08-05",false]]}},"DJI":{"name":"Dow Industrials","first":"1896-10-07","last":"2026-11-20","-21":{"n":86,"open":0,"hits":5,"other":{"n":35052,"hits":1607},"up":47,"median":0.7487437010045839,"events":[["2026-09-16",false],["2026-03-06",false],["2025-11-20",false],["2024-12-18",false],["2024-08-05",false],["2024-04-15",false]]},"-63":{"n":85,"open":1,"hits":14,"other":{"n":35011,"hits":5276},"up":55,"median":3.3566371794036876,"events":[["2026-09-16",null],["2026-03-06",false],["2025-11-20",false],["2024-12-18",false],["2024-08-05",false],["2024-04-15",false]]},"1990-21":{"n":37,"open":0,"hits":3,"other":{"n":9232,"hits":330},"up":24,"median":2.0154448875958186,"events":[["2026-09-16",false],["2026-03-06",false],["2025-11-20",false],["2024-12-18",false],["2024-08-05",false],["2024-04-15",false]]},"1990-63":{"n":36,"open":1,"hits":7,"other":{"n":9191,"hits":1219},"up":24,"median":3.7205025593490815,"events":[["2026-09-16",null],["2026-03-06",false],["2025-11-20",false],["2024-12-18",false],["2024-08-05",false],["2024-04-15",false]]},"2017-21":{"n":13,"open":0,"hits":1,"other":{"n":2451,"hits":71},"up":10,"median":2.683991099336458,"events":[["2026-09-16",false],["2026-03-06",false],["2025-11-20",false],["2024-12-18",false],["2024-08-05",false],["2024-04-15",false]]},"2017-63":{"n":12,"open":1,"hits":2,"other":{"n":2410,"hits":264},"up":7,"median":3.0414725857863423,"events":[["2026-09-16",null],["2026-03-06",false],["2025-11-20",false],["2024-12-18",false],["2024-08-05",false],["2024-04-15",false]]}},"MID":{"name":"S&P MidCap 400","first":"1991-07-01","last":"2026-11-20","-21":{"n":50,"open":0,"hits":1,"other":{"n":8841,"hits":451},"up":39,"median":2.909365247246254,"events":[["2026-09-01",false],["2026-03-06",false],["2024-12-18",false],["2024-08-02",false],["2024-04-15",false],["2021-11-30",false]]},"-63":{"n":49,"open":1,"hits":4,"other":{"n":8800,"hits":1379},"up":34,"median":3.6201198099566456,"events":[["2026-09-01",null],["2026-03-06",false],["2024-12-18",false],["2024-08-02",false],["2024-04-15",false],["2021-11-30",false]]},"1990-21":{"n":50,"open":0,"hits":1,"other":{"n":8841,"hits":451},"up":39,"median":2.909365247246254,"events":[["2026-09-01",false],["2026-03-06",false],["2024-12-18",false],["2024-08-02",false],["2024-04-15",false],["2021-11-30",false]]},"1990-63":{"n":49,"open":1,"hits":4,"other":{"n":8800,"hits":1379},"up":34,"median":3.6201198099566456,"events":[["2026-09-01",null],["2026-03-06",false],["2024-12-18",false],["2024-08-02",false],["2024-04-15",false],["2021-11-30",false]]},"2017-21":{"n":14,"open":0,"hits":1,"other":{"n":2450,"hits":123},"up":12,"median":4.389530328509295,"events":[["2026-09-01",false],["2026-03-06",false],["2024-12-18",false],["2024-08-02",false],["2024-04-15",false],["2021-11-30",false]]},"2017-63":{"n":13,"open":1,"hits":2,"other":{"n":2409,"hits":409},"up":9,"median":3.1929500742808203,"events":[["2026-09-01",null],["2026-03-06",false],["2024-12-18",false],["2024-08-02",false],["2024-04-15",false],["2021-11-30",false]]}},"NDX":{"name":"Nasdaq-100","first":"1985-01-31","last":"2026-11-20","-21":{"n":62,"open":0,"hits":8,"other":{"n":10449,"hits":949},"up":35,"median":1.0327749470322334,"events":[["2026-10-16",false],["2026-06-05",false],["2025-11-17",false],["2025-02-27",false],["2025-01-02",false],["2024-07-19",false]]},"-63":{"n":61,"open":1,"hits":19,"other":{"n":10408,"hits":2304},"up":40,"median":3.747710878592758,"events":[["2026-10-16",null],["2026-06-05",false],["2025-11-17",false],["2025-02-27",true],["2025-01-02",true],["2024-07-19",false]]},"1990-21":{"n":55,"open":0,"hits":7,"other":{"n":9214,"hits":899},"up":32,"median":1.078685760974607,"events":[["2026-10-16",false],["2026-06-05",false],["2025-11-17",false],["2025-02-27",false],["2025-01-02",false],["2024-07-19",false]]},"1990-63":{"n":54,"open":1,"hits":16,"other":{"n":9173,"hits":2085},"up":38,"median":4.168911406893461,"events":[["2026-10-16",null],["2026-06-05",false],["2025-11-17",false],["2025-02-27",true],["2025-01-02",true],["2024-07-19",false]]},"2017-21":{"n":19,"open":0,"hits":1,"other":{"n":2445,"hits":191},"up":13,"median":1.078685760974607,"events":[["2026-10-16",false],["2026-06-05",false],["2025-11-17",false],["2025-02-27",false],["2025-01-02",false],["2024-07-19",false]]},"2017-63":{"n":18,"open":1,"hits":5,"other":{"n":2404,"hits":472},"up":15,"median":5.102659839826817,"events":[["2026-10-16",null],["2026-06-05",false],["2025-11-17",false],["2025-02-27",true],["2025-01-02",true],["2024-07-19",false]]}},"DJT":{"name":"Dow Transports","first":"1896-10-26","last":"2026-11-20","-21":{"n":76,"open":0,"hits":3,"other":{"n":35044,"hits":2318},"up":44,"median":1.1943829541612994,"events":[["2026-04-22",false],["2026-03-06",false],["2024-12-09",false],["2021-11-30",false],["2021-06-16",false],["2021-01-27",false]]},"-63":{"n":76,"open":0,"hits":15,"other":{"n":35002,"hits":7266},"up":40,"median":0.5002778009870257,"events":[["2026-04-22",false],["2026-03-06",false],["2024-12-09",true],["2021-11-30",false],["2021-06-16",false],["2021-01-27",false]]},"1990-21":{"n":39,"open":0,"hits":1,"other":{"n":9230,"hits":683},"up":23,"median":1.1539611992809506,"events":[["2026-04-22",false],["2026-03-06",false],["2024-12-09",false],["2021-11-30",false],["2021-06-16",false],["2021-01-27",false]]},"1990-63":{"n":39,"open":0,"hits":7,"other":{"n":9188,"hits":1971},"up":20,"median":0.10956087729858677,"events":[["2026-04-22",false],["2026-03-06",false],["2024-12-09",true],["2021-11-30",false],["2021-06-16",false],["2021-01-27",false]]},"2017-21":{"n":12,"open":0,"hits":0,"other":{"n":2452,"hits":181},"up":8,"median":1.6713566032057203,"events":[["2026-04-22",false],["2026-03-06",false],["2024-12-09",false],["2021-11-30",false],["2021-06-16",false],["2021-01-27",false]]},"2017-63":{"n":12,"open":0,"hits":2,"other":{"n":2410,"hits":532},"up":8,"median":5.3731544680272965,"events":[["2026-04-22",false],["2026-03-06",false],["2024-12-09",true],["2021-11-30",false],["2021-06-16",false],["2021-01-27",false]]}},"ACWI":{"name":"MSCI ACWI","first":"1988-01-01","last":"2026-11-20","-21":{"n":29,"open":1,"hits":3,"other":{"n":9914,"hits":349},"up":22,"median":2.1926541257153875,"events":[["2026-11-05",null],["2026-03-12",false],["2025-03-10",true],["2024-08-02",false],["2024-04-19",false],["2022-01-21",false]]},"-63":{"n":29,"open":1,"hits":5,"other":{"n":9872,"hits":1413},"up":20,"median":4.594467885607112,"events":[["2026-11-05",null],["2026-03-12",false],["2025-03-10",true],["2024-08-02",false],["2024-04-19",false],["2022-01-21",false]]},"1990-21":{"n":27,"open":1,"hits":3,"other":{"n":9395,"hits":349},"up":20,"median":2.0534655599870666,"events":[["2026-11-05",null],["2026-03-12",false],["2025-03-10",true],["2024-08-02",false],["2024-04-19",false],["2022-01-21",false]]},"1990-63":{"n":27,"open":1,"hits":5,"other":{"n":9353,"hits":1400},"up":18,"median":5.7400021558693615,"events":[["2026-11-05",null],["2026-03-12",false],["2025-03-10",true],["2024-08-02",false],["2024-04-19",false],["2022-01-21",false]]},"2017-21":{"n":9,"open":1,"hits":2,"other":{"n":2460,"hits":71},"up":6,"median":1.5903876131925232,"events":[["2026-11-05",null],["2026-03-12",false],["2025-03-10",true],["2024-08-02",false],["2024-04-19",false],["2022-01-21",false]]},"2017-63":{"n":9,"open":1,"hits":2,"other":{"n":2418,"hits":299},"up":6,"median":8.114777896061165,"events":[["2026-11-05",null],["2026-03-12",false],["2025-03-10",true],["2024-08-02",false],["2024-04-19",false],["2022-01-21",false]]}},"TSX":{"name":"S&P/TSX Composite","first":"1979-06-29","last":"2026-11-20","-21":{"n":36,"open":0,"hits":3,"other":{"n":11843,"hits":401},"up":19,"median":0.26371240818849895,"events":[["2026-10-07",false],["2026-03-13",false],["2025-03-10",false],["2024-08-07",false],["2022-04-26",false],["2021-11-30",false]]},"-63":{"n":35,"open":1,"hits":10,"other":{"n":11802,"hits":1518},"up":21,"median":3.116396227520357,"events":[["2026-10-07",null],["2026-03-13",false],["2025-03-10",false],["2024-08-07",false],["2022-04-26",true],["2021-11-30",false]]},"1990-21":{"n":25,"open":0,"hits":2,"other":{"n":9227,"hits":300},"up":15,"median":0.9127893063485049,"events":[["2026-10-07",false],["2026-03-13",false],["2025-03-10",false],["2024-08-07",false],["2022-04-26",false],["2021-11-30",false]]},"1990-63":{"n":24,"open":1,"hits":8,"other":{"n":9186,"hits":1170},"up":13,"median":2.407353607699003,"events":[["2026-10-07",null],["2026-03-13",false],["2025-03-10",false],["2024-08-07",false],["2022-04-26",true],["2021-11-30",false]]},"2017-21":{"n":9,"open":0,"hits":1,"other":{"n":2451,"hits":40},"up":6,"median":1.137731956078869,"events":[["2026-10-07",false],["2026-03-13",false],["2025-03-10",false],["2024-08-07",false],["2022-04-26",false],["2021-11-30",false]]},"2017-63":{"n":8,"open":1,"hits":3,"other":{"n":2410,"hits":192},"up":5,"median":3.849471825437911,"events":[["2026-10-07",null],["2026-03-13",false],["2025-03-10",false],["2024-08-07",false],["2022-04-26",true],["2021-11-30",false]]}},"IBOV":{"name":"Ibovespa","first":"1968-01-02","last":"2026-11-19","-21":{"n":140,"open":1,"hits":32,"other":{"n":14360,"hits":2311},"up":97,"median":4.626167071038145,"events":[["2026-10-26",null],["2026-04-28",false],["2026-03-05",false],["2025-07-18",false],["2024-10-09",false],["2024-01-18",false]]},"-63":{"n":140,"open":1,"hits":51,"other":{"n":14318,"hits":4509},"up":102,"median":24.01227788890734,"events":[["2026-10-26",null],["2026-04-28",false],["2026-03-05",false],["2025-07-18",false],["2024-10-09",false],["2024-01-18",false]]},"1990-21":{"n":82,"open":1,"hits":18,"other":{"n":9020,"hits":1279},"up":59,"median":4.626167071038145,"events":[["2026-10-26",null],["2026-04-28",false],["2026-03-05",false],["2025-07-18",false],["2024-10-09",false],["2024-01-18",false]]},"1990-63":{"n":82,"open":1,"hits":29,"other":{"n":8978,"hits":2718},"up":61,"median":20.012064741280867,"events":[["2026-10-26",null],["2026-04-28",false],["2026-03-05",false],["2025-07-18",false],["2024-10-09",false],["2024-01-18",false]]},"2017-21":{"n":15,"open":1,"hits":1,"other":{"n":2418,"hits":104},"up":7,"median":-0.5518159979069015,"events":[["2026-10-26",null],["2026-04-28",false],["2026-03-05",false],["2025-07-18",false],["2024-10-09",false],["2024-01-18",false]]},"2017-63":{"n":15,"open":1,"hits":3,"other":{"n":2376,"hits":369},"up":8,"median":3.312224763595406,"events":[["2026-10-26",null],["2026-04-28",false],["2026-03-05",false],["2025-07-18",false],["2024-10-09",false],["2024-01-18",false]]}},"SXXP":{"name":"STOXX Europe 600","first":"1986-12-31","last":"2026-11-20","-21":{"n":24,"open":1,"hits":4,"other":{"n":10092,"hits":503},"up":13,"median":0.6444531753188265,"events":[["2026-11-20",null],["2026-10-01",false],["2026-03-06",false],["2025-03-31",true],["2024-11-13",false],["2024-08-02",false]]},"-63":{"n":23,"open":2,"hits":5,"other":{"n":10051,"hits":1636},"up":13,"median":3.7655271532696766,"events":[["2026-11-20",null],["2026-10-01",null],["2026-03-06",false],["2025-03-31",true],["2024-11-13",false],["2024-08-02",false]]},"1990-21":{"n":22,"open":1,"hits":3,"other":{"n":9319,"hits":474},"up":12,"median":1.5433922913474785,"events":[["2026-11-20",null],["2026-10-01",false],["2026-03-06",false],["2025-03-31",true],["2024-11-13",false],["2024-08-02",false]]},"1990-63":{"n":21,"open":2,"hits":4,"other":{"n":9278,"hits":1541},"up":12,"median":3.7655271532696766,"events":[["2026-11-20",null],["2026-10-01",null],["2026-03-06",false],["2025-03-31",true],["2024-11-13",false],["2024-08-02",false]]},"2017-21":{"n":9,"open":1,"hits":2,"other":{"n":2453,"hits":55},"up":6,"median":2.865288667141841,"events":[["2026-11-20",null],["2026-10-01",false],["2026-03-06",false],["2025-03-31",true],["2024-11-13",false],["2024-08-02",false]]},"2017-63":{"n":8,"open":2,"hits":2,"other":{"n":2412,"hits":247},"up":5,"median":2.0208185762642272,"events":[["2026-11-20",null],["2026-10-01",null],["2026-03-06",false],["2025-03-31",true],["2024-11-13",false],["2024-08-02",false]]}},"UKX":{"name":"FTSE 100","first":"1984-01-03","last":"2026-11-20","-21":{"n":29,"open":0,"hits":0,"other":{"n":10784,"hits":398},"up":19,"median":1.1039162332518115,"events":[["2026-03-06",false],["2025-04-04",false],["2024-08-05",false],["2023-03-13",false],["2018-02-05",false],["2015-06-15",false]]},"-63":{"n":29,"open":0,"hits":4,"other":{"n":10742,"hits":1406},"up":20,"median":1.0021076072692647,"events":[["2026-03-06",false],["2025-04-04",false],["2024-08-05",false],["2023-03-13",false],["2018-02-05",false],["2015-06-15",true]]},"1990-21":{"n":22,"open":0,"hits":0,"other":{"n":9275,"hits":364},"up":15,"median":2.278624232790949,"events":[["2026-03-06",false],["2025-04-04",false],["2024-08-05",false],["2023-03-13",false],["2018-02-05",false],["2015-06-15",false]]},"1990-63":{"n":22,"open":0,"hits":3,"other":{"n":9233,"hits":1274},"up":15,"median":0.48592890940690747,"events":[["2026-03-06",false],["2025-04-04",false],["2024-08-05",false],["2023-03-13",false],["2018-02-05",false],["2015-06-15",true]]},"2017-21":{"n":5,"open":0,"hits":0,"other":{"n":2471,"hits":47},"up":5,"median":3.0744654384517567,"events":[["2026-03-06",false],["2025-04-04",false],["2024-08-05",false],["2023-03-13",false],["2018-02-05",false]]},"2017-63":{"n":5,"open":0,"hits":0,"other":{"n":2429,"hits":152},"up":5,"median":1.9622011536496897,"events":[["2026-03-06",false],["2025-04-04",false],["2024-08-05",false],["2023-03-13",false],["2018-02-05",false]]}},"DAXK":{"name":"DAX Price","first":"1999-06-21","last":"2026-11-20","-21":{"n":15,"open":1,"hits":1,"other":{"n":6925,"hits":545},"up":10,"median":2.489584113684429,"events":[["2026-11-20",null],["2026-09-30",false],["2026-03-03",false],["2025-11-18",false],["2025-06-19",false],["2025-03-31",true]]},"-63":{"n":14,"open":2,"hits":3,"other":{"n":6884,"hits":1602},"up":9,"median":0.6680887269695845,"events":[["2026-11-20",null],["2026-09-30",null],["2026-03-03",false],["2025-11-18",false],["2025-06-19",false],["2025-03-31",true]]},"1990-21":{"n":15,"open":1,"hits":1,"other":{"n":6925,"hits":545},"up":10,"median":2.489584113684429,"events":[["2026-11-20",null],["2026-09-30",false],["2026-03-03",false],["2025-11-18",false],["2025-06-19",false],["2025-03-31",true]]},"1990-63":{"n":14,"open":2,"hits":3,"other":{"n":6884,"hits":1602},"up":9,"median":0.6680887269695845,"events":[["2026-11-20",null],["2026-09-30",null],["2026-03-03",false],["2025-11-18",false],["2025-06-19",false],["2025-03-31",true]]},"2017-21":{"n":10,"open":1,"hits":1,"other":{"n":2476,"hits":97},"up":7,"median":2.604468407658278,"events":[["2026-11-20",null],["2026-09-30",false],["2026-03-03",false],["2025-11-18",false],["2025-06-19",false],["2025-03-31",true]]},"2017-63":{"n":9,"open":2,"hits":2,"other":{"n":2435,"hits":394},"up":7,"median":0.7861229988816998,"events":[["2026-11-20",null],["2026-09-30",null],["2026-03-03",false],["2025-11-18",false],["2025-06-19",false],["2025-03-31",true]]}},"PX1":{"name":"CAC 40","first":"1988-01-04","last":"2026-11-20","-21":{"n":29,"open":0,"hits":1,"other":{"n":9809,"hits":623},"up":16,"median":2.2234069242348387,"events":[["2026-09-02",false],["2026-03-03",false],["2024-06-11",false],["2023-05-31",false],["2022-01-24",false],["2021-11-26",false]]},"-63":{"n":28,"open":1,"hits":4,"other":{"n":9768,"hits":2014},"up":20,"median":4.388920585086764,"events":[["2026-09-02",null],["2026-03-03",false],["2024-06-11",false],["2023-05-31",false],["2022-01-24",true],["2021-11-26",false]]},"1990-21":{"n":24,"open":0,"hits":1,"other":{"n":9325,"hits":617},"up":12,"median":0.8092687145587585,"events":[["2026-09-02",false],["2026-03-03",false],["2024-06-11",false],["2023-05-31",false],["2022-01-24",false],["2021-11-26",false]]},"1990-63":{"n":23,"open":1,"hits":4,"other":{"n":9284,"hits":2008},"up":15,"median":3.9407017302785174,"events":[["2026-09-02",null],["2026-03-03",false],["2024-06-11",false],["2023-05-31",false],["2022-01-24",true],["2021-11-26",false]]},"2017-21":{"n":6,"open":0,"hits":0,"other":{"n":2503,"hits":77},"up":2,"median":-1.67593149255576,"events":[["2026-09-02",false],["2026-03-03",false],["2024-06-11",false],["2023-05-31",false],["2022-01-24",false],["2021-11-26",false]]},"2017-63":{"n":5,"open":1,"hits":1,"other":{"n":2462,"hits":313},"up":2,"median":-3.766094816454524,"events":[["2026-09-02",null],["2026-03-03",false],["2024-06-11",false],["2023-05-31",false],["2022-01-24",true],["2021-11-26",false]]}},"SMI":{"name":"Swiss Market Index","first":"1988-01-04","last":"2026-11-20","-21":{"n":25,"open":0,"hits":3,"other":{"n":9716,"hits":501},"up":15,"median":0.690650131990922,"events":[["2026-09-09",false],["2026-03-05",false],["2025-04-03",false],["2022-01-24",false],["2021-09-20",false],["2020-02-25",true]]},"-63":{"n":24,"open":1,"hits":4,"other":{"n":9675,"hits":1571},"up":17,"median":4.367847120623969,"events":[["2026-09-09",null],["2026-03-05",false],["2025-04-03",false],["2022-01-24",false],["2021-09-20",false],["2020-02-25",true]]},"1990-21":{"n":20,"open":0,"hits":2,"other":{"n":9221,"hits":468},"up":12,"median":0.5174489952245009,"events":[["2026-09-09",false],["2026-03-05",false],["2025-04-03",false],["2022-01-24",false],["2021-09-20",false],["2020-02-25",true]]},"1990-63":{"n":19,"open":1,"hits":3,"other":{"n":9180,"hits":1471},"up":14,"median":3.0735275559863107,"events":[["2026-09-09",null],["2026-03-05",false],["2025-04-03",false],["2022-01-24",false],["2021-09-20",false],["2020-02-25",true]]},"2017-21":{"n":8,"open":0,"hits":1,"other":{"n":2442,"hits":61},"up":5,"median":0.24039139413124522,"events":[["2026-09-09",false],["2026-03-05",false],["2025-04-03",false],["2022-01-24",false],["2021-09-20",false],["2020-02-25",true]]},"2017-63":{"n":7,"open":1,"hits":1,"other":{"n":2401,"hits":228},"up":5,"median":2.8084349263681307,"events":[["2026-09-09",null],["2026-03-05",false],["2025-04-03",false],["2022-01-24",false],["2021-09-20",false],["2020-02-25",true]]}},"N225":{"name":"Nikkei 225","first":"1949-05-16","last":"2026-11-20","-21":{"n":42,"open":0,"hits":8,"other":{"n":19070,"hits":1349},"up":24,"median":1.2419195777864211,"events":[["2026-07-02",true],["2026-06-08",false],["2026-05-20",false],["2026-03-04",false],["2025-11-18",false],["2024-07-19",true]]},"-63":{"n":42,"open":0,"hits":12,"other":{"n":19028,"hits":4253},"up":29,"median":5.463925208739218,"events":[["2026-07-02",true],["2026-06-08",false],["2026-05-20",false],["2026-03-04",false],["2025-11-18",false],["2024-07-19",true]]},"1990-21":{"n":8,"open":0,"hits":2,"other":{"n":9020,"hits":890},"up":5,"median":1.866671007881615,"events":[["2026-07-02",true],["2026-06-08",false],["2026-05-20",false],["2026-03-04",false],["2025-11-18",false],["2024-07-19",true]]},"1990-63":{"n":8,"open":0,"hits":3,"other":{"n":8978,"hits":2665},"up":5,"median":2.977638153938278,"events":[["2026-07-02",true],["2026-06-08",false],["2026-05-20",false],["2026-03-04",false],["2025-11-18",false],["2024-07-19",true]]},"2017-21":{"n":7,"open":0,"hits":2,"other":{"n":2385,"hits":138},"up":4,"median":1.9974370437824573,"events":[["2026-07-02",true],["2026-06-08",false],["2026-05-20",false],["2026-03-04",false],["2025-11-18",false],["2024-07-19",true]]},"2017-63":{"n":7,"open":0,"hits":2,"other":{"n":2343,"hits":378},"up":5,"median":5.537118893203163,"events":[["2026-07-02",true],["2026-06-08",false],["2026-05-20",false],["2026-03-04",false],["2025-11-18",false],["2024-07-19",true]]}},"CSI300":{"name":"CSI 300","first":"2004-12-31","last":"2026-11-20","-21":{"n":9,"open":0,"hits":2,"other":{"n":5286,"hits":529},"up":5,"median":6.368874341996111,"events":[["2007-10-22",true],["2007-09-11",false],["2007-06-25",false],["2007-05-30",true],["2007-02-27",false],["2007-01-31",false]]},"-63":{"n":9,"open":0,"hits":4,"other":{"n":5244,"hits":1480},"up":6,"median":5.928687745462846,"events":[["2007-10-22",true],["2007-09-11",true],["2007-06-25",false],["2007-05-30",true],["2007-02-27",false],["2007-01-31",false]]},"1990-21":{"n":9,"open":0,"hits":2,"other":{"n":5286,"hits":529},"up":5,"median":6.368874341996111,"events":[["2007-10-22",true],["2007-09-11",false],["2007-06-25",false],["2007-05-30",true],["2007-02-27",false],["2007-01-31",false]]},"1990-63":{"n":9,"open":0,"hits":4,"other":{"n":5244,"hits":1480},"up":6,"median":5.928687745462846,"events":[["2007-10-22",true],["2007-09-11",true],["2007-06-25",false],["2007-05-30",true],["2007-02-27",false],["2007-01-31",false]]},"2017-21":{"n":0,"open":0,"hits":0,"other":{"n":2377,"hits":112},"up":0,"median":null,"events":[]},"2017-63":{"n":0,"open":0,"hits":0,"other":{"n":2335,"hits":466},"up":0,"median":null,"events":[]}},"HSI":{"name":"Hang Seng","first":"1969-11-24","last":"2026-11-20","-21":{"n":42,"open":0,"hits":6,"other":{"n":14025,"hits":1783},"up":29,"median":2.8862352129342073,"events":[["2018-02-06",false],["2007-11-05",true],["2007-08-06",false],["2007-02-28",false],["2007-01-11",false],["2000-04-03",false]]},"-63":{"n":42,"open":0,"hits":15,"other":{"n":13983,"hits":4237},"up":30,"median":7.361291183134345,"events":[["2018-02-06",false],["2007-11-05",true],["2007-08-06",false],["2007-02-28",false],["2007-01-11",false],["2000-04-03",true]]},"1990-21":{"n":22,"open":0,"hits":3,"other":{"n":9060,"hits":929},"up":14,"median":3.9720772262335613,"events":[["2018-02-06",false],["2007-11-05",true],["2007-08-06",false],["2007-02-28",false],["2007-01-11",false],["2000-04-03",false]]},"1990-63":{"n":22,"open":0,"hits":7,"other":{"n":9018,"hits":2616},"up":16,"median":6.033225465040726,"events":[["2018-02-06",false],["2007-11-05",true],["2007-08-06",false],["2007-02-28",false],["2007-01-11",false],["2000-04-03",true]]},"2017-21":{"n":1,"open":0,"hits":0,"other":{"n":2410,"hits":175},"up":1,"median":4.191938845504439,"events":[["2018-02-06",false]]},"2017-63":{"n":1,"open":0,"hits":0,"other":{"n":2368,"hits":694},"up":1,"median":2.7333197024060674,"events":[["2018-02-06",false]]}},"NIFTY":{"name":"Nifty 50","first":"1990-07-03","last":"2026-11-20","-21":{"n":47,"open":0,"hits":7,"other":{"n":8726,"hits":844},"up":25,"median":0.7167269019852318,"events":[["2026-03-02",false],["2024-10-07",false],["2024-06-04",false],["2023-10-25",false],["2022-12-23",false],["2021-11-22",false]]},"-63":{"n":47,"open":0,"hits":17,"other":{"n":8684,"hits":2233},"up":20,"median":-1.695104080076082,"events":[["2026-03-02",false],["2024-10-07",false],["2024-06-04",false],["2023-10-25",false],["2022-12-23",false],["2021-11-22",false]]},"1990-21":{"n":47,"open":0,"hits":7,"other":{"n":8726,"hits":844},"up":25,"median":0.7167269019852318,"events":[["2026-03-02",false],["2024-10-07",false],["2024-06-04",false],["2023-10-25",false],["2022-12-23",false],["2021-11-22",false]]},"1990-63":{"n":47,"open":0,"hits":17,"other":{"n":8684,"hits":2233},"up":20,"median":-1.695104080076082,"events":[["2026-03-02",false],["2024-10-07",false],["2024-06-04",false],["2023-10-25",false],["2022-12-23",false],["2021-11-22",false]]},"2017-21":{"n":13,"open":0,"hits":0,"other":{"n":2403,"hits":52},"up":6,"median":-0.5278379642444819,"events":[["2026-03-02",false],["2024-10-07",false],["2024-06-04",false],["2023-10-25",false],["2022-12-23",false],["2021-11-22",false]]},"2017-63":{"n":13,"open":0,"hits":1,"other":{"n":2361,"hits":228},"up":6,"median":-1.695104080076082,"events":[["2026-03-02",false],["2024-10-07",false],["2024-06-04",false],["2023-10-25",false],["2022-12-23",false],["2021-11-22",false]]}},"KOSPI":{"name":"KOSPI","first":"1981-04-30","last":"2026-11-20","-21":{"n":34,"open":0,"hits":3,"other":{"n":11867,"hits":1132},"up":20,"median":2.009688873500448,"events":[["2026-06-23",true],["2026-06-05",false],["2026-05-15",false],["2026-03-03",false],["2026-02-06",false],["2026-02-02",false]]},"-63":{"n":34,"open":0,"hits":11,"other":{"n":11825,"hits":3074},"up":20,"median":2.6764750192133535,"events":[["2026-06-23",true],["2026-06-05",true],["2026-05-15",true],["2026-03-03",false],["2026-02-06",false],["2026-02-02",false]]},"1990-21":{"n":22,"open":0,"hits":3,"other":{"n":9367,"hits":1073},"up":13,"median":2.009688873500448,"events":[["2026-06-23",true],["2026-06-05",false],["2026-05-15",false],["2026-03-03",false],["2026-02-06",false],["2026-02-02",false]]},"1990-63":{"n":22,"open":0,"hits":9,"other":{"n":9325,"hits":2801},"up":12,"median":3.145669356493608,"events":[["2026-06-23",true],["2026-06-05",true],["2026-05-15",true],["2026-03-03",false],["2026-02-06",false],["2026-02-02",false]]},"2017-21":{"n":12,"open":0,"hits":1,"other":{"n":2385,"hits":190},"up":10,"median":2.5276832420510265,"events":[["2026-06-23",true],["2026-06-05",false],["2026-05-15",false],["2026-03-03",false],["2026-02-06",false],["2026-02-02",false]]},"2017-63":{"n":12,"open":0,"hits":3,"other":{"n":2343,"hits":529},"up":7,"median":3.145669356493608,"events":[["2026-06-23",true],["2026-06-05",true],["2026-05-15",true],["2026-03-03",false],["2026-02-06",false],["2026-02-02",false]]}},"TAIEX":{"name":"TAIEX","first":"1967-01-05","last":"2026-11-20","-21":{"n":47,"open":0,"hits":8,"other":{"n":15949,"hits":1676},"up":24,"median":0.2588706337153024,"events":[["2026-10-15",true],["2026-06-26",true],["2026-06-08",false],["2026-03-04",false],["2025-11-18",false],["2024-07-19",true]]},"-63":{"n":46,"open":1,"hits":15,"other":{"n":15908,"hits":4267},"up":33,"median":5.480127881303998,"events":[["2026-10-15",null],["2026-06-26",true],["2026-06-08",true],["2026-03-04",false],["2025-11-18",false],["2024-07-19",true]]},"1990-21":{"n":13,"open":0,"hits":3,"other":{"n":9311,"hits":1151},"up":8,"median":1.4543745542948239,"events":[["2026-10-15",true],["2026-06-26",true],["2026-06-08",false],["2026-03-04",false],["2025-11-18",false],["2024-07-19",true]]},"1990-63":{"n":12,"open":1,"hits":5,"other":{"n":9270,"hits":2793},"up":9,"median":5.610313472821438,"events":[["2026-10-15",null],["2026-06-26",true],["2026-06-08",true],["2026-03-04",false],["2025-11-18",false],["2024-07-19",true]]},"2017-21":{"n":12,"open":0,"hits":3,"other":{"n":2366,"hits":143},"up":7,"median":2.398379882748891,"events":[["2026-10-15",true],["2026-06-26",true],["2026-06-08",false],["2026-03-04",false],["2025-11-18",false],["2024-07-19",true]]},"2017-63":{"n":11,"open":1,"hits":4,"other":{"n":2325,"hits":416},"up":9,"median":5.849035220078269,"events":[["2026-10-15",null],["2026-06-26",true],["2026-06-08",true],["2026-03-04",false],["2025-11-18",false],["2024-07-19",true]]}},"ASX200":{"name":"S&P/ASX 200","first":"1992-05-29","last":"2026-11-20","-21":{"n":29,"open":0,"hits":2,"other":{"n":8670,"hits":212},"up":18,"median":1.4119988803533046,"events":[["2026-09-11",false],["2026-03-09",false],["2025-11-14",false],["2025-03-06",false],["2024-12-20",false],["2024-08-05",false]]},"-63":{"n":28,"open":1,"hits":6,"other":{"n":8629,"hits":961},"up":15,"median":1.7322748119747544,"events":[["2026-09-11",null],["2026-03-09",false],["2025-11-14",false],["2025-03-06",false],["2024-12-20",false],["2024-08-05",false]]},"1990-21":{"n":29,"open":0,"hits":2,"other":{"n":8670,"hits":212},"up":18,"median":1.4119988803533046,"events":[["2026-09-11",false],["2026-03-09",false],["2025-11-14",false],["2025-03-06",false],["2024-12-20",false],["2024-08-05",false]]},"1990-63":{"n":28,"open":1,"hits":6,"other":{"n":8629,"hits":961},"up":15,"median":1.7322748119747544,"events":[["2026-09-11",null],["2026-03-09",false],["2025-11-14",false],["2025-03-06",false],["2024-12-20",false],["2024-08-05",false]]},"2017-21":{"n":9,"open":0,"hits":1,"other":{"n":2471,"hits":36},"up":5,"median":0.3885758694385011,"events":[["2026-09-11",false],["2026-03-09",false],["2025-11-14",false],["2025-03-06",false],["2024-12-20",false],["2024-08-05",false]]},"2017-63":{"n":8,"open":1,"hits":1,"other":{"n":2430,"hits":180},"up":5,"median":2.5977131520755425,"events":[["2026-09-11",null],["2026-03-09",false],["2025-11-14",false],["2025-03-06",false],["2024-12-20",false],["2024-08-05",false]]}},"TASI":{"name":"Tadawul All Share","first":"2007-03-17","last":"2026-11-19","-21":{"n":5,"open":0,"hits":3,"other":{"n":4843,"hits":385},"up":0,"median":-8.333910043812253,"events":[["2022-05-12",false],["2021-11-22",false],["2008-01-20",true],["2008-01-01",true],["2007-03-26",true]]},"-63":{"n":5,"open":0,"hits":4,"other":{"n":4801,"hits":1154},"up":1,"median":-6.623366280561727,"events":[["2022-05-12",true],["2021-11-22",false],["2008-01-20",true],["2008-01-01",true],["2007-03-26",true]]},"1990-21":{"n":5,"open":0,"hits":3,"other":{"n":4843,"hits":385},"up":0,"median":-8.333910043812253,"events":[["2022-05-12",false],["2021-11-22",false],["2008-01-20",true],["2008-01-01",true],["2007-03-26",true]]},"1990-63":{"n":5,"open":0,"hits":4,"other":{"n":4801,"hits":1154},"up":1,"median":-6.623366280561727,"events":[["2022-05-12",true],["2021-11-22",false],["2008-01-20",true],["2008-01-01",true],["2007-03-26",true]]},"2017-21":{"n":2,"open":0,"hits":0,"other":{"n":2400,"hits":72},"up":0,"median":-4.398332037182605,"events":[["2022-05-12",false],["2021-11-22",false]]},"2017-63":{"n":2,"open":0,"hits":1,"other":{"n":2358,"hits":381},"up":1,"median":3.0625102728990217,"events":[["2022-05-12",true],["2021-11-22",false]]}},"J203":{"name":"FTSE/JSE All Share","first":"1995-06-30","last":"2026-11-20","-21":{"n":36,"open":0,"hits":3,"other":{"n":7813,"hits":360},"up":21,"median":1.7441755625303923,"events":[["2026-03-03",false],["2026-02-02",false],["2025-04-04",false],["2025-01-08",false],["2023-03-10",false],["2022-03-07",false]]},"-63":{"n":36,"open":0,"hits":8,"other":{"n":7771,"hits":1196},"up":21,"median":1.191493293942647,"events":[["2026-03-03",false],["2026-02-02",false],["2025-04-04",false],["2025-01-08",false],["2023-03-10",false],["2022-03-07",false]]},"1990-21":{"n":36,"open":0,"hits":3,"other":{"n":7813,"hits":360},"up":21,"median":1.7441755625303923,"events":[["2026-03-03",false],["2026-02-02",false],["2025-04-04",false],["2025-01-08",false],["2023-03-10",false],["2022-03-07",false]]},"1990-63":{"n":36,"open":0,"hits":8,"other":{"n":7771,"hits":1196},"up":21,"median":1.191493293942647,"events":[["2026-03-03",false],["2026-02-02",false],["2025-04-04",false],["2025-01-08",false],["2023-03-10",false],["2022-03-07",false]]},"2017-21":{"n":12,"open":0,"hits":0,"other":{"n":2437,"hits":45},"up":10,"median":3.4689594456314476,"events":[["2026-03-03",false],["2026-02-02",false],["2025-04-04",false],["2025-01-08",false],["2023-03-10",false],["2022-03-07",false]]},"2017-63":{"n":12,"open":0,"hits":0,"other":{"n":2395,"hits":215},"up":6,"median":0.1948364593290397,"events":[["2026-03-03",false],["2026-02-02",false],["2025-04-04",false],["2025-01-08",false],["2023-03-10",false],["2022-03-07",false]]}}}};
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id),kind=info.kind;
+let fr=info.fr;
+const t=(a,b)=>fr?b:a,loc=()=>t('en-CA','fr-CA'),
+fmt=(x,n=1)=>Number.isFinite(x)?x.toLocaleString(loc(),{maximumFractionDigits:n}):'—',
+pct=x=>Number.isFinite(x)?fmt(100*x)+t('%',' %'):'—',
+node=(tag,text)=>{let el=document.createElement(tag);el.textContent=text;return el},
+out=$('output'), add=(tag,s)=>out.append(node(tag,s)),action=s=>window.ajAction?.(s);
+function table(head,body){
+ const wrap=node('div',''),el=node('table','');wrap.className='scroll';wrap.tabIndex=0;
+ wrap.setAttribute('role','region');wrap.setAttribute('aria-label',info.head[+fr]);
+ let row=el.createTHead().insertRow();
+ for(let label of head){let th=node('th',label);th.scope='col';row.append(th)}
+ let tbody=el.createTBody();
+ for(let r of body){let tr=tbody.insertRow();for(let c of r)tr.insertCell().textContent=c??'—'}
+ wrap.append(el);out.append(wrap)
+}
+let draw=()=>{};
+function translate(){
+ let i=+fr,lang=t('en','fr'),url=info.routes[i],link=$('language');
+ document.documentElement.lang=lang+'-CA';document.title=info.titles[i];
+ document.querySelector('link[rel=canonical]').href=url;
+ for(let [key,v] of [['name=description',info.desc[i]],['property="og:title"',document.title],['property="og:description"',info.desc[i]],['property="og:url"',location.origin+url],['property="og:locale"',lang+'_CA']])document.querySelector('meta['+key+']').content=v;
+ $('schema').textContent=JSON.stringify(info.schema[i]);
+ link.textContent=t('FR','EN');link.lang=t('fr','en');link.hreflang=link.lang+'-CA';link.href=info.routes[1-i];link.setAttribute('aria-label',t('Afficher en français','View in English'));
+ for(let a of document.querySelectorAll('[data-path]'))a.href=a.dataset.path.split('|')[i];
+ for(let el of document.querySelectorAll('[data-label]'))el.textContent=el.dataset.label.split('|')[i]??el.dataset.label;
+ if(kind==='atlas'){$('game').title=info.head[i];$('game').src=$('play').href}
+ draw();
+}
+$('language').onclick=e=>{
+ if(e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return;
+ e.preventDefault();fr=!fr;
+ history.replaceState(history.state,'',info.routes[+fr]);
+ try{localStorage.setItem('aj.language.v1',t('en','fr'))}catch{}
+ if(window.dataLayer&&!window['ga-disable-G-ED4JSV6HV7']&&navigator.globalPrivacyControl!==true){
+  (function(){window.dataLayer.push(arguments)})('set',{page_location:location.origin+location.pathname,page_title:info.titles[+fr]})
+ }
+ if(!kind.startsWith('food'))translate();
+ else {$('aj-locale').click();translate()}
+};
+async function copy(text){
+ try{await navigator.clipboard.writeText(text);$('msg').textContent=t('Copied.','Copié.');action('copy_success')}
+ catch{$('msg').textContent=t('Select the text and copy it manually.','Sélectionnez et copiez le texte manuellement.');action('copy_error')}
+}
+if(kind==='food-compare'){
+ draw=()=>{
+  const inputs=[...$('packages').querySelectorAll('input')];
+  if(inputs.some(x=>!x.validity.valid)){out.textContent=t('Enter a positive price and size for both packages.','Indiquez un prix et une quantité supérieurs à zéro pour chaque format.');return}
+  const [a,x,b,y]=inputs.map(n=>n.valueAsNumber);
+  out.replaceChildren();add('strong',a*y===b*x?t('Same unit price','Même prix unitaire'):(a*y<b*x?'A':'B')+t(' costs less per unit',' revient moins cher à l’unité'));
+  add('p',t('Per 100 units','Pour 100 unités')+' · A '+fmt(100*a/x,4)+' · B '+fmt(100*b/y,4))
+ };
+ $('packages').oninput=draw;$('packages').onchange=()=>action($('packages').querySelector(':invalid')?'input_error':'comparison_updated')
+}
+if(kind==='target'){
+ draw=()=>{
+ let fields=[...document.querySelectorAll('input')],bad=false;
+ for(let input of fields){let error=!input.validity.valid;input.setAttribute('aria-invalid',String(error));bad||=error}
+ out.replaceChildren();
+ if(bad){add('p',t('Enter a profit between 0 and 100 million and percentages from 0 to 100.','Saisissez une marge de 0 à 100 millions et des pourcentages de 0 à 100.'));return}
+ let [gross,q,w,b]=fields.map(x=>x.valueAsNumber),expected=gross*q*w/10000,
+ money=x=>x.toLocaleString(loc(),{style:'currency',currency:'CAD'});
+ add('span',t('Target per lead','Coût cible par prospect'));add('strong',money(expected*b/100));
+ add('p',t('Expected gross profit per lead','Marge brute attendue par prospect')+' · '+money(expected)+' × '+pct(b/100))
+ };
+ $('inputs').oninput=draw;$('inputs').onchange=()=>action(document.querySelector('input:invalid')?'input_error':'target_calculated')
+}
+if(kind==='pine')$('copy').onclick=()=>copy($('code').value);
+if(kind==='examples'){
+ let selected=null,dirty=false;
+ const fold=v=>v.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase(),sample=x=>fr?x.exampleFr:x.exampleEn;
+ draw=()=>{
+  let n=0;
+  [...document.querySelectorAll('.sample')].forEach((el,i)=>{
+   el.hidden=!fold(Object.values(info.items[i]).join(' ')).includes(fold($('query').value.trim()));if(!el.hidden)n++;
+   el.querySelector('button').onclick=()=>{selected=info.items[i];dirty=false;$('editor').hidden=false;$('brief').value=sample(selected);$('brief').focus();draw();action('example_selected')}
+  });
+  $('count').textContent=n?t(n+' results',n+' résultat'+(n>1?'s':'')):t('No matches. Try another word.','Aucun résultat. Essayez un autre mot.');
+  if(selected){if(!dirty)$('brief').value=sample(selected);$('msg').textContent='';
+   out.textContent=StudioEngine.generate({lang:t('en','fr'),category:selected.id,brief:$('brief').value});$('copy').disabled=!out.textContent}
+ };
+ $('brief').oninput=()=>{dirty=true;draw()};$('query').oninput=draw;$('query').onchange=()=>action('library_search');
+ $('copy').onclick=()=>copy(out.textContent)
+}
+if(['cycles','pair','signal','forecast','warning'].includes(kind)){
+ let {indices,watch,forecasts}=info,custom=null,issue='',token=0;
+ const name=id=>$(id).value, median=a=>{a=a.filter(Number.isFinite).sort((x,y)=>x-y);return a.length?(a[Math.floor((a.length-1)/2)]+a[Math.floor(a.length/2)])/2:null},
+ list=()=>custom?.indices||indices,
+ options=()=>{
+  for(let id of ['market','other'])if($(id)){
+   let el=$(id);el.replaceChildren(...list().map(x=>new Option(x.name,x.symbol)));
+   if(id==='other')el.selectedIndex=Math.min(1,el.options.length-1)
+  }
+ };
+ if($('upload')){
+  $('upload').onchange=async e=>{
+   const file=e.target.files[0];if(!file)return;const id=++token;e.target.value='';
+   try{
+    if(file.size>10485760)throw Error();
+    const d=JSON.parse(await file.text());if(id!==token)return;
+    const date=s=>typeof s==='string'&&/^\d{4}-\d\d-\d\d$/.test(s)&&Number.isFinite(Date.parse(s));
+    if(d?.version!==1||!Array.isArray(d.indices)||!d.indices.length||!d.indices.every(x=>typeof x.name==='string'&&typeof x.symbol==='string'&&Array.isArray(x.cycles)&&x.cycles.length&&x.cycles.every(c=>date(c.peak)&&date(c.low)&&Number.isFinite(c.loss)&&c.loss<=-.199&&typeof c.confirmed==='boolean'&&(!c.recovered||date(c.recovered)))))throw Error();
+    if(kind==='signal'&&(!Array.isArray(d.tests)||!d.tests.length||!d.tests.every(x=>typeof x.rule==='string'&&[x.alerts,x.events,x.baseline,x.peers].every(Number.isFinite))))throw Error();
+    custom=d;options();issue='';action('import_success')
+   }catch{if(id!==token)return;issue='invalid';action('import_error')}
+   draw()
+  };
+  $('reset').onclick=()=>{token++;custom=null;issue='';options();draw()}
+ }
+ draw=()=>{
+  out.replaceChildren();const m=name('market');
+  if($('upload')){
+   $('error').textContent=issue?t('Choose a valid Market Cycles export (up to 10 MB)','Choisissez un export Market Cycles valide (10 Mo maximum)')+(kind==='signal'?t(' with test results.',' avec des résultats de tests.'):'.'):'';
+   $('reset').hidden=!custom;$('sample').hidden=!!custom;
+   if(custom)add('p',t('Local file · Data stays in this tab','Fichier local · Les données restent dans cet onglet'))
+  }
+  if(kind==='forecast'){
+   let r=forecasts.find(x=>x.market===m&&x.question===name('question'));
+   if(!r?.n)return add('p',t('No resolved cases.','Aucun cas résolu.'));
+   add('span',r.from+' → '+r.to);add('strong',pct(r.correct/r.n));
+   add('p',r.correct+' / '+r.n+t(' correct · ',' réponses justes · ')+r.pending+t(' pending',' en attente'));
+   table([t('Method','Méthode'),t('Accuracy','Exactitude'),'Brier'],[[t('Model','Modèle'),pct(r.correct/r.n),fmt(r.brier,4)],[t('Baseline','Référence'),pct(r.baselineCorrect/r.n),fmt(r.baselineBrier,4)]]);
+   add('p',t('Actual events','Événements observés')+' · '+r.actualYes+' / '+r.n+'. '+t('Correct positive calls','Prévisions positives correctes')+' · '+r.correctYes+' / '+r.yes+'.');return
+  }
+  if(kind==='warning'||kind==='signal'){
+   if(custom){
+    const rows=custom.tests.filter(x=>[m,'All markets'].includes(x.symbol));
+    if(!rows.length)return add('p',t('No tests for this index.','Aucun test pour cet indice.'));
+    table([t('Index','Indice'),t('Rule','Règle'),t('Events / alerts','Cas / alertes'),t('Baseline','Référence'),t('Peers','Pairs')],rows.map(r=>[r.symbol==='All markets'?t('All markets','Tous les marchés'):r.symbol,r.rule,r.events+' / '+r.alerts,fmt(r.baseline,4),fmt(r.peers,4)]));return
+   }
+   const w=watch[m],r=w[(kind==='warning'?name('since'):'2017')+'-'+(kind==='warning'?name('span'):'63')];
+   add('span',w.name+' · '+t('Through ','Au ')+w.last);
+   if(kind==='warning'){
+    add('strong',pct(r.hits/r.n));add('p',r.hits+' / '+r.n+t(' completed warnings followed by a 10% decline · ',' alertes closes suivies d’une baisse de 10 % · ')+r.open+t(' pending',' en attente'));
+    if(r.events.length)table([t('Latest warnings','Dernières alertes'),t('Decline reached','Baisse atteinte')],r.events.map(([d,h])=>[d,h==null?t('Pending','En attente'):h?t('Yes','Oui'):t('No','Non')]))
+   }else{
+    table([t('Sessions','Séances'),t('Hits / tests','Cas / tests'),t('After signal','Après le signal'),t('Other days','Autres jours')],[21,63].map(h=>{let x=w['2017-'+h];return [h,x.hits+' / '+x.n,pct(x.hits/x.n),pct(x.other.hits/x.other.n)]}));
+    add('p',t('Other days exclude the first warning of each episode. Overlapping windows are not independent.','Les autres jours excluent la première alerte de chaque épisode. Les périodes qui se chevauchent ne sont pas indépendantes.'))
+   }return
+  }
+  let first=list().find(x=>x.symbol===m);
+  if(kind==='cycles'){
+   let rows=first.cycles.filter(x=>!$('confirmed').checked||x.confirmed).sort((a,b)=>b.peak.localeCompare(a.peak));
+   add('strong',rows.length+t(' cycles',' cycles'));table([t('Peak','Sommet'),t('Bottom','Creux'),t('Drawdown','Baisse'),t('Recovery','Reprise')],rows.map(c=>[c.peak,c.low,pct(c.loss),c.confirmed?c.recovered:t('Provisional','Provisoire')]))
+  }else{
+   const pair=[first,list().find(x=>x.symbol===name('other'))];
+   if(m===name('other'))return add('p',t('Select two different indices.','Sélectionnez deux indices différents.'));
+   const start=[name('since'),...pair.map(x=>x.first||x.cycles.map(c=>c.peak).sort()[0])].sort().at(-1),end=pair.map(x=>x.asOf||x.last||x.through||x.cycles.flatMap(c=>[c.low,c.recovered].filter(Boolean)).sort().at(-1)).sort()[0];
+   if(end<start)return add('p',t('No shared period.','Aucune période commune.'));
+   add('p',start+' → '+end);
+   table([t('Index','Indice'),t('Cycles','Cycles'),t('Median drop','Baisse médiane'),t('Days to recovery','Jours avant reprise')],pair.map(x=>{
+    let rows=x.cycles.filter(c=>c.peak>=start&&c.low<=end);
+    return [x.name,rows.length,pct(median(rows.map(c=>c.loss))),fmt(median(rows.filter(c=>c.confirmed&&c.recovered<=end).map(c=>c.underwater)))]
+   }))
+  }
+ };
+ document.querySelectorAll('select,input[type=checkbox]').forEach(e=>e.onchange=()=>{draw();action('comparison_updated')})
+}
+translate();
+})();
+</script></body></html>

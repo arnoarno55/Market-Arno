@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="fr-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Comparer deux indices boursiers | Market Cycles</title>
+<meta name="description" content="Comparez deux indices sur une période commune. Examinez les baisses d’au moins 20 %, leur ampleur médiane et le délai de retour au sommet.">
+<link rel="canonical" href="https://arnaudjoakim.com/fr/market/comparaison-indices-boursiers/">
+<link rel="alternate" hreflang="en-CA" href="https://arnaudjoakim.com/market/compare-stock-indices/">
+<link rel="alternate" hreflang="fr-CA" href="https://arnaudjoakim.com/fr/market/comparaison-indices-boursiers/">
+<link rel="alternate" hreflang="x-default" href="https://arnaudjoakim.com/market/compare-stock-indices/">
+<meta property="og:type" content="website"><meta property="og:title" content="Comparer deux indices boursiers | Market Cycles">
+<meta property="og:description" content="Comparez deux indices sur une période commune. Examinez les baisses d’au moins 20 %, leur ampleur médiane et le délai de retour au sommet."><meta property="og:url" content="https://arnaudjoakim.com/fr/market/comparaison-indices-boursiers/">
+<meta property="og:image" content="https://arnaudjoakim.com/brand/images/social-1200x630.png"><meta property="og:locale" content="fr_CA">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/brand/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/brand/brand.css"><link rel="stylesheet" href="/brand/site.css">
+<script type="application/ld+json" id="schema">{"@context":"https://schema.org","@type":"WebApplication","name":"Comparer deux indices boursiers","description":"Comparez deux indices sur une période commune. Examinez les baisses d’au moins 20 %, leur ampleur médiane et le délai de retour au sommet.","url":"https://arnaudjoakim.com/fr/market/comparaison-indices-boursiers/","inLanguage":"fr-CA","isAccessibleForFree":true,"operatingSystem":"Web","applicationCategory":"FinanceApplication","isPartOf":{"@type":"WebSite","name":"Arnaud Joakim","url":"https://arnaudjoakim.com/"}}</script>
+<style>html {color-scheme:light;--feat-ink:#0b1833;--feat-sheet:#fffaf2;--feat-paper:#fff;--feat-blue:#1645b5;--feat-rule:#bcc8da;--feat-tint:#e4f2ff;--feat-edge:#65758d}
+@media(prefers-color-scheme:dark){html{color-scheme:dark;--feat-ink:#fffaf2;--feat-sheet:#0b1833;--feat-paper:#14264b;--feat-blue:#a3d4ff;--feat-rule:#455d85;--feat-tint:#193563;--feat-edge:#9bb3d6}}
+body.aj-app{margin:0;background:var(--feat-sheet);color:var(--feat-ink);font:450 1.05rem/1.55 var(--aj-text,sans-serif)}
+body *{box-sizing:border-box}html:lang(fr) [data-en],html:lang(en) [data-fr],[hidden]{display:none!important}
+#mast,.work,.closing{width:min(94%,980px);margin:auto;padding-inline:clamp(5px,2vw,26px);overflow-wrap:anywhere}
+#mast,.closing,.links,.wordmark{display:flex;align-items:center;flex-wrap:wrap;gap:8px 22px}
+#mast{padding-block:16px;border-bottom:1px solid var(--feat-rule);justify-content:space-between}
+#mast .wordmark{font:700 1.22rem var(--aj-display);gap:10px;letter-spacing:-.04em;color:var(--feat-ink);text-decoration:none}
+.wordmark img{padding:3px;border-radius:10px;background:#fffaf2}
+#mast a,.closing a,.work a,.closing button{color:var(--feat-blue);font-weight:700;display:inline-flex;align-items:center;min-height:44px;text-underline-offset:.2em}
+#mast #language{padding:0 16px;border:1px solid var(--feat-edge);border-radius:99px;text-decoration:none}
+.work{padding-block:clamp(20px,4vw,52px)}
+.work .kicker{gap:10px;font:700 1rem var(--aj-text);text-decoration:none}
+.work h1,.work h2,.work h3{font-family:var(--aj-display);line-height:1.09;color:var(--feat-ink);text-wrap:balance}
+.work h1{margin:6px 0 16px;font-size:clamp(2.1rem,5.5vw,4rem);font-weight:680;letter-spacing:-.045em;max-width:23ch}
+.work h2{font-size:clamp(1.35rem,3vw,1.8rem);letter-spacing:-.025em;margin:0 0 16px}
+.work .dek{max-width:66ch;margin:0 0 26px;font-size:clamp(1.06rem,2vw,1.24rem)}
+.work .box{background:var(--feat-paper);color:var(--feat-ink);border:1px solid var(--feat-rule);border-radius:22px;padding:clamp(14px,3.4vw,32px);margin-bottom:25px}
+.work .grid,.work .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr));gap:20px}
+.work :is(.grid,.cards)>*{min-width:0}.work .grid label,.work .field{font-weight:680;display:block}
+.work :is(.grid,.field) :is(input,select,textarea),.work #code{display:block;width:100%;min-height:50px;margin:6px 0 0;border:1px solid var(--feat-edge);border-radius:10px;background:var(--feat-paper);color:var(--feat-ink);padding:11px;font:inherit;font-weight:450}
+.work #code{font:15px/1.6 monospace;resize:vertical;white-space:pre;overflow:auto;margin-block:1em}
+.work .go,.work a.go{display:inline-flex;justify-content:center;align-items:center;min-height:48px;padding:12px 20px;border:0;border-radius:32px;background:#1645b5;color:white;font:700 1rem/1.3 var(--aj-text);cursor:pointer;text-decoration:none}
+.work .go:hover,.work a.go:hover{background:#0b327f}
+.work .answer{background:var(--feat-tint);padding:20px;border-radius:15px;margin-top:20px}
+.answer strong{display:block;font:700 clamp(2rem,4vw,3rem)/1.3 var(--aj-display);letter-spacing:-.03em}
+.answer p:last-child,.work .box p:last-child{margin-bottom:0}
+.work .sub{font-size:.95rem;max-width:72ch;margin-top:20px}
+.work .scroll{overflow:auto;max-width:100%;margin-block:16px}
+.work table{border-collapse:collapse;width:100%;font-size:1rem}
+.work th,.work td{padding:12px 10px;text-align:left;border-bottom:1px solid var(--feat-rule);font-variant-numeric:tabular-nums}
+.work th{background:var(--feat-tint)}.work td{white-space:nowrap}
+.work .links,.closing{border-top:1px solid var(--feat-rule);padding-block:22px}
+.closing{font-size:.95rem}.closing button{cursor:pointer;font:inherit;background:none;border:0;text-decoration:underline}
+.work .sample{padding:19px;border:1px solid var(--feat-rule);border-radius:16px;display:flex;flex-direction:column;align-items:flex-start}
+.work .sample p{flex:1}.work .sample h3{margin:0}.work #output{white-space:pre-wrap}
+.work iframe{border:0;background:#0b1833;width:100%;height:min(75dvh,680px);min-height:480px;border-radius:20px}
+body :focus-visible{outline:3px solid var(--feat-blue);outline-offset:4px}body .go:focus-visible{outline:3px solid var(--feat-ink)}
+@media(max-width:520px){.work .box{border-radius:16px}.work .grid{gap:14px}.work .answer{padding:14px}.work .scroll{font-size:.9rem}.work .links{display:grid;gap:4px}}
+ .work th{white-space:nowrap;overflow-wrap:normal}#grocery #reload{color:var(--feat-blue)}#grocery #panel{color-scheme:light}#grocery .city span{color:var(--feat-ink)}</style>
+<script>
+(() => {
+  'use strict';
+  const key = 'aj.analytics.v1';
+  const disabled = 'ga-disable-G-ED4JSV6HV7';
+  const secure = location.protocol === 'https:' && ['arnaudjoakim.com', 'www.arnaudjoakim.com'].includes(location.hostname);
+  if (!secure) return;
+  let allowed = navigator.globalPrivacyControl !== true;
+  try { if (localStorage.getItem(key) === 'no') allowed = false; } catch {}
+  let loaded = false;
+  let button;
+  const layer = window.dataLayer = window.dataLayer || [];
+  function tag() { layer.push(arguments); }
+
+  // Fixed labels only. Reuse the GA4 destination initialized by the GTM container.
+  const tool = 'market';
+  const bindings = [{'#language':'language_change','#parent':'return_to_app','#play':'map_open','#chart':'open_chart','#gps':'location_request','#reload':'refresh_request','[data-act="more"]':'results_more'},{'#city':'city_change','#byFood':'ingredient_change'}];
+  const safe = new Set(['comparison_updated','input_error','target_calculated','copy_success','copy_error','example_selected','library_search','import_success','import_error','deals_saved','search_complete','no_matches','load_error','review_matches']);
+  window.ajAction = value => { if(safe.has(value)) usage(value) };
+  function usage(action, name = 'app_action', app = tool) {
+    if (!allowed || !loaded || window[disabled] || navigator.globalPrivacyControl === true) return;
+    try { if (localStorage.getItem(key) === 'no') return; } catch {}
+    tag('event', name, {send_to:'G-ED4JSV6HV7', tool_name:app, tool_action:action});
+  }
+  ['click','change'].forEach((type, group) => {
+    document.addEventListener(type, e => {
+      if (!e.isTrusted || !(e.target instanceof Element)) return;
+      const el = e.target;
+      if (el.closest('#aj-end')) {
+        const id = el.closest('a[data-foot]')?.dataset.foot;
+        if (['home','tools','profile','linkedin','contact','top'].includes(id)) usage('footer_' + id,'portfolio_action');
+        return;
+      }
+      if (el.closest('a.aj-sign')) return usage('return_home');
+      for (const [selector, action] of Object.entries(bindings[group])) {
+        if (el.closest(selector)) return usage(action);
+      }
+    },true);
+  });
+
+  document.addEventListener('toggle', e => {
+    if (e.target instanceof HTMLDetailsElement && e.target.open) {
+      usage('guide_open');
+    }
+  },true);
+
+  function render() {
+    if (!button) return;
+    const fr = document.documentElement.lang.startsWith('fr');
+    button.textContent = fr ? (allowed ? 'Désactiver les statistiques' : 'Activer les statistiques')
+                            : (allowed ? 'Turn off analytics' : 'Turn on analytics');
+  }
+  function apply() {
+    window[disabled] = !allowed;
+    if (allowed) {
+      tag('consent', loaded ? 'update' : 'default', {
+        analytics_storage: 'granted', ad_storage: 'denied',
+        ad_user_data: 'denied', ad_personalization: 'denied'
+      });
+      if (!loaded) {
+        loaded = true;
+        let referrer = '';
+        try {
+          const from = new URL(document.referrer);
+          if (from.protocol === 'https:' || from.protocol === 'http:') referrer = from.origin;
+        } catch {}
+        tag('set', {
+          page_referrer: referrer,
+          page_location: location.origin + location.pathname,
+          allow_google_signals: false, allow_ad_personalization_signals: false
+        });
+        tag('js', new Date());
+        const script = document.createElement('script');
+        script.async = true;
+        script.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-WFVJDPRF';
+        document.head.appendChild(script);
+      }
+    } else {
+      if (loaded) tag('consent', 'update', {analytics_storage: 'denied'});
+      for (const name of ['_ga', '_ga_ED4JSV6HV7']) {
+        for (const suffix of ['', '; Domain=arnaudjoakim.com']) {
+          document.cookie = name + '=; Path=/; Max-Age=0' + suffix;
+        }
+      }
+    }
+    render();
+  }
+  apply();
+  // Consume only a recent same-tab homepage card selection, once.
+  try {
+    const selection = sessionStorage.getItem('aj.card.v1');
+    if (selection) {
+      sessionStorage.removeItem('aj.card.v1');
+      const [destination,time] = JSON.parse(selection);
+      if (destination === tool && allowed && loaded && !window[disabled] &&
+          Date.now() >= time && Date.now() - time < 30000 &&
+          performance.getEntriesByType('navigation')[0]?.type === 'navigate') {
+        const selected = () => {
+          if (allowed && !window[disabled] && navigator.globalPrivacyControl !== true)
+            tag('event','app_select',{send_to:'G-ED4JSV6HV7',tool_name:tool,
+              tool_action:'card_click',page_location:location.origin+'/'});
+        };
+        if (document.readyState === 'complete') selected();
+        else addEventListener('load',selected,{once:true});
+      }
+    }
+  } catch {}
+  addEventListener('storage', e => {
+    if (e.key !== key) return;
+    allowed = e.newValue !== 'no' && navigator.globalPrivacyControl !== true;
+    apply();
+  });
+  document.addEventListener('DOMContentLoaded', () => {
+    const bar = document.getElementById('aj-analytics');
+    if (!bar || navigator.globalPrivacyControl === true) return;
+    button = document.createElement('button');
+    button.type = 'button';
+    button.onclick = () => {
+      allowed = !allowed;
+      try { localStorage.setItem(key, allowed ? 'yes' : 'no'); } catch {}
+      apply();
+    };
+    render();
+    bar.appendChild(button);
+    new MutationObserver(render).observe(document.documentElement, {attributes:true, attributeFilter:['lang']});
+  }, {once:true});
+})();
+</script>
+</head><body id="top" class="aj-app" data-tool="pair">
+<header id="mast" translate="no"><a class="wordmark" data-path="/|/fr/" href="/fr/"><img src="/brand/pilot-light.svg" width="42" height="42" alt="">Arnaud Joakim</a>
+<a id="language" lang="en" hreflang="en-CA" href="/market/compare-stock-indices/">EN</a></header>
+<main class="work"><div translate="no"><a class="kicker" id="parent" href="/fr/market/" data-path="/market/|/fr/market/"><span data-label="Market Cycles|Market Cycles">Market Cycles</span></a>
+<h1><span data-label="Compare stock market indices|Comparer deux indices boursiers">Comparer deux indices boursiers</span></h1><p class="dek"><span data-label="Compare two stock indices over the same period. See how often each fell 20%, the median decline and how long it took to recover.|Comparez deux indices sur une période commune. Examinez les baisses d’au moins 20 %, leur ampleur médiane et le délai de retour au sommet.">Comparez deux indices sur une période commune. Examinez les baisses d’au moins 20 %, leur ampleur médiane et le délai de retour au sommet.</span></p></div>
+<noscript><span data-label="Enable JavaScript to use the tool.|Activez JavaScript pour utiliser cet outil.">Activez JavaScript pour utiliser cet outil.</span></noscript>
+<div class="box"><div class="grid"><label><span data-label="Stock index|Indice boursier">Indice boursier</span><select id="market"><option value="SPX" data-label="S&amp;P 500">S&amp;P 500</option><option value="IXIC" data-label="Nasdaq Composite">Nasdaq Composite</option><option value="RUT" data-label="Russell 2000">Russell 2000</option><option value="SPW" data-label="S&amp;P 500 Equal Weight">S&amp;P 500 Equal Weight</option><option value="DJI" data-label="Dow Industrials">Dow Industrials</option><option value="MID" data-label="S&amp;P MidCap 400">S&amp;P MidCap 400</option><option value="NDX" data-label="Nasdaq-100">Nasdaq-100</option><option value="DJT" data-label="Dow Transports">Dow Transports</option><option value="ACWI" data-label="MSCI ACWI">MSCI ACWI</option><option value="TSX" data-label="S&amp;P/TSX Composite">S&amp;P/TSX Composite</option><option value="IBOV" data-label="Ibovespa">Ibovespa</option><option value="SXXP" data-label="STOXX Europe 600">STOXX Europe 600</option><option value="UKX" data-label="FTSE 100">FTSE 100</option><option value="DAXK" data-label="DAX Price">DAX Price</option><option value="PX1" data-label="CAC 40">CAC 40</option><option value="SMI" data-label="Swiss Market Index">Swiss Market Index</option><option value="N225" data-label="Nikkei 225">Nikkei 225</option><option value="CSI300" data-label="CSI 300">CSI 300</option><option value="HSI" data-label="Hang Seng">Hang Seng</option><option value="NIFTY" data-label="Nifty 50">Nifty 50</option><option value="KOSPI" data-label="KOSPI">KOSPI</option><option value="TAIEX" data-label="TAIEX">TAIEX</option><option value="ASX200" data-label="S&amp;P/ASX 200">S&amp;P/ASX 200</option><option value="TASI" data-label="Tadawul All Share">Tadawul All Share</option><option value="J203" data-label="FTSE/JSE All Share">FTSE/JSE All Share</option></select></label><label><span data-label="Second index|Second indice">Second indice</span><select id="other"><option value="SPX" data-label="S&amp;P 500">S&amp;P 500</option><option selected value="IXIC" data-label="Nasdaq Composite">Nasdaq Composite</option><option value="RUT" data-label="Russell 2000">Russell 2000</option><option value="SPW" data-label="S&amp;P 500 Equal Weight">S&amp;P 500 Equal Weight</option><option value="DJI" data-label="Dow Industrials">Dow Industrials</option><option value="MID" data-label="S&amp;P MidCap 400">S&amp;P MidCap 400</option><option value="NDX" data-label="Nasdaq-100">Nasdaq-100</option><option value="DJT" data-label="Dow Transports">Dow Transports</option><option value="ACWI" data-label="MSCI ACWI">MSCI ACWI</option><option value="TSX" data-label="S&amp;P/TSX Composite">S&amp;P/TSX Composite</option><option value="IBOV" data-label="Ibovespa">Ibovespa</option><option value="SXXP" data-label="STOXX Europe 600">STOXX Europe 600</option><option value="UKX" data-label="FTSE 100">FTSE 100</option><option value="DAXK" data-label="DAX Price">DAX Price</option><option value="PX1" data-label="CAC 40">CAC 40</option><option value="SMI" data-label="Swiss Market Index">Swiss Market Index</option><option value="N225" data-label="Nikkei 225">Nikkei 225</option><option value="CSI300" data-label="CSI 300">CSI 300</option><option value="HSI" data-label="Hang Seng">Hang Seng</option><option value="NIFTY" data-label="Nifty 50">Nifty 50</option><option value="KOSPI" data-label="KOSPI">KOSPI</option><option value="TAIEX" data-label="TAIEX">TAIEX</option><option value="ASX200" data-label="S&amp;P/ASX 200">S&amp;P/ASX 200</option><option value="TASI" data-label="Tadawul All Share">Tadawul All Share</option><option value="J203" data-label="FTSE/JSE All Share">FTSE/JSE All Share</option></select></label><label><span data-label="Start year|Année de départ">Année de départ</span><select id="since"><option value="" data-label="Full history|Tout l’historique">Tout l’historique</option><option selected value="1990" data-label="1990">1990</option><option value="2017" data-label="2017">2017</option></select></label></div><div id="output" class="answer" role="status"></div></div><details class="box"><summary><span data-label="Use your own data|Utiliser vos données">Utiliser vos données</span></summary><p><span data-label="Choose a Market Cycles JSON export of up to 10 MB. It stays in this tab.|Ouvrez un export JSON de Market Cycles de 10 Mo maximum. Il reste dans cet onglet.">Ouvrez un export JSON de Market Cycles de 10 Mo maximum. Il reste dans cet onglet.</span></p><label class="field"><span data-label="Local file|Fichier local">Fichier local</span><input type="file" accept=".json,application/json" id="upload"></label><p role="alert" id="error"></p><button hidden class="go" type="button" id="reset"><span data-label="Restore example|Rétablir l’exemple">Rétablir l’exemple</span></button></details><h2><span data-label="How to read the results|Interpréter les résultats">Interpréter les résultats</span></h2><p><span data-label="A cycle starts at a record close and falls at least 20% before regaining that level. A low remains provisional until recovery.|Un cycle commence à un record de clôture suivi d’une baisse d’au moins 20 %. Le creux reste provisoire tant que l’indice n’a pas retrouvé son sommet.">Un cycle commence à un record de clôture suivi d’une baisse d’au moins 20 %. Le creux reste provisoire tant que l’indice n’a pas retrouvé son sommet.</span></p><p><span data-label="Both peaks and lows must fall inside the shared period. Recovery is measured from peak to recovery in calendar days for completed cycles only.|Le sommet et le creux doivent se situer dans la période commune. Pour les cycles achevés, le délai de reprise se mesure en jours calendaires depuis le sommet.">Le sommet et le creux doivent se situer dans la période commune. Pour les cycles achevés, le délai de reprise se mesure en jours calendaires depuis le sommet.</span></p><div id="sample" class="sub"><span data-label="Market Turn Watch · Historical sample|Market Turn Watch · Échantillon historique">Market Turn Watch · Échantillon historique</span> · <span data-label="20 November 2026 or earlier, depending on coverage. Research only. Past outcomes cannot predict future returns.|20 novembre 2026 au plus tard, selon les données disponibles. Analyse historique uniquement. Les résultats passés ne permettent pas de prévoir les rendements futurs.">20 novembre 2026 au plus tard, selon les données disponibles. Analyse historique uniquement. Les résultats passés ne permettent pas de prévoir les rendements futurs.</span></div>
+<nav translate="no" class="links"><a  href="/fr/market/" data-path="/market/|/fr/market/"><span data-label="All tools in Market Cycles|Tous les outils de Market Cycles">Tous les outils de Market Cycles</span></a><a  href="/fr/market/historique-cycles-boursiers/" data-path="/market/stock-market-history/|/fr/market/historique-cycles-boursiers/"><span data-label="Historical stock market cycles|Historique des cycles boursiers">Historique des cycles boursiers</span></a><a  href="/fr/market/test-signaux-boursiers/" data-path="/market/market-signal-backtesting/|/fr/market/test-signaux-boursiers/"><span data-label="Backtest stock market signals|Tester les signaux boursiers passés">Tester les signaux boursiers passés</span></a><a  href="/fr/market-turn-watch/" data-path="/market-turn-watch/|/fr/market-turn-watch/"><span data-label="Market Turn Watch|Market Turn Watch">Market Turn Watch</span></a></nav></main>
+<footer translate="no" class="closing" id="aj-end"><a  href="/fr/#tools" data-path="/#tools|/fr/#tools"><span data-label="All tools|Tous les outils">Tous les outils</span></a><a  href="/fr/contact/" data-path="/contact/|/fr/contact/"><span data-label="Contact|Contact">Contact</span></a><a  href="/fr/confidentialite/" data-path="/privacy/|/fr/confidentialite/"><span data-label="Privacy policy|Confidentialité">Confidentialité</span></a><span id="aj-analytics"></span></footer>
+<script>const info={"a":1,"kind":"pair","routes":["/market/compare-stock-indices/","/fr/market/comparaison-indices-boursiers/"],"head":["Compare stock market indices","Comparer deux indices boursiers"],"desc":["Compare two stock indices over the same period. See how often each fell 20%, the median decline and how long it took to recover.","Comparez deux indices sur une période commune. Examinez les baisses d’au moins 20 %, leur ampleur médiane et le délai de retour au sommet."],"titles":["Compare stock market indices | Market Cycles","Comparer deux indices boursiers | Market Cycles"],"fr":true,"schema":[{"@context":"https://schema.org","@type":"WebApplication","name":"Compare stock market indices","description":"Compare two stock indices over the same period. See how often each fell 20%, the median decline and how long it took to recover.","url":"https://arnaudjoakim.com/market/compare-stock-indices/","inLanguage":"en-CA","isAccessibleForFree":true,"operatingSystem":"Web","applicationCategory":"FinanceApplication","isPartOf":{"@type":"WebSite","name":"Arnaud Joakim","url":"https://arnaudjoakim.com/"}},{"@context":"https://schema.org","@type":"WebApplication","name":"Comparer deux indices boursiers","description":"Comparez deux indices sur une période commune. Examinez les baisses d’au moins 20 %, leur ampleur médiane et le délai de retour au sommet.","url":"https://arnaudjoakim.com/fr/market/comparaison-indices-boursiers/","inLanguage":"fr-CA","isAccessibleForFree":true,"operatingSystem":"Web","applicationCategory":"FinanceApplication","isPartOf":{"@type":"WebSite","name":"Arnaud Joakim","url":"https://arnaudjoakim.com/"}}],"indices":[{"symbol":"SPX","name":"S&P 500","first":"1927-12-30","last":"2026-11-20","cycles":[{"peak":"1929-09-16","low":"1932-06-01","loss":-0.861896,"days":989,"confirmed":true,"recovered":"1954-09-22","underwater":9137},{"peak":"1956-08-03","low":"1957-10-22","loss":-0.214746,"days":445,"confirmed":true,"recovered":"1958-09-24","underwater":782},{"peak":"1961-12-12","low":"1962-06-26","loss":-0.279736,"days":196,"confirmed":true,"recovered":"1963-09-03","underwater":630},{"peak":"1966-02-09","low":"1966-10-07","loss":-0.221773,"days":240,"confirmed":true,"recovered":"1967-05-04","underwater":449},{"peak":"1968-11-29","low":"1970-05-26","loss":-0.360616,"days":543,"confirmed":true,"recovered":"1972-03-06","underwater":1193},{"peak":"1973-01-11","low":"1974-10-03","loss":-0.482036,"days":630,"confirmed":true,"recovered":"1980-07-17","underwater":2744},{"peak":"1980-11-28","low":"1982-08-12","loss":-0.271136,"days":622,"confirmed":true,"recovered":"1982-11-03","underwater":705},{"peak":"1987-08-25","low":"1987-12-04","loss":-0.335095,"days":101,"confirmed":true,"recovered":"1989-07-26","underwater":701},{"peak":"2000-03-24","low":"2002-10-09","loss":-0.491469,"days":929,"confirmed":true,"recovered":"2007-05-30","underwater":2623},{"peak":"2007-10-09","low":"2009-03-09","loss":-0.567754,"days":517,"confirmed":true,"recovered":"2013-03-28","underwater":1997},{"peak":"2020-02-19","low":"2020-03-23","loss":-0.33925,"days":33,"confirmed":true,"recovered":"2020-08-18","underwater":181},{"peak":"2022-01-03","low":"2022-10-12","loss":-0.254251,"days":282,"confirmed":true,"recovered":"2024-01-19","underwater":746}]},{"symbol":"IXIC","name":"Nasdaq Composite","first":"1971-02-05","last":"2026-11-20","cycles":[{"peak":"1973-01-11","low":"1974-10-03","loss":-0.599021,"days":630,"confirmed":true,"recovered":"1978-09-07","underwater":2065},{"peak":"1978-09-13","low":"1978-11-14","loss":-0.203734,"days":62,"confirmed":true,"recovered":"1979-07-26","underwater":316},{"peak":"1980-02-08","low":"1980-03-27","loss":-0.249077,"days":48,"confirmed":true,"recovered":"1980-07-14","underwater":157},{"peak":"1981-05-29","low":"1982-08-13","loss":-0.287869,"days":441,"confirmed":true,"recovered":"1982-11-04","underwater":524},{"peak":"1983-06-24","low":"1984-07-25","loss":-0.31501,"days":397,"confirmed":true,"recovered":"1986-01-07","underwater":928},{"peak":"1987-08-27","low":"1987-10-28","loss":-0.359588,"days":62,"confirmed":true,"recovered":"1989-08-03","underwater":707},{"peak":"1989-10-09","low":"1990-10-16","loss":-0.330039,"days":372,"confirmed":true,"recovered":"1991-04-02","underwater":540},{"peak":"1998-07-20","low":"1998-10-08","loss":-0.29546,"days":80,"confirmed":true,"recovered":"1998-11-27","underwater":130},{"peak":"2000-03-10","low":"2002-10-09","loss":-0.779324,"days":943,"confirmed":true,"recovered":"2015-04-23","underwater":5522},{"peak":"2018-08-29","low":"2018-12-24","loss":-0.236356,"days":117,"confirmed":true,"recovered":"2019-04-23","underwater":237},{"peak":"2020-02-19","low":"2020-03-23","loss":-0.301157,"days":33,"confirmed":true,"recovered":"2020-06-08","underwater":110},{"peak":"2021-11-19","low":"2022-12-28","loss":-0.363953,"days":404,"confirmed":true,"recovered":"2024-02-29","underwater":832},{"peak":"2024-12-16","low":"2025-04-08","loss":-0.243185,"days":113,"confirmed":true,"recovered":"2025-06-27","underwater":193}]},{"symbol":"RUT","name":"Russell 2000","first":"1987-09-10","last":"2026-11-20","cycles":[{"peak":"1987-10-05","low":"1987-10-28","loss":-0.385186,"days":23,"confirmed":true,"recovered":"1989-06-02","underwater":606},{"peak":"1989-10-09","low":"1990-10-30","loss":-0.342737,"days":386,"confirmed":true,"recovered":"1991-10-16","underwater":737},{"peak":"1998-04-21","low":"1998-10-08","loss":-0.368592,"days":170,"confirmed":true,"recovered":"1999-12-29","underwater":617},{"peak":"2000-03-09","low":"2002-10-09","loss":-0.460375,"days":944,"confirmed":true,"recovered":"2004-04-05","underwater":1488},{"peak":"2007-07-13","low":"2009-03-09","loss":-0.598888,"days":605,"confirmed":true,"recovered":"2011-04-27","underwater":1384},{"peak":"2011-04-29","low":"2011-10-03","loss":-0.295623,"days":157,"confirmed":true,"recovered":"2013-01-02","underwater":614},{"peak":"2015-06-23","low":"2016-02-11","loss":-0.263991,"days":233,"confirmed":true,"recovered":"2016-11-14","underwater":510},{"peak":"2018-08-31","low":"2020-03-18","loss":-0.430613,"days":565,"confirmed":true,"recovered":"2020-11-13","underwater":805},{"peak":"2021-11-08","low":"2023-10-27","loss":-0.329875,"days":718,"confirmed":true,"recovered":"2025-09-18","underwater":1410}]},{"symbol":"SPW","name":"S&P 500 Equal Weight","first":"2003-04-29","last":"2026-11-20","cycles":[{"peak":"2007-07-13","low":"2009-03-09","loss":-0.608312,"days":605,"confirmed":true,"recovered":"2011-04-28","underwater":1385},{"peak":"2011-05-10","low":"2011-10-03","loss":-0.232149,"days":146,"confirmed":true,"recovered":"2012-03-15","underwater":310},{"peak":"2018-09-21","low":"2018-12-24","loss":-0.202629,"days":94,"confirmed":true,"recovered":"2019-04-30","underwater":221},{"peak":"2020-02-12","low":"2020-03-23","loss":-0.392116,"days":40,"confirmed":true,"recovered":"2020-11-09","underwater":271},{"peak":"2022-01-04","low":"2022-09-30","loss":-0.224666,"days":269,"confirmed":true,"recovered":"2024-03-07","underwater":793}]},{"symbol":"DJI","name":"Dow Industrials","first":"1896-10-07","last":"2026-11-20","cycles":[{"peak":"1897-09-10","low":"1898-03-25","loss":-0.247493,"days":196,"confirmed":true,"recovered":"1898-08-05","underwater":329},{"peak":"1899-09-05","low":"1900-09-24","loss":-0.317502,"days":384,"confirmed":true,"recovered":"1901-06-03","underwater":636},{"peak":"1901-06-17","low":"1903-11-09","loss":-0.461364,"days":875,"confirmed":true,"recovered":"1905-03-24","underwater":1376},{"peak":"1906-01-19","low":"1907-11-15","loss":-0.485355,"days":665,"confirmed":true,"recovered":"1915-07-28","underwater":3477},{"peak":"1916-11-21","low":"1917-12-19","loss":-0.401271,"days":393,"confirmed":true,"recovered":"1919-07-09","underwater":960},{"peak":"1919-11-03","low":"1921-08-24","loss":-0.465808,"days":660,"confirmed":true,"recovered":"1924-12-31","underwater":1885},{"peak":"1929-09-03","low":"1932-07-08","loss":-0.891859,"days":1039,"confirmed":true,"recovered":"1954-11-23","underwater":9212},{"peak":"1961-12-13","low":"1962-06-26","loss":-0.270986,"days":195,"confirmed":true,"recovered":"1963-09-05","underwater":631},{"peak":"1966-02-09","low":"1970-05-26","loss":-0.365764,"days":1567,"confirmed":true,"recovered":"1972-11-10","underwater":2466},{"peak":"1973-01-11","low":"1974-12-06","loss":-0.450794,"days":694,"confirmed":true,"recovered":"1982-11-03","underwater":3583},{"peak":"1987-08-25","low":"1987-10-19","loss":-0.361326,"days":55,"confirmed":true,"recovered":"1989-08-24","underwater":730},{"peak":"1990-07-17","low":"1990-10-11","loss":-0.211568,"days":86,"confirmed":true,"recovered":"1991-04-17","underwater":274},{"peak":"2000-01-14","low":"2002-10-09","loss":-0.378463,"days":999,"confirmed":true,"recovered":"2006-10-03","underwater":2454},{"peak":"2007-10-09","low":"2009-03-09","loss":-0.537786,"days":517,"confirmed":true,"recovered":"2013-03-05","underwater":1974},{"peak":"2020-02-12","low":"2020-03-23","loss":-0.370862,"days":40,"confirmed":true,"recovered":"2020-11-16","underwater":278},{"peak":"2022-01-04","low":"2022-09-30","loss":-0.219408,"days":269,"confirmed":true,"recovered":"2023-12-13","underwater":708}]},{"symbol":"MID","name":"S&P MidCap 400","first":"1991-07-01","last":"2026-11-20","cycles":[{"peak":"1998-04-22","low":"1998-10-08","loss":-0.275146,"days":169,"confirmed":true,"recovered":"1998-12-31","underwater":253},{"peak":"2000-09-01","low":"2001-09-21","loss":-0.26296,"days":385,"confirmed":true,"recovered":"2002-04-16","underwater":592},{"peak":"2002-04-16","low":"2002-10-09","loss":-0.322504,"days":176,"confirmed":true,"recovered":"2003-11-03","underwater":566},{"peak":"2007-07-13","low":"2009-03-09","loss":-0.563154,"days":605,"confirmed":true,"recovered":"2011-01-14","underwater":1281},{"peak":"2011-04-29","low":"2011-10-03","loss":-0.266218,"days":157,"confirmed":true,"recovered":"2012-09-13","underwater":503},{"peak":"2015-06-23","low":"2016-02-11","loss":-0.200472,"days":233,"confirmed":true,"recovered":"2016-07-20","underwater":393},{"peak":"2018-08-29","low":"2018-12-24","loss":-0.2355,"days":117,"confirmed":true,"recovered":"2019-12-19","underwater":477},{"peak":"2020-02-20","low":"2020-03-23","loss":-0.421424,"days":32,"confirmed":true,"recovered":"2020-11-10","underwater":264},{"peak":"2021-11-16","low":"2022-06-16","loss":-0.24391,"days":212,"confirmed":true,"recovered":"2024-03-04","underwater":839},{"peak":"2024-11-25","low":"2025-04-08","loss":-0.244621,"days":134,"confirmed":true,"recovered":"2025-12-11","underwater":381}]},{"symbol":"NDX","name":"Nasdaq-100","first":"1985-01-31","last":"2026-11-20","cycles":[{"peak":"1987-10-05","low":"1987-10-26","loss":-0.399327,"days":21,"confirmed":true,"recovered":"1989-05-26","underwater":599},{"peak":"1990-07-16","low":"1990-10-11","loss":-0.328946,"days":87,"confirmed":true,"recovered":"1991-02-06","underwater":205},{"peak":"1998-07-20","low":"1998-10-08","loss":-0.229901,"days":80,"confirmed":true,"recovered":"1998-11-09","underwater":112},{"peak":"2000-03-27","low":"2002-10-07","loss":-0.828972,"days":924,"confirmed":true,"recovered":"2015-11-03","underwater":5699},{"peak":"2018-08-29","low":"2018-12-24","loss":-0.229868,"days":117,"confirmed":true,"recovered":"2019-04-17","underwater":231},{"peak":"2020-02-19","low":"2020-03-20","loss":-0.280329,"days":30,"confirmed":true,"recovered":"2020-06-05","underwater":107},{"peak":"2021-11-19","low":"2022-12-28","loss":-0.355631,"days":404,"confirmed":true,"recovered":"2023-12-15","underwater":756},{"peak":"2025-02-19","low":"2025-04-08","loss":-0.229315,"days":48,"confirmed":true,"recovered":"2025-06-24","underwater":125}]},{"symbol":"DJT","name":"Dow Transports","first":"1896-10-26","last":"2026-11-20","cycles":[{"peak":"1902-09-09","low":"1903-09-28","loss":-0.313544,"days":384,"confirmed":true,"recovered":"1905-08-11","underwater":1067},{"peak":"1906-01-22","low":"1921-06-20","loss":-0.526453,"days":5628,"confirmed":true,"recovered":"1927-07-13","underwater":7842},{"peak":"1929-09-03","low":"1932-07-08","loss":-0.930041,"days":1039,"confirmed":true,"recovered":"1964-02-25","underwater":12593},{"peak":"1966-02-15","low":"1966-10-07","loss":-0.321581,"days":234,"confirmed":true,"recovered":"1967-07-19","underwater":519},{"peak":"1967-08-04","low":"1968-03-05","loss":-0.218259,"days":214,"confirmed":true,"recovered":"1968-11-27","underwater":481},{"peak":"1969-02-07","low":"1970-07-07","loss":-0.583071,"days":515,"confirmed":true,"recovered":"1980-01-30","underwater":4009},{"peak":"1980-02-08","low":"1980-03-27","loss":-0.235808,"days":48,"confirmed":true,"recovered":"1980-07-18","underwater":161},{"peak":"1981-04-16","low":"1982-08-12","loss":-0.347043,"days":483,"confirmed":true,"recovered":"1982-11-03","underwater":566},{"peak":"1984-01-09","low":"1984-07-25","loss":-0.275207,"days":198,"confirmed":true,"recovered":"1985-01-29","underwater":386},{"peak":"1987-08-14","low":"1987-12-04","loss":-0.399724,"days":112,"confirmed":true,"recovered":"1989-04-18","underwater":613},{"peak":"1989-09-05","low":"1990-10-17","loss":-0.463496,"days":407,"confirmed":true,"recovered":"1993-02-03","underwater":1247},{"peak":"1994-02-02","low":"1994-12-13","loss":-0.26333,"days":314,"confirmed":true,"recovered":"1995-07-10","underwater":523},{"peak":"1998-04-16","low":"1998-10-08","loss":-0.363812,"days":175,"confirmed":true,"recovered":"1999-05-03","underwater":382},{"peak":"1999-05-12","low":"2003-03-11","loss":-0.486668,"days":1399,"confirmed":true,"recovered":"2004-12-21","underwater":2050},{"peak":"2007-07-19","low":"2008-01-17","loss":-0.239824,"days":182,"confirmed":true,"recovered":"2008-06-05","underwater":322},{"peak":"2008-06-05","low":"2009-03-09","loss":-0.609155,"days":277,"confirmed":true,"recovered":"2011-04-28","underwater":1057},{"peak":"2011-07-07","low":"2011-10-03","loss":-0.281141,"days":88,"confirmed":true,"recovered":"2013-01-15","underwater":558},{"peak":"2014-12-29","low":"2016-01-20","loss":-0.281196,"days":387,"confirmed":true,"recovered":"2016-12-07","underwater":709},{"peak":"2018-09-14","low":"2020-03-23","loss":-0.420644,"days":556,"confirmed":true,"recovered":"2020-10-07","underwater":754},{"peak":"2021-11-02","low":"2022-09-26","loss":-0.295784,"days":328,"confirmed":true,"recovered":"2024-11-06","underwater":1100},{"peak":"2024-11-25","low":"2025-04-08","loss":-0.28823,"days":134,"confirmed":true,"recovered":"2026-01-06","underwater":407}]},{"symbol":"ACWI","name":"MSCI ACWI","first":"1988-01-01","last":"2026-11-20","cycles":[{"peak":"1990-01-04","low":"1990-09-28","loss":-0.258269,"days":267,"confirmed":true,"recovered":"1993-05-26","underwater":1238},{"peak":"1998-07-20","low":"1998-10-05","loss":-0.210623,"days":77,"confirmed":true,"recovered":"1998-12-29","underwater":162},{"peak":"2000-03-27","low":"2002-10-09","loss":-0.51444,"days":926,"confirmed":true,"recovered":"2006-10-25","underwater":2403},{"peak":"2007-10-31","low":"2009-03-09","loss":-0.596146,"days":495,"confirmed":true,"recovered":"2014-06-19","underwater":2423},{"peak":"2015-05-21","low":"2016-02-11","loss":-0.20183,"days":266,"confirmed":true,"recovered":"2017-02-15","underwater":636},{"peak":"2018-01-26","low":"2018-12-24","loss":-0.204681,"days":332,"confirmed":true,"recovered":"2019-12-12","underwater":685},{"peak":"2020-02-12","low":"2020-03-23","loss":-0.339024,"days":40,"confirmed":true,"recovered":"2020-08-26","underwater":196},{"peak":"2021-11-08","low":"2022-10-12","loss":-0.274387,"days":338,"confirmed":true,"recovered":"2024-02-22","underwater":836}]},{"symbol":"TSX","name":"S&P/TSX Composite","first":"1979-06-29","last":"2026-11-20","cycles":[{"peak":"1980-02-29","low":"1980-03-27","loss":-0.223525,"days":27,"confirmed":true,"recovered":"1980-07-23","underwater":145},{"peak":"1980-11-28","low":"1982-07-08","loss":-0.439514,"days":587,"confirmed":true,"recovered":"1983-05-06","underwater":889},{"peak":"1987-08-13","low":"1987-10-28","loss":-0.310025,"days":76,"confirmed":true,"recovered":"1993-08-25","underwater":2204},{"peak":"1998-04-22","low":"1998-10-05","loss":-0.317822,"days":166,"confirmed":true,"recovered":"1999-11-25","underwater":582},{"peak":"2000-09-01","low":"2002-10-09","loss":-0.499921,"days":768,"confirmed":true,"recovered":"2006-01-03","underwater":1950},{"peak":"2008-06-18","low":"2009-03-09","loss":-0.497986,"days":264,"confirmed":true,"recovered":"2014-06-18","underwater":2191},{"peak":"2014-09-03","low":"2016-01-20","loss":-0.24362,"days":504,"confirmed":true,"recovered":"2017-02-10","underwater":891},{"peak":"2020-02-20","low":"2020-03-23","loss":-0.374251,"days":32,"confirmed":true,"recovered":"2021-01-07","underwater":322}]},{"symbol":"IBOV","name":"Ibovespa","first":"1968-01-02","last":"2026-11-19","cycles":[{"peak":"1969-08-11","low":"1969-12-03","loss":-0.255183,"days":114,"confirmed":true,"recovered":"1970-03-10","underwater":211},{"peak":"1971-06-14","low":"1973-03-19","loss":-0.648712,"days":644,"confirmed":true,"recovered":"1976-06-16","underwater":1829},{"peak":"1976-07-09","low":"1976-10-20","loss":-0.324579,"days":103,"confirmed":true,"recovered":"1977-03-25","underwater":259},{"peak":"1978-03-14","low":"1979-02-14","loss":-0.25162,"days":337,"confirmed":true,"recovered":"1979-05-29","underwater":441},{"peak":"1979-10-23","low":"1979-12-03","loss":-0.219551,"days":41,"confirmed":true,"recovered":"1980-01-29","underwater":98},{"peak":"1980-07-08","low":"1980-12-16","loss":-0.329506,"days":161,"confirmed":true,"recovered":"1981-08-18","underwater":406},{"peak":"1981-11-25","low":"1981-12-14","loss":-0.255497,"days":19,"confirmed":true,"recovered":"1982-01-18","underwater":54},{"peak":"1982-07-05","low":"1982-12-14","loss":-0.257781,"days":162,"confirmed":true,"recovered":"1983-01-13","underwater":192},{"peak":"1984-01-13","low":"1984-02-20","loss":-0.323509,"days":38,"confirmed":true,"recovered":"1984-04-18","underwater":96},{"peak":"1985-01-04","low":"1985-04-10","loss":-0.233631,"days":96,"confirmed":true,"recovered":"1985-05-09","underwater":125},{"peak":"1985-11-14","low":"1985-12-17","loss":-0.261386,"days":33,"confirmed":true,"recovered":"1986-02-17","underwater":95},{"peak":"1986-04-25","low":"1987-02-10","loss":-0.728451,"days":291,"confirmed":true,"recovered":"1988-02-02","underwater":648},{"peak":"1988-11-09","low":"1988-12-06","loss":-0.205863,"days":27,"confirmed":true,"recovered":"1988-12-19","underwater":40},{"peak":"1989-06-02","low":"1989-06-26","loss":-0.481079,"days":24,"confirmed":true,"recovered":"1989-08-07","underwater":66},{"peak":"1990-03-06","low":"1990-03-29","loss":-0.686997,"days":23,"confirmed":true,"recovered":"1990-07-11","underwater":127},{"peak":"1990-08-02","low":"1990-11-05","loss":-0.445424,"days":95,"confirmed":true,"recovered":"1991-01-18","underwater":169},{"peak":"1992-06-01","low":"1992-06-29","loss":-0.313238,"days":28,"confirmed":true,"recovered":"1992-07-13","underwater":42},{"peak":"1992-10-01","low":"1992-10-15","loss":-0.209038,"days":14,"confirmed":true,"recovered":"1992-12-01","underwater":61},{"peak":"1993-10-15","low":"1993-10-21","loss":-0.206441,"days":6,"confirmed":true,"recovered":"1993-11-01","underwater":17},{"peak":"1994-04-11","low":"1994-04-20","loss":-0.22644,"days":9,"confirmed":true,"recovered":"1994-04-28","underwater":17},{"peak":"1994-09-13","low":"1995-03-09","loss":-0.611994,"days":177,"confirmed":true,"recovered":"1996-05-17","underwater":612},{"peak":"1997-07-08","low":"1998-09-10","loss":-0.650364,"days":429,"confirmed":true,"recovered":"1999-11-26","underwater":871},{"peak":"2000-03-27","low":"2002-10-16","loss":-0.558282,"days":933,"confirmed":true,"recovered":"2003-11-14","underwater":1327},{"peak":"2004-01-26","low":"2004-05-10","loss":-0.277043,"days":105,"confirmed":true,"recovered":"2004-11-22","underwater":301},{"peak":"2006-05-09","low":"2006-06-13","loss":-0.217514,"days":35,"confirmed":true,"recovered":"2006-11-23","underwater":198},{"peak":"2008-05-20","low":"2008-10-27","loss":-0.599616,"days":160,"confirmed":true,"recovered":"2017-09-11","underwater":3401},{"peak":"2018-02-26","low":"2018-06-18","loss":-0.203507,"days":112,"confirmed":true,"recovered":"2018-11-01","underwater":248},{"peak":"2020-01-23","low":"2020-03-23","loss":-0.468158,"days":60,"confirmed":true,"recovered":"2021-01-06","underwater":349},{"peak":"2021-06-07","low":"2022-07-14","loss":-0.264995,"days":402,"confirmed":true,"recovered":"2023-12-14","underwater":920},{"peak":"2026-10-09","low":"2026-11-03","loss":-0.208249,"days":25,"confirmed":false,"recovered":null,"underwater":null}]},{"symbol":"SXXP","name":"STOXX Europe 600","first":"1986-12-31","last":"2026-11-20","cycles":[{"peak":"1987-10-05","low":"1987-11-10","loss":-0.344248,"days":36,"confirmed":true,"recovered":"1989-07-11","underwater":645},{"peak":"1990-07-17","low":"1991-01-16","loss":-0.246218,"days":183,"confirmed":true,"recovered":"1993-06-28","underwater":1077},{"peak":"1998-07-20","low":"1998-10-08","loss":-0.326762,"days":80,"confirmed":true,"recovered":"1999-06-18","underwater":333},{"peak":"2000-03-06","low":"2009-03-09","loss":-0.610432,"days":3290,"confirmed":true,"recovered":"2015-04-09","underwater":5512},{"peak":"2015-04-15","low":"2016-02-11","loss":-0.266821,"days":302,"confirmed":true,"recovered":"2019-12-16","underwater":1706},{"peak":"2020-02-19","low":"2020-03-18","loss":-0.355474,"days":28,"confirmed":true,"recovered":"2021-04-06","underwater":412},{"peak":"2022-01-05","low":"2022-09-29","loss":-0.225468,"days":267,"confirmed":true,"recovered":"2024-02-22","underwater":778}]},{"symbol":"UKX","name":"FTSE 100","first":"1984-01-03","last":"2026-11-20","cycles":[{"peak":"1987-07-16","low":"1987-11-09","loss":-0.359417,"days":116,"confirmed":true,"recovered":"1990-01-03","underwater":902},{"peak":"1998-07-20","low":"1998-10-05","loss":-0.247661,"days":77,"confirmed":true,"recovered":"1999-02-24","underwater":219},{"peak":"1999-12-30","low":"2003-03-12","loss":-0.525699,"days":1168,"confirmed":true,"recovered":"2015-02-24","underwater":5535},{"peak":"2015-04-27","low":"2016-02-11","loss":-0.22058,"days":290,"confirmed":true,"recovered":"2016-12-28","underwater":611},{"peak":"2018-05-22","low":"2020-03-23","loss":-0.366055,"days":671,"confirmed":true,"recovered":"2023-02-03","underwater":1718}]},{"symbol":"DAXK","name":"DAX Price","first":"1999-06-21","last":"2026-11-20","cycles":[{"peak":"2000-03-07","low":"2003-03-12","loss":-0.740627,"days":1100,"confirmed":true,"recovered":"2015-04-10","underwater":5512},{"peak":"2015-04-10","low":"2016-02-11","loss":-0.308768,"days":307,"confirmed":true,"recovered":"2017-11-01","underwater":936},{"peak":"2018-01-23","low":"2020-03-18","loss":-0.415962,"days":785,"confirmed":true,"recovered":"2021-03-30","underwater":1162},{"peak":"2022-01-05","low":"2022-09-29","loss":-0.287452,"days":267,"confirmed":true,"recovered":"2024-02-27","underwater":783}]},{"symbol":"PX1","name":"CAC 40","first":"1988-01-04","last":"2026-11-20","cycles":[{"peak":"1990-04-20","low":"1991-01-14","loss":-0.323156,"days":269,"confirmed":true,"recovered":"1993-08-02","underwater":1200},{"peak":"1994-02-02","low":"1995-10-23","loss":-0.269451,"days":628,"confirmed":true,"recovered":"1997-01-13","underwater":1076},{"peak":"1998-07-17","low":"1998-10-08","loss":-0.325514,"days":83,"confirmed":true,"recovered":"1999-04-27","underwater":284},{"peak":"2000-09-04","low":"2003-03-12","loss":-0.652857,"days":919,"confirmed":true,"recovered":"2021-11-02","underwater":7729},{"peak":"2022-01-05","low":"2022-09-29","loss":-0.230398,"days":267,"confirmed":true,"recovered":"2023-04-11","underwater":461}]},{"symbol":"SMI","name":"Swiss Market Index","first":"1988-01-04","last":"2026-11-20","cycles":[{"peak":"1989-08-28","low":"1991-01-14","loss":-0.325934,"days":504,"confirmed":true,"recovered":"1992-05-05","underwater":981},{"peak":"1994-01-31","low":"1995-03-13","loss":-0.229078,"days":406,"confirmed":true,"recovered":"1995-11-20","underwater":658},{"peak":"1998-07-21","low":"2003-03-12","loss":-0.563077,"days":1695,"confirmed":true,"recovered":"2006-09-27","underwater":2990},{"peak":"2007-06-01","low":"2009-03-09","loss":-0.54806,"days":647,"confirmed":true,"recovered":"2018-01-05","underwater":3871},{"peak":"2020-02-19","low":"2020-03-23","loss":-0.275434,"days":33,"confirmed":true,"recovered":"2021-05-26","underwater":462},{"peak":"2021-12-28","low":"2022-09-26","loss":-0.223423,"days":272,"confirmed":true,"recovered":"2025-02-25","underwater":1155}]},{"symbol":"N225","name":"Nikkei 225","first":"1949-05-16","last":"2026-11-20","cycles":[{"peak":"1949-05-31","low":"1949-07-12","loss":-0.236347,"days":42,"confirmed":true,"recovered":"1949-09-01","underwater":93},{"peak":"1949-09-01","low":"1950-07-06","loss":-0.518062,"days":308,"confirmed":true,"recovered":"1952-01-14","underwater":865},{"peak":"1953-02-04","low":"1953-04-01","loss":-0.377822,"days":56,"confirmed":true,"recovered":"1956-04-13","underwater":1164},{"peak":"1957-04-24","low":"1957-12-27","loss":-0.207259,"days":247,"confirmed":true,"recovered":"1958-10-03","underwater":527},{"peak":"1961-07-18","low":"1965-07-12","loss":-0.442276,"days":1455,"confirmed":true,"recovered":"1968-10-01","underwater":2632},{"peak":"1970-04-06","low":"1970-05-27","loss":-0.238636,"days":51,"confirmed":true,"recovered":"1971-06-15","underwater":435},{"peak":"1971-08-13","low":"1971-08-24","loss":-0.207119,"days":11,"confirmed":true,"recovered":"1972-01-05","underwater":145},{"peak":"1973-01-24","low":"1974-10-09","loss":-0.374013,"days":623,"confirmed":true,"recovered":"1978-03-28","underwater":1889},{"peak":"1987-10-14","low":"1987-11-11","loss":-0.210522,"days":28,"confirmed":true,"recovered":"1988-04-07","underwater":176},{"peak":"1989-12-29","low":"2009-03-10","loss":-0.818712,"days":7011,"confirmed":true,"recovered":"2024-02-22","underwater":12473},{"peak":"2024-07-11","low":"2025-04-07","loss":-0.262586,"days":270,"confirmed":true,"recovered":"2025-08-12","underwater":397},{"peak":"2026-06-25","low":"2026-11-20","loss":-0.220126,"days":148,"confirmed":false,"recovered":null,"underwater":null}]},{"symbol":"CSI300","name":"CSI 300","first":"2004-12-31","last":"2026-11-20","cycles":[{"peak":"2005-03-08","low":"2005-06-03","loss":-0.220174,"days":87,"confirmed":true,"recovered":"2006-02-24","underwater":353},{"peak":"2007-10-16","low":"2008-11-04","loss":-0.723038,"days":385,"confirmed":false,"recovered":null,"underwater":null}]},{"symbol":"HSI","name":"Hang Seng","first":"1969-11-24","last":"2026-11-20","cycles":[{"peak":"1971-09-20","low":"1971-11-22","loss":-0.313669,"days":63,"confirmed":true,"recovered":"1972-05-26","underwater":249},{"peak":"1973-03-09","low":"1974-12-10","loss":-0.915429,"days":641,"confirmed":true,"recovered":"1981-06-12","underwater":3017},{"peak":"1981-07-17","low":"1982-12-02","loss":-0.626395,"days":503,"confirmed":true,"recovered":"1986-01-07","underwater":1635},{"peak":"1987-10-01","low":"1987-12-07","loss":-0.520242,"days":67,"confirmed":true,"recovered":"1991-07-16","underwater":1384},{"peak":"1992-11-12","low":"1992-12-03","loss":-0.227839,"days":21,"confirmed":true,"recovered":"1993-03-04","underwater":112},{"peak":"1994-01-04","low":"1995-01-23","loss":-0.428912,"days":384,"confirmed":true,"recovered":"1996-10-09","underwater":1009},{"peak":"1997-08-07","low":"1998-08-13","loss":-0.600534,"days":371,"confirmed":true,"recovered":"1999-12-24","underwater":869},{"peak":"2000-03-28","low":"2003-04-25","loss":-0.540534,"days":1123,"confirmed":true,"recovered":"2006-10-26","underwater":2403},{"peak":"2007-10-30","low":"2008-10-27","loss":-0.651819,"days":363,"confirmed":true,"recovered":"2018-01-16","underwater":3731},{"peak":"2018-01-26","low":"2022-10-31","loss":-0.557008,"days":1739,"confirmed":false,"recovered":null,"underwater":null}]},{"symbol":"NIFTY","name":"Nifty 50","first":"1990-07-03","last":"2026-11-20","cycles":[{"peak":"1990-10-09","low":"1991-01-25","loss":-0.362546,"days":108,"confirmed":true,"recovered":"1991-07-26","underwater":290},{"peak":"1992-04-23","low":"1993-04-26","loss":-0.531962,"days":368,"confirmed":true,"recovered":"1994-02-07","underwater":655},{"peak":"1994-09-12","low":"1996-12-04","loss":-0.430898,"days":814,"confirmed":true,"recovered":"1999-08-26","underwater":1809},{"peak":"2000-02-11","low":"2001-09-21","loss":-0.513554,"days":588,"confirmed":true,"recovered":"2003-12-18","underwater":1406},{"peak":"2004-01-14","low":"2004-05-17","loss":-0.299372,"days":124,"confirmed":true,"recovered":"2004-12-02","underwater":323},{"peak":"2006-05-10","low":"2006-06-14","loss":-0.298715,"days":35,"confirmed":true,"recovered":"2006-10-30","underwater":173},{"peak":"2008-01-08","low":"2008-10-27","loss":-0.598559,"days":293,"confirmed":true,"recovered":"2010-11-09","underwater":1036},{"peak":"2010-11-09","low":"2011-12-20","loss":-0.278876,"days":406,"confirmed":true,"recovered":"2013-11-01","underwater":1088},{"peak":"2015-03-03","low":"2016-02-25","loss":-0.225166,"days":359,"confirmed":true,"recovered":"2017-03-14","underwater":742},{"peak":"2020-01-14","low":"2020-03-23","loss":-0.384399,"days":69,"confirmed":true,"recovered":"2020-11-09","underwater":300}]},{"symbol":"KOSPI","name":"KOSPI","first":"1981-04-30","last":"2026-11-20","cycles":[{"peak":"1981-07-07","low":"1982-05-14","loss":-0.361121,"days":311,"confirmed":true,"recovered":"1986-02-10","underwater":1679},{"peak":"1989-04-01","low":"1992-08-21","loss":-0.544469,"days":1238,"confirmed":true,"recovered":"1994-09-17","underwater":1995},{"peak":"1994-11-08","low":"1998-06-16","loss":-0.754116,"days":1316,"confirmed":true,"recovered":"2005-09-07","underwater":3956},{"peak":"2007-10-31","low":"2008-10-24","loss":-0.545366,"days":359,"confirmed":true,"recovered":"2011-01-03","underwater":1160},{"peak":"2011-05-02","low":"2011-09-26","loss":-0.258529,"days":147,"confirmed":true,"recovered":"2017-05-04","underwater":2194},{"peak":"2018-01-29","low":"2020-03-19","loss":-0.438979,"days":780,"confirmed":true,"recovered":"2020-11-23","underwater":1029},{"peak":"2021-07-06","low":"2022-09-30","loss":-0.347851,"days":451,"confirmed":true,"recovered":"2025-09-10","underwater":1527},{"peak":"2026-06-22","low":"2026-11-20","loss":-0.465694,"days":151,"confirmed":false,"recovered":null,"underwater":null}]},{"symbol":"TAIEX","name":"TAIEX","first":"1967-01-05","last":"2026-11-20","cycles":[{"peak":"1971-07-14","low":"1971-08-17","loss":-0.2151,"days":34,"confirmed":true,"recovered":"1972-05-01","underwater":292},{"peak":"1973-12-12","low":"1974-12-21","loss":-0.633408,"days":374,"confirmed":true,"recovered":"1978-05-03","underwater":1603},{"peak":"1978-10-06","low":"1982-08-16","loss":-0.387919,"days":1410,"confirmed":true,"recovered":"1983-04-19","underwater":1656},{"peak":"1984-05-15","low":"1985-07-30","loss":-0.343802,"days":441,"confirmed":true,"recovered":"1986-03-03","underwater":657},{"peak":"1987-10-01","low":"1987-12-28","loss":-0.508288,"days":88,"confirmed":true,"recovered":"1988-05-14","underwater":226},{"peak":"1988-09-27","low":"1989-01-05","loss":-0.445586,"days":100,"confirmed":true,"recovered":"1989-05-20","underwater":235},{"peak":"1989-06-19","low":"1989-07-14","loss":-0.226375,"days":25,"confirmed":true,"recovered":"1989-09-07","underwater":80},{"peak":"1989-09-25","low":"1989-12-07","loss":-0.245947,"days":73,"confirmed":true,"recovered":"1990-01-15","underwater":112},{"peak":"1990-02-10","low":"1990-10-01","loss":-0.795086,"days":233,"confirmed":true,"recovered":"2020-07-27","underwater":11125},{"peak":"2022-01-04","low":"2022-10-25","loss":-0.316319,"days":294,"confirmed":true,"recovered":"2024-02-15","underwater":772},{"peak":"2024-07-11","low":"2025-04-09","loss":-0.286932,"days":272,"confirmed":true,"recovered":"2025-08-18","underwater":403},{"peak":"2026-10-06","low":"2026-11-20","loss":-0.276767,"days":45,"confirmed":false,"recovered":null,"underwater":null}]},{"symbol":"ASX200","name":"S&P/ASX 200","first":"1992-05-29","last":"2026-11-20","cycles":[{"peak":"1992-05-29","low":"1992-11-16","loss":-0.203039,"days":171,"confirmed":true,"recovered":"1993-04-14","underwater":320},{"peak":"1994-02-03","low":"1995-02-08","loss":-0.216778,"days":370,"confirmed":true,"recovered":"1996-10-14","underwater":984},{"peak":"2002-03-07","low":"2003-03-13","loss":-0.227928,"days":371,"confirmed":true,"recovered":"2004-06-17","underwater":833},{"peak":"2007-11-01","low":"2009-03-06","loss":-0.539371,"days":491,"confirmed":true,"recovered":"2019-07-30","underwater":4289},{"peak":"2020-02-20","low":"2020-03-23","loss":-0.365305,"days":32,"confirmed":true,"recovered":"2021-05-10","underwater":445}]},{"symbol":"TASI","name":"Tadawul All Share","first":"2007-03-17","last":"2026-11-19","cycles":[{"peak":"2007-03-19","low":"2007-06-16","loss":-0.230199,"days":89,"confirmed":true,"recovered":"2007-11-07","underwater":233},{"peak":"2008-01-12","low":"2009-03-09","loss":-0.646917,"days":422,"confirmed":true,"recovered":"2021-10-14","underwater":5024},{"peak":"2022-05-08","low":"2026-10-22","loss":-0.298436,"days":1628,"confirmed":false,"recovered":null,"underwater":null}]},{"symbol":"J203","name":"FTSE/JSE All Share","first":"1995-06-30","last":"2026-11-20","cycles":[{"peak":"1997-08-07","low":"1998-01-12","loss":-0.281067,"days":158,"confirmed":true,"recovered":"1998-04-01","underwater":237},{"peak":"1998-04-20","low":"1998-09-11","loss":-0.428155,"days":144,"confirmed":true,"recovered":"1999-12-02","underwater":591},{"peak":"2000-01-17","low":"2000-04-17","loss":-0.28373,"days":91,"confirmed":true,"recovered":"2001-02-01","underwater":381},{"peak":"2001-05-22","low":"2001-09-21","loss":-0.241049,"days":122,"confirmed":true,"recovered":"2001-12-04","underwater":196},{"peak":"2002-05-22","low":"2003-04-25","loss":-0.370098,"days":338,"confirmed":true,"recovered":"2004-09-29","underwater":861},{"peak":"2007-10-11","low":"2008-01-23","loss":-0.202845,"days":104,"confirmed":true,"recovered":"2008-04-16","underwater":188},{"peak":"2008-05-22","low":"2008-11-20","loss":-0.463952,"days":182,"confirmed":true,"recovered":"2012-01-17","underwater":1335},{"peak":"2018-01-25","low":"2020-03-19","loss":-0.384564,"days":784,"confirmed":true,"recovered":"2021-01-06","underwater":1077}]}]};
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id),kind=info.kind;
+let fr=info.fr;
+const t=(a,b)=>fr?b:a,loc=()=>t('en-CA','fr-CA'),
+fmt=(x,n=1)=>Number.isFinite(x)?x.toLocaleString(loc(),{maximumFractionDigits:n}):'—',
+pct=x=>Number.isFinite(x)?fmt(100*x)+t('%',' %'):'—',
+node=(tag,text)=>{let el=document.createElement(tag);el.textContent=text;return el},
+out=$('output'), add=(tag,s)=>out.append(node(tag,s)),action=s=>window.ajAction?.(s);
+function table(head,body){
+ const wrap=node('div',''),el=node('table','');wrap.className='scroll';wrap.tabIndex=0;
+ wrap.setAttribute('role','region');wrap.setAttribute('aria-label',info.head[+fr]);
+ let row=el.createTHead().insertRow();
+ for(let label of head){let th=node('th',label);th.scope='col';row.append(th)}
+ let tbody=el.createTBody();
+ for(let r of body){let tr=tbody.insertRow();for(let c of r)tr.insertCell().textContent=c??'—'}
+ wrap.append(el);out.append(wrap)
+}
+let draw=()=>{};
+function translate(){
+ let i=+fr,lang=t('en','fr'),url=info.routes[i],link=$('language');
+ document.documentElement.lang=lang+'-CA';document.title=info.titles[i];
+ document.querySelector('link[rel=canonical]').href=url;
+ for(let [key,v] of [['name=description',info.desc[i]],['property="og:title"',document.title],['property="og:description"',info.desc[i]],['property="og:url"',location.origin+url],['property="og:locale"',lang+'_CA']])document.querySelector('meta['+key+']').content=v;
+ $('schema').textContent=JSON.stringify(info.schema[i]);
+ link.textContent=t('FR','EN');link.lang=t('fr','en');link.hreflang=link.lang+'-CA';link.href=info.routes[1-i];link.setAttribute('aria-label',t('Afficher en français','View in English'));
+ for(let a of document.querySelectorAll('[data-path]'))a.href=a.dataset.path.split('|')[i];
+ for(let el of document.querySelectorAll('[data-label]'))el.textContent=el.dataset.label.split('|')[i]??el.dataset.label;
+ if(kind==='atlas'){$('game').title=info.head[i];$('game').src=$('play').href}
+ draw();
+}
+$('language').onclick=e=>{
+ if(e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return;
+ e.preventDefault();fr=!fr;
+ history.replaceState(history.state,'',info.routes[+fr]);
+ try{localStorage.setItem('aj.language.v1',t('en','fr'))}catch{}
+ if(window.dataLayer&&!window['ga-disable-G-ED4JSV6HV7']&&navigator.globalPrivacyControl!==true){
+  (function(){window.dataLayer.push(arguments)})('set',{page_location:location.origin+location.pathname,page_title:info.titles[+fr]})
+ }
+ if(!kind.startsWith('food'))translate();
+ else {$('aj-locale').click();translate()}
+};
+async function copy(text){
+ try{await navigator.clipboard.writeText(text);$('msg').textContent=t('Copied.','Copié.');action('copy_success')}
+ catch{$('msg').textContent=t('Select the text and copy it manually.','Sélectionnez et copiez le texte manuellement.');action('copy_error')}
+}
+if(kind==='food-compare'){
+ draw=()=>{
+  const inputs=[...$('packages').querySelectorAll('input')];
+  if(inputs.some(x=>!x.validity.valid)){out.textContent=t('Enter a positive price and size for both packages.','Indiquez un prix et une quantité supérieurs à zéro pour chaque format.');return}
+  const [a,x,b,y]=inputs.map(n=>n.valueAsNumber);
+  out.replaceChildren();add('strong',a*y===b*x?t('Same unit price','Même prix unitaire'):(a*y<b*x?'A':'B')+t(' costs less per unit',' revient moins cher à l’unité'));
+  add('p',t('Per 100 units','Pour 100 unités')+' · A '+fmt(100*a/x,4)+' · B '+fmt(100*b/y,4))
+ };
+ $('packages').oninput=draw;$('packages').onchange=()=>action($('packages').querySelector(':invalid')?'input_error':'comparison_updated')
+}
+if(kind==='target'){
+ draw=()=>{
+ let fields=[...document.querySelectorAll('input')],bad=false;
+ for(let input of fields){let error=!input.validity.valid;input.setAttribute('aria-invalid',String(error));bad||=error}
+ out.replaceChildren();
+ if(bad){add('p',t('Enter a profit between 0 and 100 million and percentages from 0 to 100.','Saisissez une marge de 0 à 100 millions et des pourcentages de 0 à 100.'));return}
+ let [gross,q,w,b]=fields.map(x=>x.valueAsNumber),expected=gross*q*w/10000,
+ money=x=>x.toLocaleString(loc(),{style:'currency',currency:'CAD'});
+ add('span',t('Target per lead','Coût cible par prospect'));add('strong',money(expected*b/100));
+ add('p',t('Expected gross profit per lead','Marge brute attendue par prospect')+' · '+money(expected)+' × '+pct(b/100))
+ };
+ $('inputs').oninput=draw;$('inputs').onchange=()=>action(document.querySelector('input:invalid')?'input_error':'target_calculated')
+}
+if(kind==='pine')$('copy').onclick=()=>copy($('code').value);
+if(kind==='examples'){
+ let selected=null,dirty=false;
+ const fold=v=>v.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase(),sample=x=>fr?x.exampleFr:x.exampleEn;
+ draw=()=>{
+  let n=0;
+  [...document.querySelectorAll('.sample')].forEach((el,i)=>{
+   el.hidden=!fold(Object.values(info.items[i]).join(' ')).includes(fold($('query').value.trim()));if(!el.hidden)n++;
+   el.querySelector('button').onclick=()=>{selected=info.items[i];dirty=false;$('editor').hidden=false;$('brief').value=sample(selected);$('brief').focus();draw();action('example_selected')}
+  });
+  $('count').textContent=n?t(n+' results',n+' résultat'+(n>1?'s':'')):t('No matches. Try another word.','Aucun résultat. Essayez un autre mot.');
+  if(selected){if(!dirty)$('brief').value=sample(selected);$('msg').textContent='';
+   out.textContent=StudioEngine.generate({lang:t('en','fr'),category:selected.id,brief:$('brief').value});$('copy').disabled=!out.textContent}
+ };
+ $('brief').oninput=()=>{dirty=true;draw()};$('query').oninput=draw;$('query').onchange=()=>action('library_search');
+ $('copy').onclick=()=>copy(out.textContent)
+}
+if(['cycles','pair','signal','forecast','warning'].includes(kind)){
+ let {indices,watch,forecasts}=info,custom=null,issue='',token=0;
+ const name=id=>$(id).value, median=a=>{a=a.filter(Number.isFinite).sort((x,y)=>x-y);return a.length?(a[Math.floor((a.length-1)/2)]+a[Math.floor(a.length/2)])/2:null},
+ list=()=>custom?.indices||indices,
+ options=()=>{
+  for(let id of ['market','other'])if($(id)){
+   let el=$(id);el.replaceChildren(...list().map(x=>new Option(x.name,x.symbol)));
+   if(id==='other')el.selectedIndex=Math.min(1,el.options.length-1)
+  }
+ };
+ if($('upload')){
+  $('upload').onchange=async e=>{
+   const file=e.target.files[0];if(!file)return;const id=++token;e.target.value='';
+   try{
+    if(file.size>10485760)throw Error();
+    const d=JSON.parse(await file.text());if(id!==token)return;
+    const date=s=>typeof s==='string'&&/^\d{4}-\d\d-\d\d$/.test(s)&&Number.isFinite(Date.parse(s));
+    if(d?.version!==1||!Array.isArray(d.indices)||!d.indices.length||!d.indices.every(x=>typeof x.name==='string'&&typeof x.symbol==='string'&&Array.isArray(x.cycles)&&x.cycles.length&&x.cycles.every(c=>date(c.peak)&&date(c.low)&&Number.isFinite(c.loss)&&c.loss<=-.199&&typeof c.confirmed==='boolean'&&(!c.recovered||date(c.recovered)))))throw Error();
+    if(kind==='signal'&&(!Array.isArray(d.tests)||!d.tests.length||!d.tests.every(x=>typeof x.rule==='string'&&[x.alerts,x.events,x.baseline,x.peers].every(Number.isFinite))))throw Error();
+    custom=d;options();issue='';action('import_success')
+   }catch{if(id!==token)return;issue='invalid';action('import_error')}
+   draw()
+  };
+  $('reset').onclick=()=>{token++;custom=null;issue='';options();draw()}
+ }
+ draw=()=>{
+  out.replaceChildren();const m=name('market');
+  if($('upload')){
+   $('error').textContent=issue?t('Choose a valid Market Cycles export (up to 10 MB)','Choisissez un export Market Cycles valide (10 Mo maximum)')+(kind==='signal'?t(' with test results.',' avec des résultats de tests.'):'.'):'';
+   $('reset').hidden=!custom;$('sample').hidden=!!custom;
+   if(custom)add('p',t('Local file · Data stays in this tab','Fichier local · Les données restent dans cet onglet'))
+  }
+  if(kind==='forecast'){
+   let r=forecasts.find(x=>x.market===m&&x.question===name('question'));
+   if(!r?.n)return add('p',t('No resolved cases.','Aucun cas résolu.'));
+   add('span',r.from+' → '+r.to);add('strong',pct(r.correct/r.n));
+   add('p',r.correct+' / '+r.n+t(' correct · ',' réponses justes · ')+r.pending+t(' pending',' en attente'));
+   table([t('Method','Méthode'),t('Accuracy','Exactitude'),'Brier'],[[t('Model','Modèle'),pct(r.correct/r.n),fmt(r.brier,4)],[t('Baseline','Référence'),pct(r.baselineCorrect/r.n),fmt(r.baselineBrier,4)]]);
+   add('p',t('Actual events','Événements observés')+' · '+r.actualYes+' / '+r.n+'. '+t('Correct positive calls','Prévisions positives correctes')+' · '+r.correctYes+' / '+r.yes+'.');return
+  }
+  if(kind==='warning'||kind==='signal'){
+   if(custom){
+    const rows=custom.tests.filter(x=>[m,'All markets'].includes(x.symbol));
+    if(!rows.length)return add('p',t('No tests for this index.','Aucun test pour cet indice.'));
+    table([t('Index','Indice'),t('Rule','Règle'),t('Events / alerts','Cas / alertes'),t('Baseline','Référence'),t('Peers','Pairs')],rows.map(r=>[r.symbol==='All markets'?t('All markets','Tous les marchés'):r.symbol,r.rule,r.events+' / '+r.alerts,fmt(r.baseline,4),fmt(r.peers,4)]));return
+   }
+   const w=watch[m],r=w[(kind==='warning'?name('since'):'2017')+'-'+(kind==='warning'?name('span'):'63')];
+   add('span',w.name+' · '+t('Through ','Au ')+w.last);
+   if(kind==='warning'){
+    add('strong',pct(r.hits/r.n));add('p',r.hits+' / '+r.n+t(' completed warnings followed by a 10% decline · ',' alertes closes suivies d’une baisse de 10 % · ')+r.open+t(' pending',' en attente'));
+    if(r.events.length)table([t('Latest warnings','Dernières alertes'),t('Decline reached','Baisse atteinte')],r.events.map(([d,h])=>[d,h==null?t('Pending','En attente'):h?t('Yes','Oui'):t('No','Non')]))
+   }else{
+    table([t('Sessions','Séances'),t('Hits / tests','Cas / tests'),t('After signal','Après le signal'),t('Other days','Autres jours')],[21,63].map(h=>{let x=w['2017-'+h];return [h,x.hits+' / '+x.n,pct(x.hits/x.n),pct(x.other.hits/x.other.n)]}));
+    add('p',t('Other days exclude the first warning of each episode. Overlapping windows are not independent.','Les autres jours excluent la première alerte de chaque épisode. Les périodes qui se chevauchent ne sont pas indépendantes.'))
+   }return
+  }
+  let first=list().find(x=>x.symbol===m);
+  if(kind==='cycles'){
+   let rows=first.cycles.filter(x=>!$('confirmed').checked||x.confirmed).sort((a,b)=>b.peak.localeCompare(a.peak));
+   add('strong',rows.length+t(' cycles',' cycles'));table([t('Peak','Sommet'),t('Bottom','Creux'),t('Drawdown','Baisse'),t('Recovery','Reprise')],rows.map(c=>[c.peak,c.low,pct(c.loss),c.confirmed?c.recovered:t('Provisional','Provisoire')]))
+  }else{
+   const pair=[first,list().find(x=>x.symbol===name('other'))];
+   if(m===name('other'))return add('p',t('Select two different indices.','Sélectionnez deux indices différents.'));
+   const start=[name('since'),...pair.map(x=>x.first||x.cycles.map(c=>c.peak).sort()[0])].sort().at(-1),end=pair.map(x=>x.asOf||x.last||x.through||x.cycles.flatMap(c=>[c.low,c.recovered].filter(Boolean)).sort().at(-1)).sort()[0];
+   if(end<start)return add('p',t('No shared period.','Aucune période commune.'));
+   add('p',start+' → '+end);
+   table([t('Index','Indice'),t('Cycles','Cycles'),t('Median drop','Baisse médiane'),t('Days to recovery','Jours avant reprise')],pair.map(x=>{
+    let rows=x.cycles.filter(c=>c.peak>=start&&c.low<=end);
+    return [x.name,rows.length,pct(median(rows.map(c=>c.loss))),fmt(median(rows.filter(c=>c.confirmed&&c.recovered<=end).map(c=>c.underwater)))]
+   }))
+  }
+ };
+ document.querySelectorAll('select,input[type=checkbox]').forEach(e=>e.onchange=()=>{draw();action('comparison_updated')})
+}
+translate();
+})();
+</script></body></html>
