@@ -61,3 +61,9 @@ The last verified version before the revision feature is `2ed0ab2e6173c69c44082a
 ## 2026-12-27 · French routes and reflow
 
 English /market/ and French /fr/market/ use reciprocal alternates and self-canonicals. The app workflow ships the English entry and shared assets. Upload fr/index.html to /fr/market/ separately with the reviewed sitemap change. Check direct loads, keyboard switching with preserved progress and 200% zoom. Roll back by reverting this change, restoring the earlier sitemap entries and removing only the new French entry after checking for later edits. Verify the prior English app, ?lang=fr and replay controls.
+
+## 2026-12-27 · Bilingual URLs
+
+English pages use the original root paths. French equivalents use /fr/ with self-canonical URLs and reciprocal language links. Keep both versions in sync. The registered release file list is unchanged. Routing and separately hosted translations are maintained at domain level.
+
+For recovery, compare against d5c8f51208a44b874d3bd77af0732e11b5190273 before reverting the migration commit. Coordinate the domain routing and sitemap rollback with the page restoration. Keep the new destinations available for cached redirects. Verify both direct loads, language switches, local links, metadata and the main interaction over HTTPS.
